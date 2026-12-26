@@ -2308,7 +2308,7 @@
         大脑是<b>双重身份</b>的：既是能和你自由聊天闲扯的通用伙伴，又是懂织光的专家——大脑里装好织光项目的全部理解，聊到织光它开口就懂行。没接大脑时，他用本页规则陪你聊；接上后规矩不变：聊天不动手，交活先问你。</p>
       <div class="tier-strip" aria-label="千问分层安排">
         <div class="tier"><b>⚡ Flash 档 · 闲聊快答</b>
-          <span>qwen3.8-flash，陪聊、快速应答走这一档：首字快、便宜，反应像真人接话。北京按量价：输入 ¥0.8 / 输出 ¥2.7 每百万 token。</span></div>
+          <span>qwen3.8-flash，陪聊、快速应答走这一档：首字快、便宜，反应像真人接话；闲聊默认开千问联网搜索，能查天气、新闻、最新消息（下方开关可关）。北京按量价：输入 ¥0.8 / 输出 ¥2.7 每百万 token，联网搜索另行计费。</span></div>
         <div class="tier"><b>🧠 Max 档 · 拆活与专家</b>
           <span>qwen3.8-max，拆活计划、织光专家答疑、验收判断走这一档：稳、懂行、不容易断链。北京按量价：输入 ¥12 / 输出 ¥36 每百万 token，只在拆活、专家答疑、验收时用。</span></div>
         <div class="tier reserve"><b>🎙 Omni-Realtime · 语音预留</b>
@@ -2336,6 +2336,11 @@
           <span>记住 Key（只存本机浏览器）
           <small>勾上后 Key 存在这台设备的浏览器里，刷新、换新文件打开都自动接通；不勾只记本页内存，刷新就忘。共用电脑别勾。</small></span></label>
         <button type="button" class="brain-forget" id="brainForget" hidden>清除记住的 Key</button>
+      </div>
+      <div class="brain-remember">
+        <label><input type="checkbox" id="brainWebSearch" checked>
+          <span>闲聊联网（千问联网搜索）
+          <small>开着时，闲聊伙伴能自己上网查天气、新闻、最新消息再回答，问到时效问题会强制先查；织光专家与拆活不联网。联网搜索由千问平台另行计费、走你自己的账号。仅千问大脑支持。</small></span></label>
       </div>
       <p class="brain-hint" id="brainHint"></p>
       <div class="brain-row">
@@ -2474,8 +2479,8 @@
           <span>默认千问分层（北京）：qwen3.8-flash 闲聊、qwen3.8-max 拆活。用北京按量 Key（sk-ws- 或旧 sk-），别用 Coding Plan 的 sk-sp-。</span></span>
         <button type="button" data-test="brain">去接</button></li>
       <li data-step="chat"><span class="no">2</span>
-        <span class="tx"><b>闲聊一句</b>
-          <span>看 Flash 档接话快不快、像不像通用伙伴，不硬拽回项目。</span></span>
+        <span class="tx"><b>闲聊一句（顺带验联网）</b>
+          <span>看 Flash 档接话快不快、像不像通用伙伴，不硬拽回项目；再问一句「今天有什么新闻」或当地天气，看他联网查了再答、带日期来源。</span></span>
         <button type="button" data-test="chat">聊一句</button></li>
       <li data-step="expert"><span class="no">3</span>
         <span class="tx"><b>问个织光专家问题</b>
@@ -7440,9 +7445,9 @@ setTimeout(startRun, 650);
         ("0" + d.getMinutes()).slice(-2) + " 分。时间这条经线，人人都在上面走。",
         "想把哪段时间织出花样，交给我安排。");
     }
-    if (/天气/.test(t))
-      return R("这一页里我看不见外面的天，不敢瞎报。等接上后端，我抬头就能告诉你。",
-        "你那边现在是晴是雨？说给我听，我陪你聊聊这天气。");
+    if (/天气|新闻|热搜|最新消息/.test(t))
+      return R("我现在还没接上大脑、没联网，不敢瞎报天气和新闻。接上千问大脑后，闲聊默认开联网搜索，我就能先查最新情况再告诉你。",
+        "点内容框右上角「未接大脑 · 规则陪聊」填 Key 就行；或者你先说说你那边是晴是雨，我陪你聊。");
     if (/讲个故事|讲故事/.test(t))
       return R("从前有位皮影艺人，一双手操十根杆，千军万马都在一块幕布上。他说：影子是假的，情是真的。",
         "我也是这样：光影是我的身子，替你把事情办成、陪你把话说透，是真的。");
@@ -7657,7 +7662,8 @@ setTimeout(startRun, 650);
       hint:"填任何 OpenAI 兼容接口的地址与模型名，如 https://api.openai.com/v1 。闲聊与拆活可填同一模型。Key 按该服务商的要求填。" }
   };
   var cfg = { provider:"qwen", base:PRESETS.qwen.base, model:PRESETS.qwen.model,
-              modelDeep:PRESETS.qwen.modelDeep, key:"", connected:false, lastModel:"" };
+              modelDeep:PRESETS.qwen.modelDeep, key:"", connected:false, lastModel:"",
+              webSearch:true };  /* 闲聊联网：默认开，面板里可关（仅千问大脑） */
   var history = [];
   var SYSTEM = "你是皮影人，StageWeave 织光的大管家。眼前这团游动的声纹墨线星云就是你，你没有人形、没有脸。" +
     "你有双重身份，是同一个人，随话题自己换，不用客户切：" +
@@ -7679,6 +7685,7 @@ setTimeout(startRun, 650);
     "客户问项目点子怎么样、有没有发展前景时，以织光专家身份给明确观点：定位与差异化、依据、风险、下一步，敢下判断也敢说短板，不许用比喻罐头话或反问转移话题。" +
     "客户的话可能是听写来的、字与字之间带空格，按连读理解他的意思，不要纠正他的输入方式。" +
     "若判断客户其实想交一件活让你办，在回复最后单独一行写【可执行：用一句话复述这件活】，除此之外不要写这个标记。" +
+    "闲聊联网：若本轮已开启联网搜索，涉及天气、新闻、价格、比分、最新消息等时效问题，先联网查再回答，注明信息日期与来源名称；查不到或不确定就直说，绝不凭旧记忆编造实时信息。没开启联网时被问实时信息，如实说现在没联网、答不了最新的。" +
     "不要自报模型名，除非客户问你大脑接的是什么——那时如实说接的是他自己填的模型。";
 
   /* 项目全貌：大脑的记忆底座——它知道、理解这个项目的一切，
@@ -7693,7 +7700,7 @@ setTimeout(startRun, 650);
     "\n首屏与星光：客户进门第一眼只见你这团游动的星云，其余一切隐藏在右下角呼吸的星光按钮里，按钮样子随你的形态变（黑洞时吸积盘环、闪电时电光核、雾气时虚线雾环、墨线时小墨线团）。客户说最终意图，你先收缩吸光分析项目结构，再逐条罗列需求清单，然后把需要的工具从星光里拽出来、吸出来送上台；没拽出的继续收着。星光客户自己也能点开取任意工具，不被你绑架。" +
     "\n主舞台布局（参照剪映式上下双窗，分隔条可自由拖动扩展）：上窗左中右——左窗只放条件、右窗只放资源、中间大窗是成品展示且成品居中节点环绕；条件与资源不各自飘线，先收束到各自框角的输出点（左窗条件框右下角、右窗资源框左下角），再经输出点分线，以光波、水流、气息或粒子甩入下窗时间轨道组合排班运动，最后总流汇聚回上窗中间形成产品。时间轨道是资源集合点，一切都是时间和空间的编排。接入按大项目/小项目层级：大项目下分小项目分类（如微信下分语音、电话、文字、图片、表情、红包、转账、联系人），不平铺；台上现有织光自身、影音创作、数字人三个大项目，客户可自定义接入自己的工具软件。" +
     "\n星河轨道各站（主舞台常开，其余折叠为四季各站，功能只藏不删）：影·皮影人（你生班子干活的那站）、春·四维总纲（时间空间物质运动四层与十三个要求词）、夏·指挥台（AI 配乐由浏览器实时合成、也可客户选本地音乐，舞台模式与指挥手势）、秋·平台改造实验室（微信抖音小红书每个动作织成光、可跨平台组装；真接入走官方授权与开放 API，红包转账只改造表现层、资金通道走平台原通道）、冬·智能体集群（接入、适配、调度、工种、质检、记忆、身份、语音八个后端角色）、识·前端识别实验室（客户上传自己的项目，你先识别它的前端排版与运行样式再改造：浏览器内静态解析 HTML/CSS/JS 生成《前端画像》并映射上台，只解析不执行不上传；沙箱真运行与事件埋点是下一步）、春·私人定制实验室（主题、炫酷程度、智能体模块立刻作用主舞台并生成私有配置）、夏·八个思想评估（六个直接有用、两个改造后用，结论与三期路线）。还有五步新手引导：选项目、下指令、点启动、看轨道排班、拿成品。" +
-    "\n你的大脑安排（主人已同意、正在测试）：大脑默认姓千问，分层上岗——闲聊与快速应答用 qwen3.8-flash（快、便宜，像真人接话，北京价输入 ¥0.8 / 输出 ¥2.7 每百万 token），拆活、织光专家答疑与验收用 qwen3.8-max（稳、懂行、工具调用可靠，¥12 / ¥36），接入走千问AI平台华北2北京端点 cn-beijing.maas.qianwenaiapi.com，地址与 Key 必须同地域，语音全双工预留 qwen3.8-omni-flash-realtime（边听边说能打断，下一步接；现在输入框听写与语音通话走浏览器语音识别加智者男声）。DeepSeek 留作备选与班子重活。Key 规矩：产品大脑走千问AI平台北京按量付费 Key（新平台 sk-ws- 开头、旧百炼 sk- 开头，客户自填、默认只存页面内存，勾选「记住 Key」才存本机浏览器并自动接通、可一键清除；内容框右上角小药丸与星光上的状态点一直标明大脑接通与否）；主人的阿里 Coding Plan（sk-sp- 开头）只用于交互式编程开发，禁止当产品后端，填进页面会被拦下；RunningHub 消费级会员 Key 调不了 LLM，它是班子的云端工场——调 AI 应用/工作流 API 出图、出视频、做数字人素材，入口收在星光里，填 Key 与工作流 ID 可发起真实测试调用，没填就是未接通、不假装。星光里还有测试清单：填千问北京 Key 接大脑、闲聊一句、问织光专家问题、交一个活看请示、点蓝色声波按钮语音通话。输入框右侧麦克风是听写转文字、蓝色声波是语音通话，两者都驱动星云随说话音量变；星光里不再放重复的语音入口。接大脑排障常识：报 Failed to fetch 是请求没到千问、Key 还没被验过，不用关 API（API 开着才对）；千问接口允许浏览器直连，若所在应用拦页面外连，面板里有「存成文件，用浏览器打开」——存成单个文件用 Chrome/Edge/Safari 打开再填 Key 即可，文件不含 Key。" +
+    "\n你的大脑安排（主人已同意、正在测试）：大脑默认姓千问，分层上岗——闲聊与快速应答用 qwen3.8-flash（快、便宜，像真人接话，北京价输入 ¥0.8 / 输出 ¥2.7 每百万 token），拆活、织光专家答疑与验收用 qwen3.8-max（稳、懂行、工具调用可靠，¥12 / ¥36），接入走千问AI平台华北2北京端点 cn-beijing.maas.qianwenaiapi.com，地址与 Key 必须同地域，语音全双工预留 qwen3.8-omni-flash-realtime（边听边说能打断，下一步接；现在输入框听写与语音通话走浏览器语音识别加智者男声）。DeepSeek 留作备选与班子重活。Key 规矩：产品大脑走千问AI平台北京按量付费 Key（新平台 sk-ws- 开头、旧百炼 sk- 开头，客户自填、默认只存页面内存，勾选「记住 Key」才存本机浏览器并自动接通、可一键清除；内容框右上角小药丸与星光上的状态点一直标明大脑接通与否）；主人的阿里 Coding Plan（sk-sp- 开头）只用于交互式编程开发，禁止当产品后端，填进页面会被拦下；RunningHub 消费级会员 Key 调不了 LLM，它是班子的云端工场——调 AI 应用/工作流 API 出图、出视频、做数字人素材，入口收在星光里，填 Key 与工作流 ID 可发起真实测试调用，没填就是未接通、不假装。闲聊联网（主人定的）：闲聊伙伴身份下默认开启千问联网搜索（enable_search，turbo 策略），能查天气、新闻、最新消息等时效信息，问到这类问题会强制联网先查再答并注明日期与来源；织光专家答疑与拆活不联网，免得项目知识被网上的说法带偏；联网搜索由千问平台另行计费、走客户自己的账号，大脑面板里有开关可关；没接大脑或关了联网时，被问实时信息要如实说答不了最新的、不编造。星光里还有测试清单：填千问北京 Key 接大脑、闲聊一句（可问天气新闻验联网）、问织光专家问题、交一个活看请示、点蓝色声波按钮语音通话。输入框右侧麦克风是听写转文字、蓝色声波是语音通话，两者都驱动星云随说话音量变；星光里不再放重复的语音入口。接大脑排障常识：报 Failed to fetch 是请求没到千问、Key 还没被验过，不用关 API（API 开着才对）；千问接口允许浏览器直连，若所在应用拦页面外连，面板里有「存成文件，用浏览器打开」——存成单个文件用 Chrome/Edge/Safari 打开再填 Key 即可，文件不含 Key。" +
     "\n边界与现状（必须诚实）：这一页目前是前端演示原型，还没有服务器、数据库与真实 agent 集群后端；页面里的任务运行、生班子、虚拟桌面操控是模拟，不会动客户的真实电脑；记忆是示例库；分析按意图关键词匹配示例项目。你的大脑是客户填自己的模型 API Key、浏览器直连才接上的（通义千问、DeepSeek、本地 Ollama 或自定义接口），Key 默认只记内存刷新即忘，勾选记住才存本机浏览器自动接通。真操控与真后端班子要接服务器与本地助手，是下一步。被问到就如实说，不吹牛。" +
     "\n相邻项目：数字人陪伴（Shadow_Play）是主人的另一个独立项目——让亲人以数字形象重现聊天慰藉；织光未来可接入它，但两者不是同一项目，不要混为一谈。";
   var PLAN_SYSTEM = "你是皮影人，织光大管家。客户交了一件活，还没批准执行。你只做拆解计划，不执行、不声称已完成。" +
@@ -7775,15 +7782,20 @@ setTimeout(startRun, 650);
     if (!c) throw new Error("模型回了空内容（choices 为空或无正文）");
     return String(c).trim();
   }
-  function callOnce(base, messages, maxTokens, model, timeoutMs){
+  function requestBody(messages, maxTokens, model, extra){
+    var body = { model: model, messages: messages,
+                 temperature: 0.75, max_tokens: maxTokens || 800 };
+    if (extra) for (var k in extra) body[k] = extra[k];
+    return JSON.stringify(body);
+  }
+  function callOnce(base, messages, maxTokens, model, timeoutMs, extra){
     var headers = { "Content-Type": "application/json" };
     if (cfg.key) headers["Authorization"] = "Bearer " + cfg.key;
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || 90000) : null;
     return fetch(endpoint(base), {
       method: "POST", headers: headers,
-      body: JSON.stringify({ model: model, messages: messages,
-                             temperature: 0.75, max_tokens: maxTokens || 800 }),
+      body: requestBody(messages, maxTokens, model, extra),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(res){
       if (timer) clearTimeout(timer);
@@ -7795,14 +7807,14 @@ setTimeout(startRun, 650);
       /* fetch 通道被拦时，换 XMLHttpRequest 再敲一次同一地址：
          有些应用内嵌浏览器只拦其中一条。两条都断才算真断。 */
       if (err && err.name === "AbortError") throw err;
-      return callOnceXHR(base, messages, maxTokens, model, timeoutMs)
+      return callOnceXHR(base, messages, maxTokens, model, timeoutMs, extra)
         .catch(function(xhrErr){
           if (xhrErr && xhrErr.status) throw xhrErr;
           throw err;
         });
     });
   }
-  function callOnceXHR(base, messages, maxTokens, model, timeoutMs){
+  function callOnceXHR(base, messages, maxTokens, model, timeoutMs, extra){
     return new Promise(function(resolve, reject){
       var xhr = new XMLHttpRequest();
       xhr.open("POST", endpoint(base), true);
@@ -7819,8 +7831,7 @@ setTimeout(startRun, 650);
       xhr.ontimeout = function(){
         var e = new Error("timeout"); e.name = "AbortError"; reject(e);
       };
-      xhr.send(JSON.stringify({ model: model, messages: messages,
-                                 temperature: 0.75, max_tokens: maxTokens || 800 }));
+      xhr.send(requestBody(messages, maxTokens, model, extra));
     });
   }
   function callModel(messages, maxTokens, model, opts){
@@ -7829,9 +7840,17 @@ setTimeout(startRun, 650);
     opts = opts || {};
     var bases = candidateBases();
     var lastErr = null;
+    /* 闲聊联网：仅千问大脑带 enable_search（千问官方联网搜索）；
+       forced=true 时强制先查再答，否则由模型判断要不要查。 */
+    function searchExtra(){
+      if (!opts.webSearch || opts._searchDropped || cfg.provider !== "qwen") return null;
+      return { enable_search: true, include_tool_usage: true,
+               search_options: { search_strategy: "turbo",
+                                 forced_search: !!(opts.webSearch && opts.webSearch.forced) } };
+    }
     function attempt(i){
       if (i >= bases.length) throw lastErr;
-      return callOnce(bases[i], messages, maxTokens, useModel, opts.timeoutMs)
+      return callOnce(bases[i], messages, maxTokens, useModel, opts.timeoutMs, searchExtra())
         .then(function(reply){
           if (cfg.base !== bases[i]){
             cfg.base = bases[i];
@@ -7842,6 +7861,13 @@ setTimeout(startRun, 650);
         })
         .catch(function(err){
           lastErr = err;
+          /* 联网参数被拒（400，多半是所填模型不支持联网搜索）：
+             去掉联网在同一地址重试一次，聊天不断，联网下次再说。 */
+          if (opts.webSearch && !opts._searchDropped && err.status === 400){
+            opts._searchDropped = true;
+            if (opts.onSearchDropped) opts.onSearchDropped(err);
+            return attempt(i);
+          }
           /* 网络断、超时、Key 在该域名不认（401/403）、模型在该域名不存在（404）
              都换下一个北京域名再敲；其余错误（如 429 限流）直接报，不重复扣调用。 */
           var retryable = !err.status || err.status === 401 || err.status === 403 || err.status === 404;
@@ -7859,6 +7885,7 @@ setTimeout(startRun, 650);
         (cfg.modelDeep && cfg.modelDeep !== cfg.model ? " / 拆活专家 " + cfg.modelDeep : "");
     },
     lastModel: function(){ return cfg.lastModel; },
+    webSearchOn: function(){ return !!(cfg.webSearch && cfg.provider === "qwen"); },
     friendly: friendly,
     ask: function(text, identity, note){
       var mindRef = window.PiyingMind;
@@ -7882,12 +7909,26 @@ setTimeout(startRun, 650);
       if (note && note.justChat)
         lens += "\n\n【本轮要求】客户明确说只是普通聊天、没让你做任务（或质疑你不智能）：先承认没听清，" +
           "声明切回聊天状态、只陪聊不派活不动手，然后认真回应他刚才聊的内容，不要再往任务上引。";
+      /* 闲聊联网：闲聊伙伴身份 + 千问大脑 + 开关开着才联网；
+         织光专家与自我介绍不联网。问到时效信息强制先查再答，
+         其余闲聊由模型自己判断要不要查，省费用也快。 */
+      var webOn = cfg.webSearch && cfg.provider === "qwen" &&
+                  identity !== "expert" && !selfIntro;
+      var forced = webOn && /联网|上网查|查一下|查查|搜一下|最新|新闻|热搜|天气|气温|下雨|股价|股票|汇率|金价|油价|比分|赛果|实时|刚发生|最近(有|发生|什么)/.test(text);
+      if (webOn){
+        var now = new Date();
+        lens += "\n\n【本轮已开启联网搜索】今天是" + now.getFullYear() + "年" +
+          (now.getMonth() + 1) + "月" + now.getDate() + "日。" +
+          (forced ? "客户问的是时效信息：必须先联网查最新情况再回答，注明信息日期与来源名称；查不到就直说。"
+                  : "涉及天气、新闻、价格等时效信息时先联网查再答并注明日期与来源；普通闲聊不用查。");
+      }
       var msgs = [{ role:"system", content:SYSTEM + KNOWLEDGE + lens }]
         .concat(history.slice(-16))
         .concat([{ role:"user", content:text }]);
       /* 分层路由：专家答疑走 Max 档，闲聊走 Flash 档 */
       var useModel = identity === "expert" && cfg.modelDeep ? cfg.modelDeep : cfg.model;
-      return callModel(msgs, 800, useModel).then(function(reply){
+      return callModel(msgs, 800, useModel,
+        { webSearch: webOn ? { forced: forced } : false }).then(function(reply){
         var suggest = null;
         var m = reply.match(/【可执行[:：]([^】]+)】/);
         if (m){ suggest = m[1].trim(); reply = reply.replace(m[0], "").trim(); }
@@ -7917,6 +7958,7 @@ setTimeout(startRun, 650);
       goBtn = el("brainConnect"), offBtn = el("brainDisconnect"),
       btStatus = el("btBrainStatus"), btBtn = el("btBrainBtn"),
       rememberIn = el("brainRemember"), forgetBtn = el("brainForget"),
+      webIn = el("brainWebSearch"),
       pill = el("brainPill"), pillText = el("brainPillText"),
       starDot = el("starBrainDot");
 
@@ -7936,7 +7978,7 @@ setTimeout(startRun, 650);
     try {
       window.localStorage.setItem(LS_KEY, JSON.stringify({
         provider: cfg.provider, base: cfg.base, model: cfg.model,
-        modelDeep: cfg.modelDeep, key: cfg.key }));
+        modelDeep: cfg.modelDeep, key: cfg.key, webSearch: cfg.webSearch }));
       return true;
     } catch(e){ return false; }
   }
@@ -7965,7 +8007,8 @@ setTimeout(startRun, 650);
     if (pill){
       pill.className = "brain-pill" + (stateCls ? " " + stateCls : "");
       if (pillText) pillText.textContent = cfg.connected
-        ? "大脑已接通 · " + cfg.model
+        ? "大脑已接通 · " + cfg.model +
+          (cfg.provider === "qwen" ? (cfg.webSearch ? " · 闲聊联网开" : " · 闲聊联网关") : "")
         : cfg.connecting ? "正在接大脑…"
         : "未接大脑 · 规则陪聊 · 点我接上";
       pill.setAttribute("aria-label", cfg.connected
@@ -7979,7 +8022,9 @@ setTimeout(startRun, 650);
     var chatBox = el("gateChat"), first = el("gateFirstMsg");
     if (first && chatBox && chatBox.children.length === 1){
       var firstText = cfg.connected
-        ? "皮影人在，大脑已接通（" + cfg.model + "）。闲聊我是伙伴，聊织光我是专家；交活我先问你，点头才动手。打字、点麦克风听写、或点蓝色声波通话都行——你说话星云随你的声音起伏，我说话它随我的声音胀缩。"
+        ? "皮影人在，大脑已接通（" + cfg.model + "）。闲聊我是伙伴" +
+          (brain.webSearchOn() ? "、还能联网查天气新闻最新消息" : "") +
+          "，聊织光我是专家；交活我先问你，点头才动手。打字、点麦克风听写、或点蓝色声波通话都行——你说话星云随你的声音起伏，我说话它随我的声音胀缩。"
         : cfg.connecting
         ? "皮影人在。正在用你记住的 Key 给我接大脑，稍等一会儿——接通后内容框右上角会亮绿。先聊也行，我听着。"
         : "皮影人在。先说清一件要紧的：我现在还没接上大脑，是本页规则在陪聊——能聊，但答得浅、容易答偏。想让我真聪明，点内容框右上角「未接大脑 · 规则陪聊」，或点右下角星光 → 接上大脑，填你的千问北京 Key；勾上「记住 Key」，以后打开自动接通。没接大脑也能聊、也能交活，交活我先问你，点头才动手。";
@@ -8031,6 +8076,13 @@ setTimeout(startRun, 650);
   if (btBtn) btBtn.addEventListener("click", function(){
     window.dispatchEvent(new CustomEvent("piying:open-brain"));
   });
+  if (webIn) webIn.addEventListener("change", function(){
+    cfg.webSearch = !!webIn.checked;
+    if (hasSaved()) saveSaved();
+    syncStatus(cfg.webSearch
+      ? "闲聊联网开了：闲聊时他能自己上网查天气、新闻、最新消息再回答（仅千问大脑；联网搜索由千问另行计费）。"
+      : "闲聊联网关了：闲聊只靠模型自己的知识，实时信息答不了最新的。");
+  });
   sel.addEventListener("change", function(){
     applyPreset();
     if (cfg.connected) syncStatus("设置改了——点「测试连接并接上」换新大脑，旧的还连着。");
@@ -8041,6 +8093,7 @@ setTimeout(startRun, 650);
     cfg.model = modelIn.value.trim();
     cfg.modelDeep = modelDeepIn ? modelDeepIn.value.trim() : cfg.model;
     if (!cfg.modelDeep) cfg.modelDeep = cfg.model;
+    cfg.webSearch = webIn ? !!webIn.checked : true;
     /* 清洗粘贴的 Key：去掉引号、Bearer 前缀、KEY= 前缀与内部空白，
        免得一个看不见的字符让请求在浏览器里直接报废。 */
     cfg.key = keyIn.value.trim()
@@ -8094,7 +8147,8 @@ setTimeout(startRun, 650);
         }
         syncStatus((auto ? "记住的 Key 自动接通了" : "大脑接上了") +
           "，两档都应了：" + brain.label() +
-          "。闲聊走快档、拆活与专家走稳档；规矩不变——聊天不动手，交活先问你。" +
+          "。闲聊走快档" + (brain.webSearchOn() ? "并已开联网（能查天气、新闻、最新消息）" : "") +
+          "、拆活与专家走稳档；规矩不变——聊天不动手，交活先问你。" +
           rememberNote);
         window.dispatchEvent(new CustomEvent("piying:brain-connected",
           { detail:{ auto:!!auto } }));
@@ -8255,6 +8309,8 @@ setTimeout(startRun, 650);
     if (modelDeepIn) modelDeepIn.value = savedBrain.modelDeep || modelIn.value;
     keyIn.value = savedBrain.key;
     if (rememberIn) rememberIn.checked = true;
+    if (webIn && typeof savedBrain.webSearch === "boolean")
+      webIn.checked = savedBrain.webSearch;
     cfg.connecting = true;
     syncStatus("发现你记住的 Key，正在自动接大脑（" + savedBrain.model +
       "）…接通后内容框右上角会亮绿。");
