@@ -2349,7 +2349,7 @@
           也不用去平台关什么开关。千问接口本身允许浏览器直连；若你是在某个应用里打开这一页，
           应用可能拦了页面往外发请求。这时把这一页存成文件、用电脑或手机浏览器（Chrome / Edge / Safari）打开，
           再在那个页面里填 Key 接大脑，就绕开了拦截。存下的文件不含你的 Key（保存前已抹掉），
-          只是预录语音文件不会跟着走，聊天和大脑不受影响。</p>
+          形态图片和预录语音会一并打包进文件，十种形态一个不少。</p>
         <div class="brain-row">
           <button type="button" class="brain-alt" id="brainDownload">存成文件，用浏览器打开</button>
           <button type="button" class="brain-off" id="brainCopyDiag">复制诊断结果</button>
@@ -8154,6 +8154,36 @@ setTimeout(startRun, 650);
      千问接口允许浏览器直连（跨域头齐全），在 Chrome/Edge/Safari 里
      填 Key 即可接上。保存前抹掉所有输入框内容，Key 不进文件。 */
   var lastDiag = "";
+  /* 导出打包：找出页面里全部本地图片/语音路径，逐个抓下
+     转成 data URI 内联，导出的单个文件自带全部形态图片
+     与声音，不再出现某个形态主体丢失。 */
+  function inlineAssets(html){
+    var found = html.match(/assets\/[A-Za-z0-9._-]+\.(?:webp|png|jpe?g|mp3)/g) || [];
+    var uniq = [];
+    found.forEach(function(p){ if (uniq.indexOf(p) < 0) uniq.push(p); });
+    if (!uniq.length || !window.fetch)
+      return Promise.resolve({ html:html, missing:uniq });
+    return Promise.all(uniq.map(function(p){
+      return fetch(p).then(function(r){
+        if (!r.ok) throw new Error("bad");
+        return r.blob();
+      }).then(function(blob){
+        return new Promise(function(res){
+          var rd = new FileReader();
+          rd.onload = function(){ res([p, rd.result]); };
+          rd.onerror = function(){ res([p, null]); };
+          rd.readAsDataURL(blob);
+        });
+      }).catch(function(){ return [p, null]; });
+    })).then(function(pairs){
+      var missing = [];
+      pairs.forEach(function(pr){
+        if (pr[1]) html = html.split(pr[0]).join(pr[1]);
+        else missing.push(pr[0]);
+      });
+      return { html:html, missing:missing };
+    });
+  }
   var dlBtn = el("brainDownload"), copyBtn = el("brainCopyDiag");
   if (dlBtn) dlBtn.addEventListener("click", function(){
     try {
@@ -8176,15 +8206,25 @@ setTimeout(startRun, 650);
       var cfb = clone.querySelector("#brainForget");
       if (cfb) cfb.setAttribute("hidden", "");
       var html = "<!doctype html>\n" + clone.outerHTML;
-      var blob = new Blob([html], { type:"text/html;charset=utf-8" });
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "StageWeave-织光-皮影人.html";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
-      syncStatus("文件已存下（不含你的 Key）。用电脑或手机浏览器（Chrome / Edge / Safari）打开它，" +
-        "点右下角星光 → 接上大脑，填同一个北京 Key 点「测试连接并接上」。" +
-        "若这个应用连下载也拦了、没存下来，把这句话发给我，我换一条路给你。");
+      /* 把形态图片与语音全部内联进单个文件：残缺红面具、
+         文明与火、皮影人戏的图片和智者男声都跟着文件走，
+         单独打开文件也不会缺形态。抓不到的保持原路径。 */
+      syncStatus("正在把图片和声音打包进单个文件，稍等几秒……");
+      inlineAssets(html).then(function(packed){
+        var blob = new Blob([packed.html], { type:"text/html;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "StageWeave-织光-皮影人.html";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        syncStatus(packed.missing.length
+          ? "文件已存下（不含你的 Key），但有 " + packed.missing.length +
+            " 个图片/声音没打包进去（" + packed.missing.join("、") +
+            "），对应形态在文件里会缺主体——把这句发给我，我换一条路给你补全。"
+          : "文件已存下（不含你的 Key，图片声音都打包在里面，十种形态齐全）。用电脑或手机浏览器（Chrome / Edge / Safari）打开它，" +
+            "点右下角星光 → 接上大脑，填同一个北京 Key 点「测试连接并接上」。" +
+            "若这个应用连下载也拦了、没存下来，把这句话发给我，我换一条路给你。");
+      });
     } catch(e){
       syncStatus("存文件被这个应用拦了（" + (e && e.message ? e.message : e) +
         "）。把这句报错原话发给我，我换一条路给你接大脑。", true);
@@ -12236,14 +12276,16 @@ setTimeout(startRun, 650);
      同步。专家身份自动切它。 */
   var RF_IMGS = {};
   /* 路径必须写全字面量，且与文明与火正面图同写法（逗号后
-     单空格）：动态拼接、对齐多空格、注释里重复写路径，
-     导出单文件时都会漏内联或被注释抢先替换，面具主体
-     整张丢失（只剩碎片和眼光）。注释里不要写出路径。 */
-  [["front", "assets/asset-10.webp"],
-   ["left45", "assets/asset-11.webp"],
-   ["side", "assets/asset-12.webp"],
-   ["back", "assets/asset-13.webp"],
-   ["right45", "assets/asset-14.webp"]].forEach(function(pair){
+     单空格、单条数组）：动态拼接、对齐多空格、多条数组、
+     注释里重复写路径，导出单文件时都会漏内联或被注释抢先
+     替换，面具主体整张丢失（只剩碎片和眼光）。每张图单独
+     一条单元素数组逐个加载，注释里不要写出路径。 */
+  [["front", "assets/asset-10.webp"]].forEach(loadRedfaceImg);
+  [["left45", "assets/asset-11.webp"]].forEach(loadRedfaceImg);
+  [["side", "assets/asset-12.webp"]].forEach(loadRedfaceImg);
+  [["back", "assets/asset-13.webp"]].forEach(loadRedfaceImg);
+  [["right45", "assets/asset-14.webp"]].forEach(loadRedfaceImg);
+  function loadRedfaceImg(pair){
     var name = pair[0];
     var im = new Image();
     im.onload = function(){
@@ -12273,7 +12315,7 @@ setTimeout(startRun, 650);
     };
     im.src = pair[1];
     RF_IMGS[name] = im;
-  });
+  }
   /* 偏航关键帧（度）：图 / 是否镜像 / 眼位(图内归一坐标) / 横向透视 */
   var RF_KEYS = [
     { deg:-180, img:"back",    flip:false, eye:null,        sx:.98 },
@@ -12973,10 +13015,14 @@ setTimeout(startRun, 650);
      背光涨、眼光电路更亮，打字时字落方位亮起。灵敏
      对标墨线星云，星光小形态同一朝向同步。 */
   var SH_IMGS = {};
-  [["front", "assets/asset-16.webp"],
-   ["a45", "assets/asset-17.webp"],
-   ["side", "assets/asset-18.webp"],
-   ["back", "assets/asset-19.webp"]].forEach(function(pair){
+  /* 路径写法与文明与火正面图一致（全字面量、逗号后单空格、
+     单条数组逐个加载），否则导出单文件时漏内联、头茬主体
+     整张丢失；注释里不要写出路径。 */
+  [["front", "assets/asset-16.webp"]].forEach(loadShadowImg);
+  [["a45", "assets/asset-17.webp"]].forEach(loadShadowImg);
+  [["side", "assets/asset-18.webp"]].forEach(loadShadowImg);
+  [["back", "assets/asset-19.webp"]].forEach(loadShadowImg);
+  function loadShadowImg(pair){
     var im = new Image();
     im.onload = function(){
       /* 预渲染影子与背光晕的剪影：同一张图的轮廓，
@@ -13027,7 +13073,7 @@ setTimeout(startRun, 650);
     };
     im.src = pair[1];
     SH_IMGS[pair[0]] = im;
-  });
+  }
   /* 偏航关键帧（度）：图 / 是否镜像 / 横向透视。侧棱只轻
      收一点，背面两端同向，跨 ±180 不跳。 */
   var SH_KEYS = [
