@@ -12698,24 +12698,27 @@ setTimeout(startRun, 650);
     var doUpdate = !mini || gate.hidden;
     var dt = (doUpdate && flameLastT) ? clampNum(t - flameLastT, 0, .05) : 0;
     if (doUpdate) flameLastT = t;
+    /* 降速：整团火走慢时钟（约 0.45 倍速），缓缓摇曳，
+       样子不变；点按涟漪仍用真实时间即时回应 */
+    var ft = t * .45;
     var breath = reduced ? 0
-      : Math.sin(t * 1.15) * .5 + Math.sin(t * .71 + 1.3) * .5;
+      : Math.sin(ft * 1.15) * .5 + Math.sin(ft * .71 + 1.3) * .5;
     /* 整团游动漂移：不钉在原地，像活物在黑暗里浮游 */
     if (!mini && !reduced){
-      cx += Math.sin(t * .23) * R * .05 + Math.sin(t * .14 + 2) * R * .028;
-      cy += Math.cos(t * .19) * R * .04 + Math.sin(t * .12) * R * .02;
+      cx += Math.sin(ft * .23) * R * .05 + Math.sin(ft * .14 + 2) * R * .028;
+      cy += Math.cos(ft * .19) * R * .04 + Math.sin(ft * .12) * R * .02;
     }
     var grow = 1 - morphPulse * .5;
     var flare = reduced ? 0
-      : Math.pow(Math.max(0, Math.sin(t * .42 + 1.7)), 10) * .13;
+      : Math.pow(Math.max(0, Math.sin(ft * .42 + 1.7)), 10) * .13;
     /* 四元数朝向分解（与皮影人戏同款）：法线偏航决定透视
        收放与背面镜像，残余旋转决定俯仰翻转/滚转投影。
        纯左右转连续收放不换图，上下拖翻过焰尖到倒置，
        斜拖带滚转；前后左右上下远近全程丝滑 360 度。 */
     var qEff = flameView.q;
     if (!reduced && !flameView.resetting)
-      qEff = inkQMul(inkQAxis(0, 1, 0, Math.sin(t * .31) * .04),
-              inkQMul(inkQAxis(1, 0, 0, Math.sin(t * .26 + 1) * .025),
+      qEff = inkQMul(inkQAxis(0, 1, 0, Math.sin(ft * .31) * .04),
+              inkQMul(inkQAxis(1, 0, 0, Math.sin(ft * .26 + 1) * .025),
                       qEff));
     var qw = qEff[0], qx = qEff[1], qy = qEff[2], qz = qEff[3];
     var nX = 2 * (qx * qz + qw * qy),
@@ -12753,10 +12756,10 @@ setTimeout(startRun, 650);
     var oy = cy + R * (mini ? .02 : .16) + morphPulse * R * .34;
     var wind = clampNum(formView.swayX / 70, -1, 1) * .55 +
                clampNum(flameView.omY, -1.8, 1.8) * .22 +
-               (reduced ? 0 : Math.sin(t * .8) * .05);
+               (reduced ? 0 : Math.sin(ft * .8) * .05);
     var tilt = clampNum(flameView.omY, -2, 2) * .045 +
                clampNum(inkView.velX, -60, 60) * .0011 +
-               (reduced ? 0 : Math.sin(t * .4) * .018);
+               (reduced ? 0 : Math.sin(ft * .4) * .018);
     var stir = mini ? 0 : inkView.stir;
     /* 指针在图内坐标：v=0 光环底，v=1 焰尖 */
     var pv = -9, pxLocal = 0;
@@ -12790,8 +12793,8 @@ setTimeout(startRun, 650);
         var ea = rnd(0, 6.283), er = Math.sqrt(Math.random()) * .58;
         flameEmbers.push({ x:Math.cos(ea) * er, z:Math.sin(ea) * er,
           y:.88 + rnd(-.04, .06), vx:rnd(-.07, .07),
-          vy:rnd(-.95, -.5) * (1 + amp * .8), life:0,
-          max:rnd(1.0, 2.3), sz:rnd(.008, .022), ph:rnd(0, 6.28),
+          vy:rnd(-.48, -.25) * (1 + amp * .8), life:0,
+          max:rnd(1.9, 4.2), sz:rnd(.008, .022), ph:rnd(0, 6.28),
           cyan:Math.random() < .45 });
       }
       if (flameEmbers.length > 170)
@@ -12800,8 +12803,8 @@ setTimeout(startRun, 650);
       flameEmbers = flameEmbers.filter(function(p){
         p.life += dt;
         p.x += (p.vx + wind * .3 * p.life +
-                Math.sin(t * 1.6 + p.ph) * .05) * dt;
-        p.y += p.vy * dt; p.vy -= dt * .08;
+                Math.sin(ft * 1.6 + p.ph) * .05) * dt;
+        p.y += p.vy * dt; p.vy -= dt * .04;
         if (!mini && inkView.hoverOn && stir > .02){
           var ddx = (p.x * cosY + p.z * sinY) - hxN, ddy = p.y - hyN;
           var dd = Math.hypot(ddx, ddy);
@@ -12875,15 +12878,15 @@ setTimeout(startRun, 650);
         var depth = Math.sin(Math.PI * Math.min(1, .10 + v * .88));
         var xoff = wind * R * .34 * Math.pow(v, 1.7) +
           (reduced ? 0 :
-            Math.sin(t * (1.15 + amp * 1.0) - v * 5.4 +
-                     Math.sin(t * .45) * .6) *
+            Math.sin(ft * (1.15 + amp * 1.0) - v * 5.4 +
+                     Math.sin(ft * .45) * .6) *
               R * .022 * v * (1 + amp * 1.6 + stir * .9) +
-            Math.sin(t * 2.3 - v * 9) * R * .008 * v) +
+            Math.sin(ft * 2.3 - v * 9) * R * .008 * v) +
           /* 纵深视差：焰身中段随转动错开最多，光环/焰尖少 */
           sinY * R * .15 * (depth - .45);
         var wScale = widthMul *
           (1 + (reduced ? 0 :
-             .018 * Math.sin(v * 8 - t * 1.6) * (.5 + amp)) +
+             .018 * Math.sin(v * 8 - ft * 1.6) * (.5 + amp)) +
            .10 * sinY * (depth - .5));
         if (pv > -1 && pv < 2){
           var dv = v - pv;
@@ -12903,7 +12906,7 @@ setTimeout(startRun, 650);
         }
         var dw = destW * wScale;
         var destY = -H / 2 + i * stripH +
-          (reduced ? 0 : Math.sin(t * 1.4 - v * 6) * R * .006 * v);
+          (reduced ? 0 : Math.sin(ft * 1.4 - v * 6) * R * .006 * v);
         c2.drawImage(src, 0, i * srcH, iw, srcH,
                      -dw / 2 + xoff * flip, destY, dw, stripH + .3);
       }
@@ -12934,7 +12937,7 @@ setTimeout(startRun, 650);
         (.34 + breath * .08 + amp * .3 + typePulse * .2).toFixed(3) + ")";
       c2.lineWidth = Math.max(.8, R * .006);
       c2.setLineDash([R * .055, R * .04]);
-      c2.lineDashOffset = -t * R * .22 - yawEff * R * .3;
+      c2.lineDashOffset = -ft * R * .22 - yawEff * R * .3;
       c2.beginPath();
       c2.ellipse(0, ringY, ringRx, ringRy, 0, 0, 6.29);
       c2.stroke();
@@ -12943,7 +12946,7 @@ setTimeout(startRun, 650);
     var orbitN = mini ? 10 : 18;
     for (var oi = 0; oi < orbitN; oi++){
       var oa = oi / orbitN * 6.283 + yawEff +
-        (reduced ? 0 : t * (.7 + amp * 1.1));
+        (reduced ? 0 : ft * (.7 + amp * 1.1));
       var ox = Math.cos(oa) * ringRx, oy2 = ringY + Math.sin(oa) * ringRy;
       var front = .45 + .55 * (Math.sin(oa) * .5 + .5);
       c2.fillStyle = oi % 3 === 0
