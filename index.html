@@ -2192,8 +2192,15 @@
     font-size:12.5px;font-weight:700;cursor:pointer;
     background:rgba(127,29,29,.9);color:#fff;border:1px solid rgba(248,113,113,.8)}
   .voice-alert button:hover{background:rgba(185,28,28,.95)}
-  /* 音色选择：5 个候选逐个试听同一句，点选定为皮影人的声音 */
+  /* 音色选择：只留男声安德雷、女声芊悦两个，试听同一句，点选定为皮影人的声音 */
   .voice-pick{display:grid;gap:8px}
+  .voice-pick-status{margin:0 0 9px;padding:8px 11px;border-radius:10px;
+    font-size:12.5px;line-height:1.65;color:#c7d2fe;
+    background:rgba(30,41,82,.55);border:1px solid rgba(120,150,255,.35)}
+  .voice-pick-status.bad{color:#fecaca;background:rgba(69,10,10,.55);
+    border-color:rgba(248,113,113,.55)}
+  .voice-pick-status.ok{color:#bbf7d0;background:rgba(5,46,22,.5);
+    border-color:rgba(74,222,128,.45)}
   .voice-pick-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
     padding:9px 11px;border-radius:12px;background:rgba(8,14,34,.55);
     border:1px solid rgba(120,150,255,.28)}
@@ -2604,9 +2611,10 @@
     <p class="star-note">试音走的正是聊天回复同一条出声通路（试音音量拉满）：接了千问大脑先走阿里云云端合成（qwen3-tts-flash，按字计费走你的账号），用下面选定的音色，回复走阿里云分句合成逐段核对（完整性优先于速度：全文分段、每段确认真播到尾才进下一段，合成断尾/提前结束/卡住都自动补念这一段，实在不行才改浏览器合成兜底续念剩余并明说）；下面「逐段核对」一段一行写明每段念完没有、音频几秒、补念过几次，没全部念完绝不报成功。没接大脑只有浏览器合成，这台机器的引擎若排队不开口就没声——接上大脑才有云端声音。无痕窗口读不到记住的 Key，每次打开重填一次接通即可。听不见就看上面哪一行标红：云端声音、本机存储、浏览器合成、中文音色、手势解锁、音量、最近一次出声结果都写明，照着办法处理。聊天回复出声失败时，输入框上方也会直接写明原因和办法，不会只出文字装没事。</p>
   </div>
   <div class="star-section" aria-label="皮影人的音色" id="voicePickSection">
-    <h3>🎙 皮影人的音色 · 5 个候选，听完自己选</h3>
+    <h3>🎙 皮影人的音色 · 只留两个：男声安德雷 / 女声芊悦</h3>
+    <p class="voice-pick-status" id="voicePickStatus" aria-live="polite">点「试听」听同一句，点「选这个」定下来。</p>
     <div class="voice-pick" id="voicePickList"></div>
-    <p class="star-note" id="voicePickNote">每个都点「试听」听同一句，喜欢哪个点「选这个」——聊天、通话、呼唤都用选定的声音，并记住你的选择。试听走阿里云云端分句合成逐段核对（qwen3-tts-flash 官方音色，念完整句才算试成），要先接上千问大脑；没接大脑时点试听会明说，不拿浏览器合成冒充。</p>
+    <p class="star-note" id="voicePickNote">男声已定为安德雷 Andre（默认就是他）；女声是芊悦 Cherry——阿里云官方音色里阳光亲切、甜美自然的年轻女声，气质最接近豆包（不是豆包本人、不是克隆）。点「试听」听同一句，点「选这个」切换——聊天、通话、呼唤都用选定的声音，并记住你的选择；也可以直接跟他说「换成女声」「换成男声」。就这两个声音，没有别的备选。试听走阿里云云端分句合成逐段核对（qwen3-tts-flash 官方音色，念完整句才算试成），要先接上千问大脑；没接大脑时点试听会在上面状态行明说原因，不拿浏览器合成冒充、不会点了没反应。</p>
   </div>
   <div class="star-section" aria-label="测试清单">
     <h3>🧪 测试清单 · 照着走一遍</h3>
@@ -2637,8 +2645,12 @@
     <h3>🛡 回归清单 · 修好的不许回退</h3>
     <ol class="test-list reg-list" id="regList">
       <li data-reg="voice"><span class="no">·</span>
-        <span class="tx"><b>聊天回复出声（智者浑厚男声）</b>
+        <span class="tx"><b>聊天回复出声（男声安德雷默认，可切女声芊悦）</b>
           <span>打字、听写、通话的回复都开口，不只出文字。</span>
+          <span class="reg-note"></span></span></li>
+      <li data-reg="voicegender"><span class="no">·</span>
+        <span class="tx"><b>只留男声安德雷 / 女声芊悦，试听点得动</b>
+          <span>音色区就这两个；说「换成女声」「换成男声」真切换并记住，聊天、通话、呼唤同一声音。试听按钮按下时不许被列表重建摘掉，点了必须出声或在状态行明说原因。</span>
           <span class="reg-note"></span></span></li>
       <li data-reg="echo"><span class="no">·</span>
         <span class="tx"><b>回声抑制</b>
@@ -3738,7 +3750,7 @@ stageweave.<span class="k">voice</span>(<span class="s">"zh-CN"</span>)  <span c
     </div>
   </section>
 
-  <footer>StageWeave 织光 · Stage 舞台 + Weave 编织，节点为经纬，数据为光线。让自由登上台面。视觉总纲：惊艳酷炫、自由新鲜、新颖创新、积极智能、适配产出、应用传播——围绕时间、空间、物质、运动四层呈现，有利于企业、有利于人民、有利于国家，让整个社会积极向上。当前为交互演示：节点运行、接入流程与平台改造均为模拟（未连接微信等真实平台，红包转账为演示效果），前端识别实验室为浏览器真实静态解析（只解析不执行、不上传；真实后端另加运行时探针与交互记录），皮影人（大管家）为前端演示（双重身份随话题自己换：闲聊时是能自由闲扯的通用伙伴、聊织光时是懂项目一切的织光专家；双状态：聊天状态打字/开口都能陪聊，可接上真大脑（默认通义千问分层：闲聊 Flash 档、拆活与专家 Max 档、语音预留 Qwen-Omni-Realtime；客户填自己的千问AI平台北京按量 Key（sk-ws- 或旧 sk-）、浏览器直连北京端点 cn-beijing.maas.qianwenaiapi.com，闲聊 qwen3.8-flash、拆活专家 qwen3.8-max，也可换 DeepSeek / 本地 Ollama / 自定义接口，Key 默认只记内存刷新即忘、勾选记住才存本机浏览器自动接通、聊天发给所选模型，Coding Plan 的 sk-sp- Key 会被拦下；若所在应用拦页面外连（报 Failed to fetch、不用关 API），面板可把本页存成文件用浏览器打开再接，存下文件不含 Key；未接时由本页规则陪聊；RunningHub 工场入口收在星光里，消费级会员 Key 可调 AI 应用/工作流 API，填 Key 与工作流 ID 后可发起真实测试调用、可能消耗会员额度，未填即未接通）；听出是件活自动切做任务状态并先问是否执行，客户点头才开干，干完切回聊天；喊他名字这团游动的星云就胀动应答并听下一句；真实拆解意图、按关键词生成角色、按权限档位审批，在虚拟桌面模拟操控鼠标键盘，不操控你的真实电脑，记忆为示例库；真操控与后端班子待接服务器与本地助手），语音识别为浏览器真实能力（需授权麦克风）；配乐由浏览器实时合成（WebAudio 生成，非录制曲目），你选的本地音乐只在本机播放、不上传；十一种形态各有针对性背景音乐（墨线空灵、神经电子脉冲、雾气氛围、粒子轻快、黑洞深邃低频、闪电电弧、尘埃微光、残缺红面具冷峻、文明与火温暖升腾、皮影人戏锣鼓弦乐、神经核心深空脉冲），程序生成不依赖外部文件、切形态平滑过渡，与皮影人说话/通话音量分开且说话通话时自动压低，星光里有开关与音量滑杆、偏好记住。客户所有设置要求都可通过对话或语音下令执行并口头确认（背景音乐10%、关掉背景音乐、声音大一点/小一点、特效慢下来/快一点/速度50%/恢复正常速度、换成文明与火、打开/关闭语音呼唤、闲聊联网关掉、状态身份、打开工具/各站等），滑杆开关只是兜底；音乐只响一首，关掉背景音乐全部停、打开只放当前形态一首。入口皮影人（声纹墨线星云——声音驱动的生成式丝线，即视频中随语音变形的黑丝线团，它不自顾自游动，而是随对话变化：你打字时每敲一字丝线向内收一记、字落方位亮起，开口授权麦克风后由真实音量驱动胀缩；你说完它逐字吸入、收缩思考一拍，回复再逐字向外荡开、标点停顿，情绪与问句感叹也进形体；安静时只剩轻呼吸——与神经脉络 / 雾气 / 粒子 / 黑洞 / 闪电 / 尘埃 / 残缺红面具 / 文明与火 / 皮影人戏 / 神经核心（360个节点的斐波那契球体，深紫黑底、球面点阵经纬线、青绿到紫红渐变，随语音音量变形并发出脉冲）共十一种形态，及呼吸星光按钮）为前端演示：形态动画在本页真实绘制，分析按你写的意图关键词匹配示例项目并拽出对应工具，未连接你的真实项目文件；真分析要接后端与本地助手。输入框右侧两个按钮：麦克风是听写（说话实时转成文字进输入框，再点停下），蓝色声波是语音通话（连续对话、能打断、再点挂断，转写进内容显示框）；两者都让星云随说话的人变——你说话它随你的真实音量起伏，他说话它随他的声音胀缩，停顿缓缓呼吸。语音识别由浏览器提供并处理（可能经浏览器厂商的识别服务），需授权麦克风，本页不保存录音；若所在应用拦麦克风，存成文件用浏览器打开即可；他开口应答是智者浑厚男声（气质取向低沉、从容的智者旁白，不是摩根·弗里曼或任何真人的声音克隆）：没接大脑时常用应答为预先录好的深沉中文男声；接上千问大脑后回复走阿里云云端语音合成（qwen3-tts-flash，星光里 5 个候选音色试听选定、聊天通话呼唤同一声音，分句合成逐段核对念完整句、断了补念这一段并明说，按字计费走客户自己的千问账号），不依赖本机语音合成，浏览器合成挑本机最沉的男声压低放慢只作兜底；没接大脑只有浏览器合成。无痕窗口读不到记住的 Key，每次重填接通后云端声音照常。</footer>
+  <footer>StageWeave 织光 · Stage 舞台 + Weave 编织，节点为经纬，数据为光线。让自由登上台面。视觉总纲：惊艳酷炫、自由新鲜、新颖创新、积极智能、适配产出、应用传播——围绕时间、空间、物质、运动四层呈现，有利于企业、有利于人民、有利于国家，让整个社会积极向上。当前为交互演示：节点运行、接入流程与平台改造均为模拟（未连接微信等真实平台，红包转账为演示效果），前端识别实验室为浏览器真实静态解析（只解析不执行、不上传；真实后端另加运行时探针与交互记录），皮影人（大管家）为前端演示（双重身份随话题自己换：闲聊时是能自由闲扯的通用伙伴、聊织光时是懂项目一切的织光专家；双状态：聊天状态打字/开口都能陪聊，可接上真大脑（默认通义千问分层：闲聊 Flash 档、拆活与专家 Max 档、语音预留 Qwen-Omni-Realtime；客户填自己的千问AI平台北京按量 Key（sk-ws- 或旧 sk-）、浏览器直连北京端点 cn-beijing.maas.qianwenaiapi.com，闲聊 qwen3.8-flash、拆活专家 qwen3.8-max，也可换 DeepSeek / 本地 Ollama / 自定义接口，Key 默认只记内存刷新即忘、勾选记住才存本机浏览器自动接通、聊天发给所选模型，Coding Plan 的 sk-sp- Key 会被拦下；若所在应用拦页面外连（报 Failed to fetch、不用关 API），面板可把本页存成文件用浏览器打开再接，存下文件不含 Key；未接时由本页规则陪聊；RunningHub 工场入口收在星光里，消费级会员 Key 可调 AI 应用/工作流 API，填 Key 与工作流 ID 后可发起真实测试调用、可能消耗会员额度，未填即未接通）；听出是件活自动切做任务状态并先问是否执行，客户点头才开干，干完切回聊天；喊他名字这团游动的星云就胀动应答并听下一句；真实拆解意图、按关键词生成角色、按权限档位审批，在虚拟桌面模拟操控鼠标键盘，不操控你的真实电脑，记忆为示例库；真操控与后端班子待接服务器与本地助手），语音识别为浏览器真实能力（需授权麦克风）；配乐由浏览器实时合成（WebAudio 生成，非录制曲目），你选的本地音乐只在本机播放、不上传；十一种形态各有针对性背景音乐（墨线空灵、神经电子脉冲、雾气氛围、粒子轻快、黑洞深邃低频、闪电电弧、尘埃微光、残缺红面具冷峻、文明与火温暖升腾、皮影人戏锣鼓弦乐、神经核心深空脉冲），程序生成不依赖外部文件、切形态平滑过渡，与皮影人说话/通话音量分开且说话通话时自动压低，星光里有开关与音量滑杆、偏好记住。客户所有设置要求都可通过对话或语音下令执行并口头确认（背景音乐10%、关掉背景音乐、声音大一点/小一点、特效慢下来/快一点/速度50%/恢复正常速度、换成文明与火、打开/关闭语音呼唤、闲聊联网关掉、状态身份、打开工具/各站等），滑杆开关只是兜底；音乐只响一首，关掉背景音乐全部停、打开只放当前形态一首。入口皮影人（声纹墨线星云——声音驱动的生成式丝线，即视频中随语音变形的黑丝线团，它不自顾自游动，而是随对话变化：你打字时每敲一字丝线向内收一记、字落方位亮起，开口授权麦克风后由真实音量驱动胀缩；你说完它逐字吸入、收缩思考一拍，回复再逐字向外荡开、标点停顿，情绪与问句感叹也进形体；安静时只剩轻呼吸——与神经脉络 / 雾气 / 粒子 / 黑洞 / 闪电 / 尘埃 / 残缺红面具 / 文明与火 / 皮影人戏 / 神经核心（360个节点的斐波那契球体，深紫黑底、球面点阵经纬线、青绿到紫红渐变，随语音音量变形并发出脉冲）共十一种形态，及呼吸星光按钮）为前端演示：形态动画在本页真实绘制，分析按你写的意图关键词匹配示例项目并拽出对应工具，未连接你的真实项目文件；真分析要接后端与本地助手。输入框右侧两个按钮：麦克风是听写（说话实时转成文字进输入框，再点停下），蓝色声波是语音通话（连续对话、能打断、再点挂断，转写进内容显示框）；两者都让星云随说话的人变——你说话它随你的真实音量起伏，他说话它随他的声音胀缩，停顿缓缓呼吸。语音识别由浏览器提供并处理（可能经浏览器厂商的识别服务），需授权麦克风，本页不保存录音；若所在应用拦麦克风，存成文件用浏览器打开即可；他开口应答是智者浑厚男声（气质取向低沉、从容的智者旁白，不是摩根·弗里曼或任何真人的声音克隆）：没接大脑时常用应答为预先录好的深沉中文男声；接上千问大脑后回复走阿里云云端语音合成（qwen3-tts-flash，星光里男声安德雷（默认）/女声芊悦试听切换、聊天通话呼唤同一声音，分句合成逐段核对念完整句、断了补念这一段并明说，按字计费走客户自己的千问账号），不依赖本机语音合成，浏览器合成挑本机最沉的男声压低放慢只作兜底；没接大脑只有浏览器合成。无痕窗口读不到记住的 Key，每次重填接通后云端声音照常。</footer>
 </div>
 
 
@@ -7637,8 +7649,13 @@ setTimeout(startRun, 650);
     }
     return lv;
   }
-  /* 给本机中文嗓音打分：深沉男声优先，女声靠后 */
-  function scoreVoice(v){
+  /* 给本机中文嗓音打分：当前选男声就深沉男声优先，
+     选女声（芊悦）就甜美女声优先——兜底也不能串性别 */
+  function wantFemale(id){
+    return (id || (typeof cloudVoiceId !== "undefined"
+      ? cloudVoiceId : "")) === "Cherry";
+  }
+  function scoreVoice(v, fem){
     var name = v.name || "", lang = (v.lang || "").toLowerCase(), s = 0;
     if (lang.indexOf("zh") !== 0 && lang.indexOf("cmn") !== 0) return -9999;
     s += 40;
@@ -7650,19 +7667,23 @@ setTimeout(startRun, 650);
     if (/yunxi|云希/i.test(name)) s += 34;
     if (/yu-?shu|li-?mu/i.test(name)) s += 28;
     if (/male|男/i.test(name)) s += 25;
-    if (/tingting|mei-?jia|sin-?ji|yaoyao|huihui|xiao|female|女|婷|美佳|瑶|慧慧|晓/i.test(name)) s -= 80;
+    if (/tingting|mei-?jia|sin-?ji|yaoyao|huihui|xiao|female|女|婷|美佳|瑶|慧慧|晓/i.test(name))
+      s += fem ? 80 : -80;
+    if (fem && /yunyang|云扬|yunjian|云健|kangkang|康康|yunye|云野|male|男/i.test(name))
+      s -= 90;
     if (/google/i.test(name)) s -= 12;
     if (v.default) s += 2;
     return s;
   }
-  function pickVoice(){
+  function pickVoice(fem){
+    if (fem === undefined) fem = wantFemale();
     if (!("speechSynthesis" in window)) return null;
     var vs = [];
     try { vs = window.speechSynthesis.getVoices() || []; } catch(e){}
     if (!vs.length) return chosen;
     var best = null, bestScore = -1e9;
     vs.forEach(function(v){
-      var sc = scoreVoice(v);
+      var sc = scoreVoice(v, fem);
       if (sc > bestScore){ bestScore = sc; best = v; }
     });
     if (best && bestScore > -9000){ chosen = best; chosenName = best.name || ""; }
@@ -7681,10 +7702,14 @@ setTimeout(startRun, 650);
      （官方文档：POST /api/v1/services/aigc/multimodal-generation/
      generation，模型 qwen3-tts-flash，input 带 text/voice/
      language_type，返回 output.audio.url 整段音频），与大脑共用
-     同一个北京 Key。音色由客户在星光里 5 选 1（官方
-     qwen3-tts-flash 非实时音色列表，皆普通话男声、智者浑厚
-     取向），选定后记住，聊天/通话/呼唤都用它；被拒时换
-     「晨煦 Ethan」再试，试听则严格用候选音色、绝不偷换。
+     同一个北京 Key。音色在星光里选（官方 qwen3-tts-flash
+     非实时音色列表）：男声主人已定安德雷 Andre 为默认，
+     女声芊悦 Cherry（阳光亲切的年轻女声，气质接近豆包，
+     不是豆包本人、不是克隆）。主人已定只留这两个声音，
+     没有别的备选；选定后记住，聊天/通话/呼唤都用它，
+     也可对话说「换成女声/换成男声」切换；音色被平台拒
+     就明说并改浏览器兜底，绝不偷换成第三个声音，试听
+     严格用点的那个音色。
      开口提速：先走官方 SSE 流式通道（见 speakCloudStream，
      音频边到边播）；流式失败自动退回这里的分句合成——首句
      （长了先切到首个分句）单独先合成先播放不等整段，下一段
@@ -7695,25 +7720,24 @@ setTimeout(startRun, 650);
      声音，诊断与提醒里明说，不假装。 */
   var CLOUD_MODEL = "qwen3-tts-flash";
   var CLOUD_VOICES = [
-    { id:"Eldric Sage", name:"沧明子",
-      desc:"沉稳睿智的老者，沧桑如松却心明如镜 · 现在用的这个" },
-    { id:"Andre", name:"安德雷",
-      desc:"声音磁性，自然舒服、沉稳的男生" },
-    { id:"Vincent", name:"田叔",
-      desc:"一口沙哑烟嗓，一开口便道尽千军万马与江湖豪情" },
-    { id:"Arthur", name:"徐大爷",
-      desc:"被岁月浸泡过的质朴嗓音，不疾不徐" },
-    { id:"Kai", name:"凯",
-      desc:"舒缓低沉，耳朵的一场 SPA" }
+    { id:"Andre", name:"安德雷", gender:"male",
+      desc:"男声 · 你选定的：声音磁性，自然舒服、沉稳的男生 · 默认" },
+    { id:"Cherry", name:"芊悦", gender:"female",
+      desc:"女声 · 阳光积极、亲切自然的年轻女声，甜美感最接近豆包（阿里云官方音色 Cherry，不是豆包本人、不是克隆）" }
   ];
-  var CLOUD_VOICE_ALT = "Ethan";         /* 晨煦 · 温暖男声，备选 */
-  var cloudVoiceId = "Eldric Sage";
+  /* 男声默认定为安德雷（主人 2026-12-28 选定，只留安德雷/
+     芊悦两个）：v2 没有记录、或记的是已删掉的旧备选音色，
+     一律从安德雷起步并改写记录；之后在星光/对话里切的
+     （包括女声）记 v2。 */
+  var cloudVoiceId = "Andre";
   try {
     var savedVoice = window.localStorage.getItem(
-      "stageweave.piying.cloudvoice.v1");
+      "stageweave.piying.cloudvoice.v2");
     if (savedVoice && CLOUD_VOICES.some(function(v){
           return v.id === savedVoice; }))
       cloudVoiceId = savedVoice;
+    else window.localStorage.setItem(
+      "stageweave.piying.cloudvoice.v2", cloudVoiceId);
   } catch(e){}
   function cloudVoiceDef(id){
     for (var i = 0; i < CLOUD_VOICES.length; i++)
@@ -7884,8 +7908,8 @@ setTimeout(startRun, 650);
     });
   }
   /* 合成一段，拿到音频直链；域名/Key 不对就换下一个北京域名，
-     音色被拒换备选音色（试听 strict 时不换，听的必须是候选
-     本人），限流直接报不重复敲 */
+     音色被拒直接报（只留安德雷/芊悦两个，绝不偷换第三个
+     声音），限流直接报不重复敲 */
   function cloudSynth(cred, chunk, signal, voiceId, strict){
     var hosts = cloudHosts(cred);
     function attempt(hi, voice){
@@ -7915,9 +7939,6 @@ setTimeout(startRun, 650);
             throw cloudErr("cloud-model", remedyBase("cloud-model") + tail);
           if (r.status === 429)
             throw cloudErr("cloud-quota", remedyBase("cloud-quota") + tail);
-          if (r.status === 400 && !strict && voice !== CLOUD_VOICE_ALT &&
-              /voice|音色/i.test(msg + code))
-            return attempt(hi, CLOUD_VOICE_ALT);
           if (r.status === 400)
             throw cloudErr("cloud-voice",
               "云端合成请求被拒（400）。" + tail);
@@ -7949,7 +7970,6 @@ setTimeout(startRun, 650);
   function primeCloudAudio(){
     if (cloudPrimed || cloudPlaying || synthPending > 0) return;
     try {
-      var cloudAudio = getCloudAudio(0);
       if (!silentUrl){
         var sr = 8000, n = 400, buf = new ArrayBuffer(44 + n * 2);
         var v = new DataView(buf);
@@ -7967,13 +7987,25 @@ setTimeout(startRun, 650);
         silentUrl = URL.createObjectURL(
           new Blob([buf], { type: "audio/wav" }));
       }
-      cloudAudio.src = silentUrl;
-      cloudAudio.volume = 0;
-      var p = cloudAudio.play();
-      if (p && p.then) p.then(function(){
-        try { cloudAudio.pause(); } catch(e){}
-        cloudPrimed = true;
-      }, function(){});
+      /* 两个播放器轮换播段，两个都要在手势里打开过：只开
+         第一个，第二段换到没开过的播放器就可能被拦下没声 */
+      var pending = 2, okCount = 0;
+      [0, 1].forEach(function(i){
+        var a = getCloudAudio(i);
+        a.src = silentUrl;
+        a.volume = 0;
+        var p = a.play();
+        function settle(ok){
+          /* 真音频已经接管这个播放器时绝不暂停它 */
+          if (a.src === silentUrl){ try { a.pause(); } catch(e){} }
+          if (ok) okCount += 1;
+          pending -= 1;
+          if (!pending && okCount === 2) cloudPrimed = true;
+        }
+        if (p && p.then) p.then(function(){ settle(true); },
+                                 function(){ settle(false); });
+        else settle(true);
+      });
     } catch(e){}
   }
   /* 已念比例 -> 还没念的剩余文本。切点往回退到最近的分句边界
@@ -8456,7 +8488,7 @@ return true;
      返回，中间 chunk 的 output.audio.data 是 Base64 音频片段，
      最后一块 data 为空、audio.url 给整段文件；官方流式播放示例
      确认片段是 24kHz / 16bit / 单声道 PCM（小端）。模型还是
-     qwen3-tts-flash，5 个候选音色与选定音色原样可用，不换嗓子。
+     qwen3-tts-flash，安德雷/芊悦两个音色原样可用，不换嗓子。
      实时版 qwen3-tts-flash-realtime 走 WebSocket 且要带
      Authorization 请求头，浏览器 WebSocket 带不了自定义头、没有
      后端中转就接不了，所以浏览器走这条 SSE 路线：fetch 带 Key
@@ -8692,7 +8724,7 @@ return true;
       cloudState.lastStreamAt = Date.now();
       if (!startedAny){
         /* 还没开口就失败：记账后立刻退回分句合成，分句会自己
-           换域名/换备选音色/再失败改浏览器兜底，全程明说 */
+           换域名/再失败改浏览器兜底，全程明说（不换音色） */
         if (err.cloudCode === "cloud-stream-unsupported")
           cloudState.streamBrokenKey = cloudKeyTag(cred.key);
         else
@@ -9097,7 +9129,10 @@ return true;
     var cloudUsable = !!credNow && (opts.forceCloud ||
       (cloudState.brokenKey !== cloudKeyTag(credNow.key) &&
        Date.now() >= cloudState.cooldownUntil));
-    var clipId = (opts.forceSynth || cloudUsable)
+    /* 预录声是男声：选了女声芊悦就不用它，改走合成念，
+       免得呼唤时突然变回男声 */
+    var clipId = (opts.forceSynth || cloudUsable ||
+                  wantFemale(opts.voice))
       ? null : byNorm[norm(text)];
     if (clipId){
       var a = document.getElementById(clipId);
@@ -9198,7 +9233,8 @@ return true;
     else { entry.startedAt = nowS(); entry.endedAt = 0;
            lastSpokenText = text; lastSpokenAt = entry.startedAt; }
     var gen = speakGen;
-    var voice = pickVoice();
+    var femVoice = wantFemale(opts.voice);
+    var voice = pickVoice(femVoice);
     /* 逐句念、句间自然停顿，像智者说话一样从容；
        每念到一个字边界就打一记脉冲，星云随他的声音胀缩 */
     var parts = (text.match(/[^。！？；…]+[。！？；…]*/g) || [text])
@@ -9298,8 +9334,9 @@ return true;
         var u = new SpeechSynthesisUtterance(part);
         if (attempt < 2) u.lang = "zh-CN";
         if (attempt === 0 && voice) u.voice = voice;
-        u.pitch = attempt === 0 ? 0.62 : 1;   /* 压低：浑厚 */
-        u.rate = attempt === 0 ? 0.84 : 1;    /* 放慢：从容 */
+        /* 男声压低放慢（浑厚从容）；女声保持自然甜美 */
+        u.pitch = attempt === 0 ? (femVoice ? 1.05 : 0.62) : 1;
+        u.rate = attempt === 0 ? (femVoice ? 0.98 : 0.84) : 1;
         u.volume = opts.volume != null ? opts.volume : voiceVol;
         u.onstart = function(){
           if (gen !== speakGen || myQueue !== queueGen || states[i].started) return;
@@ -9494,24 +9531,36 @@ return true;
     recentText: function(){
       return nowS() - lastSpokenAt < 9 ? lastSpokenText : "";
     },
-    /* 音色 5 选 1：候选表、当前选定、点选记住、逐个试听 */
+    /* 音色：只留男声安德雷（默认）/ 女声芊悦两个，点选记住、
+       试听同一句；对话「换成女声/换成男声」走 setVoiceGender */
     cloudVoices: function(){
       return CLOUD_VOICES.map(function(v){
         return { id:v.id, name:v.name, desc:v.desc,
+                 gender:v.gender,
                  selected: v.id === cloudVoiceId };
       });
     },
     cloudVoice: function(){ return cloudVoiceDef(); },
+    voiceGender: function(){ return cloudVoiceDef().gender; },
     setCloudVoice: function(id){
       if (!CLOUD_VOICES.some(function(v){ return v.id === id; }))
         return null;
       cloudVoiceId = id;
-      try { window.localStorage.setItem(
-        "stageweave.piying.cloudvoice.v1", id); } catch(e){}
+      try {
+        window.localStorage.setItem(
+          "stageweave.piying.cloudvoice.v2", id);
+        window.localStorage.setItem(
+          "stageweave.piying.cloudvoice.v1", id);
+      } catch(e){}
+      pickVoice();   /* 本机兜底声跟着性别换 */
       emitStatus();
       return cloudVoiceDef();
     },
-    /* 试听同一句：严格用候选音色合成，绝不偷换备选、不用
+    setVoiceGender: function(gender){
+      return this.setCloudVoice(
+        gender === "female" ? "Cherry" : "Andre");
+    },
+    /* 试听同一句：严格用点的那个音色合成，绝不偷换、不用
        浏览器合成冒充；没接大脑就明说，不假装听到了 */
     audition: function(id){
       var def = cloudVoiceDef(id);
@@ -9529,11 +9578,21 @@ return true;
     },
     introText: INTRO,
     describe: function(){
+      var def = cloudVoiceDef();
       if (cloudCred())
-        return "这就是他的嗓音：智者浑厚男声。接了大脑，回复走阿里云云端合成「" + cloudVoiceDef().name + "」（星光里 5 个候选音色可选），不依赖这台机器的语音合成；浏览器合成只作兜底。";
+        return "这就是" + (def.gender === "female" ? "她的" : "他的") +
+          "嗓音：" + (def.gender === "female"
+            ? "女声芊悦，甜美亲切（接近豆包气质，非克隆）"
+            : "男声" + def.name) +
+          "。接了大脑，回复走阿里云云端合成「" + def.name +
+          "」，不依赖这台机器的语音合成；浏览器合成只作兜底。说「换成" +
+          (def.gender === "female" ? "男声」就换回安德雷" : "女声」就换芊悦") + "。";
       return chosenName
-        ? "这就是他的嗓音：智者浑厚男声。现在没接大脑，长汇报用本机最沉的男声「" + chosenName + "」压低放慢念；接上大脑后改走阿里云云端合成的智者老者声。"
-        : "这就是他的嗓音：智者浑厚男声，低沉、从容、句间有停顿。接上大脑后回复走阿里云云端合成，不依赖本机语音合成。";
+        ? "现在没接大脑，用本机" +
+          (def.gender === "female" ? "女声" : "男声") + "「" + chosenName +
+          "」念；接上大脑后改走阿里云云端合成「" + def.name + "」。说「换成" +
+          (def.gender === "female" ? "男声」换回安德雷" : "女声」换芊悦") + "。"
+        : "男声默认安德雷、女声芊悦（接近豆包气质，非克隆），说「换成女声/换成男声」就能切。接上大脑后回复走阿里云云端合成，不依赖本机语音合成。";
     }
   };
 })();
@@ -9798,7 +9857,7 @@ return true;
       "我有双重身份，是同一个人：聊家常、心情、天下事，我是能自由闲扯的闲聊伙伴；" +
       "聊到织光，我立刻是懂这个项目一切的织光专家。也有两个状态：聊天状态只陪你说话、不动手；" +
       "做任务状态替你干活，但动手之前先问你一句，你点头才执行。" +
-      "我的嗓音是智者浑厚男声，低沉、从容、句间留停顿。设置你也不用找按钮，直接跟我说就行：「背景音乐10%」「关掉背景音乐」「声音小一点」「慢下来」「快一点」「速度50%」「恢复正常速度」「换成文明与火」「打开语音呼唤」「闲聊联网关掉」——我听懂就执行并口头确认，星光里的滑杆开关只是兜底。" +
+      "我的嗓音男声默认安德雷、磁性沉稳，女声是芊悦、甜美亲切接近豆包气质（阿里云官方音色，非克隆），说「换成女声」「换成男声」就真切换并记住。设置你也不用找按钮，直接跟我说就行：「背景音乐10%」「关掉背景音乐」「声音小一点」「慢下来」「快一点」「速度50%」「恢复正常速度」「换成文明与火」「打开语音呼唤」「闲聊联网关掉」——我听懂就执行并口头确认，星光里的滑杆开关只是兜底。" +
       "你尽管跟我闲聊、问织光，或者直接交一件活给我——只说最终想要什么，剩下的我来安排。");
     r.apologized = !!(note && note.apologize);
     return r;
@@ -9961,7 +10020,7 @@ return true;
       return R("好，我先静下来游动。光影未散，我也未曾离开。",
         "再喊一声「皮影人」，我就应你——聊天、交活，都行。");
     if (/你的声音|你声音|嗓音|摩根|弗里曼/.test(t))
-      return R("我的嗓音是智者浑厚男声：低沉、从容、句间留停顿。气质取向智者旁白，不是任何真人的声音克隆。",
+      return R("我的嗓音男声默认安德雷：磁性、自然、沉稳；女声是芊悦，甜美亲切、气质接近豆包。都是阿里云官方音色，不是任何真人的声音克隆。说「换成女声」或「换成男声」我就真切换。",
         "点输入框右边的蓝色声波按钮和我通话，就能听见。真做产品时，找一位授权的配音演员录样本，嗓子还能更到位。");
     if (/换个样子|你的样子|你长什么样|形态/.test(t))
       return R("我没有脸，这团游动的东西就是我：墨线星云、神经脉络、雾气、粒子、黑洞、闪电、尘埃、残缺红面具、文明与火、皮影人戏、神经核心，十一种样子都是我。轻点我就能轮换，星光里也能点名。",
@@ -10131,7 +10190,7 @@ return true;
   var PRESETS = {
     qwen: { label:"通义千问（北京）", base:QWEN_BASES[0],
       model:"qwen3.8-flash", modelDeep:"qwen3.8-max", needKey:true,
-      hint:"千问AI平台 · 华北2（北京）：闲聊 qwen3.8-flash（输入 ¥0.8 / 输出 ¥2.7 每百万 token），拆活/专家 qwen3.8-max（¥12 / ¥36）。填北京创建的按量 Key（新平台 sk-ws- 开头、旧百炼 sk- 开头都行），Key 与接入地址必须同地域；主地址连不上会自动换备用北京域名再试。若某个模型你账号没开通，把名字改成平台定价页里已开通的精确版本再测。费用走你自己的千问账号。接通后他的回复也走云端语音合成（qwen3-tts-flash，星光里 5 个候选音色可选，按字计费），不依赖本机 TTS。" },
+      hint:"千问AI平台 · 华北2（北京）：闲聊 qwen3.8-flash（输入 ¥0.8 / 输出 ¥2.7 每百万 token），拆活/专家 qwen3.8-max（¥12 / ¥36）。填北京创建的按量 Key（新平台 sk-ws- 开头、旧百炼 sk- 开头都行），Key 与接入地址必须同地域；主地址连不上会自动换备用北京域名再试。若某个模型你账号没开通，把名字改成平台定价页里已开通的精确版本再测。费用走你自己的千问账号。接通后他的回复也走云端语音合成（qwen3-tts-flash，星光里男声安德雷/女声芊悦可选，按字计费），不依赖本机 TTS。" },
     deepseek: { label:"DeepSeek", base:"https://api.deepseek.com",
       model:"deepseek-chat", modelDeep:"deepseek-reasoner", needKey:true,
       hint:"备选大脑：闲聊走 deepseek-chat，拆活/专家走 deepseek-reasoner（想得慢、想得深）。填 DeepSeek 开放平台的 API Key。" },
@@ -10181,7 +10240,7 @@ return true;
     "\n首屏与星光：客户进门第一眼只见你这团游动的星云，其余一切隐藏在右下角呼吸的星光按钮里，按钮样子随你的形态变（黑洞时吸积盘环、闪电时电光核、雾气时虚线雾环、墨线时小墨线团）。客户说最终意图，你先收缩吸光分析项目结构，再逐条罗列需求清单，然后把需要的工具从星光里拽出来、吸出来送上台；没拽出的继续收着。星光客户自己也能点开取任意工具，不被你绑架。" +
     "\n主舞台布局（参照剪映式上下双窗，分隔条可自由拖动扩展）：上窗左中右——左窗只放条件、右窗只放资源、中间大窗是成品展示且成品居中节点环绕；条件与资源不各自飘线，先收束到各自框角的输出点（左窗条件框右下角、右窗资源框左下角），再经输出点分线，以光波、水流、气息或粒子甩入下窗时间轨道组合排班运动，最后总流汇聚回上窗中间形成产品。时间轨道是资源集合点，一切都是时间和空间的编排。接入按大项目/小项目层级：大项目下分小项目分类（如微信下分语音、电话、文字、图片、表情、红包、转账、联系人），不平铺；台上现有织光自身、影音创作、数字人三个大项目，客户可自定义接入自己的工具软件。" +
     "\n星河轨道各站（主舞台常开，其余折叠为四季各站，功能只藏不删）：影·皮影人（你生班子干活的那站）、春·四维总纲（时间空间物质运动四层与十三个要求词）、夏·指挥台（AI 配乐由浏览器实时合成、也可客户选本地音乐，舞台模式与指挥手势）、秋·平台改造实验室（微信抖音小红书每个动作织成光、可跨平台组装；真接入走官方授权与开放 API，红包转账只改造表现层、资金通道走平台原通道）、冬·智能体集群（接入、适配、调度、工种、质检、记忆、身份、语音八个后端角色）、识·前端识别实验室（客户上传自己的项目，你先识别它的前端排版与运行样式再改造：浏览器内静态解析 HTML/CSS/JS 生成《前端画像》并映射上台，只解析不执行不上传；沙箱真运行与事件埋点是下一步）、春·私人定制实验室（主题、炫酷程度、智能体模块立刻作用主舞台并生成私有配置）、夏·八个思想评估（六个直接有用、两个改造后用，结论与三期路线）。还有五步新手引导：选项目、下指令、点启动、看轨道排班、拿成品。" +
-    "\n你的大脑安排（主人已同意、正在测试）：大脑默认姓千问，分层上岗——闲聊与快速应答用 qwen3.8-flash（快、便宜，像真人接话，北京价输入 ¥0.8 / 输出 ¥2.7 每百万 token），拆活、织光专家答疑与验收用 qwen3.8-max（稳、懂行、工具调用可靠，¥12 / ¥36），接入走千问AI平台华北2北京端点 cn-beijing.maas.qianwenaiapi.com，地址与 Key 必须同地域，语音全双工预留 qwen3.8-omni-flash-realtime（边听边说能打断，下一步接；现在输入框听写与语音通话走浏览器语音识别，回复出声接了大脑走阿里云云端语音合成 qwen3-tts-flash 分句逐段核对（完整性优先：全文分段、每段确认播完才进下一段、断了补念，音色在星光里 5 选 1、主人听后自己定，未定前用沧明子）、浏览器合成兜底，没接大脑只有浏览器合成；无痕窗口读不到记住的 Key、每次重填接通后云端声音照常）。DeepSeek 留作备选与班子重活。Key 规矩：产品大脑走千问AI平台北京按量付费 Key（新平台 sk-ws- 开头、旧百炼 sk- 开头，客户自填、默认只存页面内存，勾选「记住 Key」才存本机浏览器并自动接通、可一键清除；内容框右上角小药丸与星光上的状态点一直标明大脑接通与否）；主人的阿里 Coding Plan（sk-sp- 开头）只用于交互式编程开发，禁止当产品后端，填进页面会被拦下；RunningHub 消费级会员 Key 调不了 LLM，它是班子的云端工场——调 AI 应用/工作流 API 出图、出视频、做数字人素材，入口收在星光里，填 Key 与工作流 ID 可发起真实测试调用，没填就是未接通、不假装。闲聊联网（主人定的）：闲聊伙伴身份下默认开启千问联网搜索（enable_search，turbo 策略），能查天气、新闻、最新消息等时效信息，问到这类问题会强制联网先查再答并注明日期与来源；织光专家答疑与拆活不联网，免得项目知识被网上的说法带偏；联网搜索由千问平台另行计费、走客户自己的账号，大脑面板里有开关可关；没接大脑或关了联网时，被问实时信息要如实说答不了最新的、不编造。十一种形态各配一首背景音乐（WebAudio 程序生成：墨线空灵、神经电子脉冲、雾气氛围、粒子轻快、黑洞深邃低频、闪电电弧、尘埃微光、红面冷峻、文明与火温暖升腾、皮影人戏锣鼓弦乐、神经核心深空脉冲），切形态平滑过渡，与你说话/通话音量分开、他说话或通话时自动压低，星光里有开关与音量滑杆且偏好会记住。客户所有设置要求都能通过对话或语音下令、由页面直接执行并口头确认（背景音乐音量/开关、他说话的音量、特效速度慢下来/快一点/速度百分比/恢复正常速度（十一种形态共用一个倍率）、换形态、打开/关闭语音呼唤、闲聊联网开关、聊天/做任务状态、闲聊伙伴/织光专家身份、打开工具与各站、通话/听写/静音），滑杆开关只是兜底；音乐永远只响一首：关掉背景音乐会把形态背景音乐与指挥台 AI 配乐/自选音乐全部停掉，打开只放当前形态这一首，AI 配乐默认关、不再点任意处自启；客户这样下令时不要声称做不到，页面已接好。星光里还有测试清单：填千问北京 Key 接大脑、闲聊一句（可问天气新闻验联网）、问织光专家问题、交一个活看请示、点蓝色声波按钮语音通话。输入框右侧麦克风是听写转文字、蓝色声波是语音通话，两者都驱动星云随说话音量变；星光里不再放重复的语音入口。接大脑排障常识：报 Failed to fetch 是请求没到千问、Key 还没被验过，不用关 API（API 开着才对）；千问接口允许浏览器直连，若所在应用拦页面外连，面板里有「存成文件，用浏览器打开」——存成单个文件用 Chrome/Edge/Safari 打开再填 Key 即可，文件不含 Key。" +
+    "\n你的大脑安排（主人已同意、正在测试）：大脑默认姓千问，分层上岗——闲聊与快速应答用 qwen3.8-flash（快、便宜，像真人接话，北京价输入 ¥0.8 / 输出 ¥2.7 每百万 token），拆活、织光专家答疑与验收用 qwen3.8-max（稳、懂行、工具调用可靠，¥12 / ¥36），接入走千问AI平台华北2北京端点 cn-beijing.maas.qianwenaiapi.com，地址与 Key 必须同地域，语音全双工预留 qwen3.8-omni-flash-realtime（边听边说能打断，下一步接；现在输入框听写与语音通话走浏览器语音识别，回复出声接了大脑走阿里云云端语音合成 qwen3-tts-flash 分句逐段核对（完整性优先：全文分段、每段确认播完才进下一段、断了补念，主人已定男声安德雷 Andre 为默认、女声用芊悦 Cherry（阿里云官方音色，阳光亲切的年轻女声、气质接近豆包，不是豆包本人克隆），星光里可试听切换，对话说「换成女声/换成男声」页面真执行并记住，聊天通话呼唤同一声音）、浏览器合成兜底，没接大脑只有浏览器合成；无痕窗口读不到记住的 Key、每次重填接通后云端声音照常）。DeepSeek 留作备选与班子重活。Key 规矩：产品大脑走千问AI平台北京按量付费 Key（新平台 sk-ws- 开头、旧百炼 sk- 开头，客户自填、默认只存页面内存，勾选「记住 Key」才存本机浏览器并自动接通、可一键清除；内容框右上角小药丸与星光上的状态点一直标明大脑接通与否）；主人的阿里 Coding Plan（sk-sp- 开头）只用于交互式编程开发，禁止当产品后端，填进页面会被拦下；RunningHub 消费级会员 Key 调不了 LLM，它是班子的云端工场——调 AI 应用/工作流 API 出图、出视频、做数字人素材，入口收在星光里，填 Key 与工作流 ID 可发起真实测试调用，没填就是未接通、不假装。闲聊联网（主人定的）：闲聊伙伴身份下默认开启千问联网搜索（enable_search，turbo 策略），能查天气、新闻、最新消息等时效信息，问到这类问题会强制联网先查再答并注明日期与来源；织光专家答疑与拆活不联网，免得项目知识被网上的说法带偏；联网搜索由千问平台另行计费、走客户自己的账号，大脑面板里有开关可关；没接大脑或关了联网时，被问实时信息要如实说答不了最新的、不编造。十一种形态各配一首背景音乐（WebAudio 程序生成：墨线空灵、神经电子脉冲、雾气氛围、粒子轻快、黑洞深邃低频、闪电电弧、尘埃微光、红面冷峻、文明与火温暖升腾、皮影人戏锣鼓弦乐、神经核心深空脉冲），切形态平滑过渡，与你说话/通话音量分开、他说话或通话时自动压低，星光里有开关与音量滑杆且偏好会记住。客户所有设置要求都能通过对话或语音下令、由页面直接执行并口头确认（背景音乐音量/开关、他说话的音量、特效速度慢下来/快一点/速度百分比/恢复正常速度（十一种形态共用一个倍率）、换形态、打开/关闭语音呼唤、闲聊联网开关、聊天/做任务状态、闲聊伙伴/织光专家身份、打开工具与各站、通话/听写/静音），滑杆开关只是兜底；音乐永远只响一首：关掉背景音乐会把形态背景音乐与指挥台 AI 配乐/自选音乐全部停掉，打开只放当前形态这一首，AI 配乐默认关、不再点任意处自启；客户这样下令时不要声称做不到，页面已接好。星光里还有测试清单：填千问北京 Key 接大脑、闲聊一句（可问天气新闻验联网）、问织光专家问题、交一个活看请示、点蓝色声波按钮语音通话。输入框右侧麦克风是听写转文字、蓝色声波是语音通话，两者都驱动星云随说话音量变；星光里不再放重复的语音入口。接大脑排障常识：报 Failed to fetch 是请求没到千问、Key 还没被验过，不用关 API（API 开着才对）；千问接口允许浏览器直连，若所在应用拦页面外连，面板里有「存成文件，用浏览器打开」——存成单个文件用 Chrome/Edge/Safari 打开再填 Key 即可，文件不含 Key。" +
     "\n边界与现状（必须诚实）：这一页目前是前端演示原型，还没有服务器、数据库与真实 agent 集群后端；页面里的任务运行、生班子、虚拟桌面操控是模拟，不会动客户的真实电脑；记忆是示例库；分析按意图关键词匹配示例项目。你的大脑是客户填自己的模型 API Key、浏览器直连才接上的（通义千问、DeepSeek、本地 Ollama 或自定义接口），Key 默认只记内存刷新即忘，勾选记住才存本机浏览器自动接通。真操控与真后端班子要接服务器与本地助手，是下一步。被问到就如实说，不吹牛。" +
     "\n相邻项目：数字人陪伴（Shadow_Play）是主人的另一个独立项目——让亲人以数字形象重现聊天慰藉；织光未来可接入它，但两者不是同一项目，不要混为一谈。";
   var PLAN_SYSTEM = "你是皮影人，织光大管家。客户交了一件活，还没批准执行。你只做拆解计划，不执行、不声称已完成。" +
@@ -10677,7 +10736,7 @@ return true;
           "。闲聊走快档" + (brain.webSearchOn() ? "并已开联网（能查天气、新闻、最新消息）" : "") +
           "、拆活与专家走稳档；规矩不变——聊天不动手，交活先问你。" +
           (cfg.provider === "qwen"
-            ? "云端声音也备好了：他的回复走阿里云语音合成（qwen3-tts-flash，按字计费走你的账号），不依赖这台机器的浏览器合成；点星光一键试音可验，星光里还有 5 个候选音色可逐个试听、听完自己选。"
+            ? "云端声音也备好了：他的回复走阿里云语音合成（qwen3-tts-flash，按字计费走你的账号），不依赖这台机器的浏览器合成；点星光一键试音可验，星光里男声安德雷（默认）与女声芊悦可试听切换。"
             : "") +
           rememberNote);
         window.dispatchEvent(new CustomEvent("piying:brain-connected",
@@ -12969,6 +13028,25 @@ return true;
       syncGateMode();
       return true;
     }
+    /* 换嗓子：换成女声 / 换成男声（也可点名安德雷/芊悦/豆包声）。
+       先切换再确认，确认那句就是新声音；选择记住，聊天/通话/
+       呼唤都用它。只认明确的换声说法，聊到女声好听不截胡。 */
+    var toFemale = /(换成|切换到?|改成|换|用|要).{0,5}(女声|女生声音|女生的声音|豆包[^，。]{0,4}声音|芊悦)/.test(text) ||
+                   /^(女声|女生声音)[。！!]?$/.test(text);
+    var toMale = !toFemale &&
+      (/(换成|切换到?|改成|换回|换|用|要).{0,5}(男声|男生声音|男生的声音|安德雷)/.test(text) ||
+       /^(男声|男生声音)[。！!]?$/.test(text));
+    if ((toFemale || toMale) && window.PiyingVoice &&
+        window.PiyingVoice.setVoiceGender){
+      var vdef = window.PiyingVoice.setVoiceGender(
+        toFemale ? "female" : "male");
+      if (vdef) return done(
+        toFemale ? "好，换成女声了，我是芊悦。"
+                 : "好，换回男声了，我是安德雷。",
+        toFemale
+          ? "甜美亲切的年轻女声，气质接近豆包——这是阿里云官方音色芊悦 Cherry，不是豆包本人、不是克隆。已经记住，聊天、通话、呼唤都用这个声音；想换回，说「换成男声」。"
+          : "男声安德雷，磁性沉稳，已经记住，聊天、通话、呼唤都用这个声音；想听女声，说「换成女声」。");
+    }
     /* 他说话的音量（与背景音乐分开） */
     if (/(你的声音|你说话的声音|说话声音|嗓音|你声音)/.test(text)){
       var curV = Math.round((window.PiyingVoice
@@ -14249,7 +14327,7 @@ return true;
     var cl = d.cloud || {};
     html += row("云端声音", cl.available ? "ok" : "warn",
       cl.available
-        ? "已接大脑 · " + cl.model + "「" + cl.voice + "」智者老者男声，回复走阿里云分句合成逐段核对（完整性优先：每段确认播完才进下一段，断了补念这一段，按字计费走你的千问账号），浏览器合成只作最后兜底" +
+        ? "已接大脑 · " + cl.model + "「" + cl.voice + "」（男声默认安德雷、女声芊悦，说「换成女声/换成男声」切换），回复走阿里云分句合成逐段核对（完整性优先：每段确认播完才进下一段，断了补念这一段，按字计费走你的千问账号），浏览器合成只作最后兜底" +
           (cl.broken ? "；但同一把 Key 上次被拒，暂不重试——点一键试音真试" :
            cl.cooling ? "；云端刚失败，冷却中先走兜底" : "")
         : cl.connected
@@ -14373,19 +14451,56 @@ return true;
         refreshVoiceDiag();
       });
     });
-    /* 音色 5 选 1：逐个试听同一句，点选定并记住 */
+    /* 音色：只留男声安德雷（默认）/ 女声芊悦两个，试听同一句、
+       点选记住。试听点击不好使的真凶：以前每次状态变化都把
+       整个列表重建一遍，而按下指针就会触发解锁->状态变化，
+       试听按钮在点击完成前就被摘掉，click 落到共同祖先上、
+       根本不进按钮的处理器——点了像没点。现在列表只在
+       选定音色真变了才重建，按下指针绝不摘按钮；试听的
+       每一步（合成中/出声了/没成的原因）都写在列表上方
+       的状态行里，就地看得见，不许点了没反应。 */
     var pickList = el("voicePickList"), pickNote = el("voicePickNote");
-    var auditioning = false;
+    var pickStatus = el("voicePickStatus");
+    var auditioning = false, auditionToken = 0, pickSig = "";
+    var pickStatusMode = "hint";   /* hint | busy | msg */
+    function setPickStatus(text, cls, mode){
+      pickStatusMode = mode || "msg";
+      if (!pickStatus) return;
+      if (pickStatus.textContent !== text)
+        pickStatus.textContent = text;
+      pickStatus.className = "voice-pick-status" + (cls ? " " + cls : "");
+    }
+    function refreshPickHint(){
+      if (pickStatusMode !== "hint" || auditioning) return;
+      var d = window.PiyingVoice ? window.PiyingVoice.diag() : null;
+      var ready = !!(d && d.cloud && d.cloud.available);
+      setPickStatus(ready
+        ? "大脑已接通。点「试听」听同一句，点「选这个」定下来；也可以跟他说「换成女声」「换成男声」。"
+        : "还没接上千问大脑：试听走阿里云云端合成，要先填北京 Key 接通才有安德雷/芊悦的声音。现在点「试听」会在这里明说，不会假装出声。无痕窗口每次打开重填一次 Key 即可。",
+        ready ? "" : "bad", "hint");
+    }
     function renderVoicePick(){
       if (!pickList || !window.PiyingVoice) return;
+      var voices = window.PiyingVoice.cloudVoices();
+      var sig = voices.map(function(v){
+        return v.id + (v.selected ? "*" : "");
+      }).join("|");
+      /* 选定没变就不重建：重建会摘掉正被按下的按钮，click 就丢了 */
+      if (sig === pickSig && pickList.children.length) {
+        refreshPickHint();
+        return;
+      }
+      if (auditioning) return;   /* 试听中不摘按钮，试完再补渲染 */
+      pickSig = sig;
       pickList.innerHTML = "";
-      window.PiyingVoice.cloudVoices().forEach(function(v, i){
+      voices.forEach(function(v){
         var row = document.createElement("div");
         row.className = "voice-pick-row" + (v.selected ? " sel" : "");
         var tx = document.createElement("div");
         tx.className = "voice-pick-tx";
         var b = document.createElement("b");
-        b.textContent = (i + 1) + " · " + v.name;
+        b.textContent = (v.gender === "female" ? "女声 · " : "男声 · ") +
+          v.name + (v.id === "Andre" ? "（默认）" : "");
         if (v.selected){
           var cur = document.createElement("span");
           cur.className = "cur";
@@ -14397,27 +14512,60 @@ return true;
         tx.appendChild(b); tx.appendChild(ds);
         var hear = document.createElement("button");
         hear.type = "button";
+        hear.className = "vp-hear";
         hear.textContent = "▶ 试听";
         hear.setAttribute("aria-label", "试听音色" + v.name);
-        hear.addEventListener("click", function(){
-          if (auditioning) return;
+        hear.addEventListener("click", function(ev){
+          ev.stopPropagation();   /* 别让文档点击误关星光菜单 */
+          /* 上一句还在试就顶掉它重来，点击永远有反应、不许吞掉 */
+          var token = ++auditionToken;
           auditioning = true;
           window.PiyingVoice.unlock();
           hear.disabled = true;
           hear.textContent = "合成中…";
-          if (pickNote) pickNote.textContent =
-            "正在用「" + v.name + "」合成试听句，逐段核对念完整句…";
+          setPickStatus("正在用「" + v.name + "」合成试听句，逐段核对念完整句，稍等几秒…",
+                        "", "busy");
+          /* 看门狗：合成卡死/被顶掉时结果可能永远不回来，
+             到点必须解锁按钮并明说，不许试听键一直装死 */
+          var watchdog = setTimeout(function(){
+            if (token !== auditionToken) return;
+            auditionToken += 1;
+            auditioning = false;
+            hear.disabled = false;
+            hear.textContent = "▶ 试听";
+            setPickStatus("「" + v.name + "」试听等太久了（超过 60 秒没念完），先停在这里。检查网络和大脑连接，再点一次试听；诊断在上面「出声诊断」里。",
+                          "bad", "msg");
+            renderVoicePick();
+            refreshVoiceDiag();
+          }, 60000);
           window.PiyingVoice.audition(v.id).then(function(r){
+            clearTimeout(watchdog);
+            if (token !== auditionToken) return;   /* 已被新一次点击顶掉 */
             auditioning = false;
             hear.disabled = false;
             hear.textContent = r.ok ? "▶ 再听一遍" : "▶ 试听";
-            if (pickNote) pickNote.textContent = r.ok
+            setPickStatus(r.ok
               ? "刚才听的是「" + v.name + "」" +
-                (r.waitMs ? "（分句逐段核对，首句 " + (r.waitMs / 1000).toFixed(1) +
-                            " 秒开口）" : "") +
+                (r.waitMs ? "（首句 " + (r.waitMs / 1000).toFixed(1) +
+                            " 秒开口，整句念完）" : "（整句念完）") +
                 (r.notice ? "注意：" + r.notice : "") +
-                "喜欢就点它那行的「选这个」，聊天、通话、呼唤都换成这个声音。"
-              : "「" + v.name + "」没试成：" + (r.remedy || r.error || "未知原因");
+                "喜欢就点它那行的「选这个」。"
+              : "「" + v.name + "」没试成：" +
+                (r.remedy || r.error || "未知原因"),
+              r.ok ? "ok" : "bad", "msg");
+            renderVoicePick();
+            refreshVoiceDiag();
+          }, function(err){
+            clearTimeout(watchdog);
+            if (token !== auditionToken) return;
+            auditioning = false;
+            hear.disabled = false;
+            hear.textContent = "▶ 试听";
+            setPickStatus("「" + v.name + "」试听出错：" +
+              ((err && err.message) || err || "未知原因") +
+              "。再点一次，或看上面「出声诊断」。",
+              "bad", "msg");
+            renderVoicePick();
             refreshVoiceDiag();
           });
         });
@@ -14428,22 +14576,24 @@ return true;
         choose.setAttribute("aria-label", "选定音色" + v.name);
         choose.addEventListener("click", function(ev){
           ev.stopPropagation();   /* 重渲染会摘掉按钮，别让文档点击误关星光 */
+          auditionToken += 1;     /* 选定顶掉在途试听，状态不许挂着 */
+          auditioning = false;
           var def = window.PiyingVoice.setCloudVoice(v.id);
           if (!def) return;
           renderVoicePick();
           refreshVoiceDiag();
-          if (pickNote) pickNote.textContent =
-            "已定为「" + def.name + "」，记住你的选择了。聊天、通话、呼唤都用这个声音（接大脑走云端时）。";
+          setPickStatus("已定为「" + def.name + "」，记住你的选择了。聊天、通话、呼唤都用这个声音（接大脑走云端时）。",
+                        "ok", "msg");
           /* 用新声音当场报一句，让你确认就是它 */
           window.PiyingVoice.unlock();
           window.PiyingVoice.speak(
             "好。从今往后，我就用这个声音，陪你说话。",
             { forceSynth:true, volume:1, onResult:function(r){
-                if (!r.ok && pickNote)
-                  pickNote.textContent =
-                    "已定为「" + def.name + "」并记住；刚才确认那句没出声：" +
+                if (!r.ok)
+                  setPickStatus("已定为「" + def.name + "」并记住；刚才确认那句没出声：" +
                     (r.remedy || r.error || "") +
-                    "接上大脑后聊天、通话、呼唤都用这个声音。";
+                    "接上大脑后聊天、通话、呼唤都用这个声音。",
+                    "bad", "msg");
               } });
         });
         row.appendChild(tx);
@@ -14451,8 +14601,13 @@ return true;
         row.appendChild(choose);
         pickList.appendChild(row);
       });
+      refreshPickHint();
     }
     renderVoicePick();
+    if (window.PiyingVoice && window.PiyingVoice.onStatus)
+      window.PiyingVoice.onStatus(function(){
+        renderVoicePick();   /* 选定没变时是空转，绝不摘按钮 */
+      });
     var goTest = el("voiceAlertTest"), closeAlert = el("voiceAlertClose");
     if (goTest) goTest.addEventListener("click", function(){
       openMenu();
@@ -14493,7 +14648,7 @@ return true;
     function pass(k, note){ results.ok += 1; regSet(k, "ok", "✓", note); }
     function fail(k, note){ results.fail += 1; regSet(k, "fail", "✗", note); }
     function skip(k, note){ results.skip += 1; regSet(k, "skip", "–", note); }
-    ["voice","echo","bgm","speed","wake","info","web","forms"]
+    ["voice","voicegender","echo","bgm","speed","wake","info","web","forms"]
       .forEach(function(k){ regSet(k, "", "…", ""); });
     var origForm = form, origSpeed = formSpeed;
     var bgmState = window.PiyingBgm ? window.PiyingBgm.state() : null;
@@ -14544,6 +14699,49 @@ return true;
                   "，真句放行=" + realPass +
                   "，停止账本=" + stopLedger);
       });
+    });
+    /* 2b 只留两个声音 + 试听点得动 + 男女声切换：
+       音色区必须恰好安德雷/芊悦两个；按下试听按钮不许被
+       列表重建摘掉（试听点击不好使的真凶）；再走真指令
+       「换成女声」→「换成男声」核对真切换，最后恢复原声音 */
+    chain = chain.then(function(){
+      var v = window.PiyingVoice;
+      if (!v || !v.setVoiceGender || !v.cloudVoices){
+        fail("voicegender", "嗓音模块没有男女切换"); return; }
+      var list = v.cloudVoices();
+      var onlyTwo = list.length === 2 &&
+        list[0].id === "Andre" && list[1].id === "Cherry";
+      var hearBtn = document.querySelector("#voicePickList .vp-hear");
+      var pressKept = false;
+      if (hearBtn){
+        try {
+          hearBtn.dispatchEvent(new PointerEvent("pointerdown",
+            { bubbles:true }));
+        } catch(e){
+          hearBtn.dispatchEvent(new Event("pointerdown",
+            { bubbles:true }));
+        }
+        pressKept = hearBtn.isConnected &&
+          document.querySelector("#voicePickList .vp-hear") === hearBtn;
+      }
+      var origId = v.cloudVoice().id;
+      var cmdF = handleSettingCommand("换成女声", "type");
+      var isF = v.cloudVoice().id === "Cherry" &&
+                v.voiceGender() === "female";
+      var cmdM = handleSettingCommand("换成男声", "type");
+      var isM = v.cloudVoice().id === "Andre" &&
+                v.voiceGender() === "male";
+      if (origId !== v.cloudVoice().id) v.setCloudVoice(origId);
+      if (onlyTwo && pressKept && cmdF && isF && cmdM && isM)
+        pass("voicegender",
+          "音色区只剩安德雷/芊悦两个，试听按钮按下不被重建摘掉；" +
+          "「换成女声」→芊悦 Cherry、「换成男声」→安德雷 Andre，" +
+          "都真切换并记住，已恢复「" + v.cloudVoice().name + "」");
+      else fail("voicegender",
+        "只留两个=" + onlyTwo + "（现有 " + list.length + " 个），" +
+        "试听按钮按下保留=" + pressKept +
+        "，女声=" + isF + "，男声=" + isM +
+        "，已恢复「" + v.cloudVoice().name + "」");
     });
     /* 3 背景音乐：真关、真调音量，再恢复 */
     chain = chain.then(function(){
