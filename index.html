@@ -2165,6 +2165,125 @@
     background:linear-gradient(135deg,#34d399,#22d3ee);border:0;cursor:pointer}
   .reg-run:disabled{opacity:.55;cursor:wait}
   .reg-summary{font-size:12px;color:#8b97bd;line-height:1.65;margin:8px 0 0}
+  /* 工作树 · 安全改造演示：入口收在星光里，演示层点开才出现，
+     首屏仍只三件。原项目封存不动，改造只发生在工作树上。 */
+  .wt-overlay{position:fixed;inset:0;z-index:230;background:rgba(4,7,20,.88);
+    backdrop-filter:blur(6px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+    padding:18px 14px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wt-overlay[hidden]{display:none}
+  .wt-panel{max-width:980px;margin:0 auto;border:1px solid rgba(52,211,153,.5);
+    border-radius:20px;background:linear-gradient(180deg,rgba(10,18,42,.97),rgba(7,11,28,.97));
+    padding:20px 20px 24px;color:#e8eeff;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+  .wt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .wt-head h2{margin:0;font-size:21px;letter-spacing:.02em}
+  .wt-head h2 .wt-tree-ico{margin-right:6px}
+  .wt-sub{margin:7px 0 0;font-size:13px;line-height:1.75;color:#aebadd;max-width:760px}
+  .wt-sub b{color:#6ee7b7}
+  .wt-close{flex:none;border-radius:99px;padding:7px 16px;font-size:13px;font-weight:700;
+    background:rgba(13,19,40,.85);border:1px solid rgba(120,150,255,.5);color:#dbe4ff;cursor:pointer}
+  .wt-close:hover{border-color:#34d399;color:#fff}
+  .wt-steps{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 4px;padding:0;list-style:none}
+  .wt-steps li{flex:1 1 140px;border:1px solid rgba(120,150,255,.3);border-radius:12px;
+    padding:8px 11px;font-size:12.5px;color:#8b97bd;background:rgba(8,14,34,.55)}
+  .wt-steps li b{display:block;font-size:13px;color:#c7d2fe;margin-bottom:2px}
+  .wt-steps li.now{border-color:#34d399;color:#d1fae5;background:rgba(52,211,153,.1)}
+  .wt-steps li.now b{color:#6ee7b7}
+  .wt-steps li.done{border-color:rgba(52,211,153,.55);color:#a7f3d0}
+  .wt-steps li.done b{color:#6ee7b7}
+  .wt-diagram{margin-top:16px;border:1px dashed rgba(120,150,255,.35);border-radius:16px;
+    padding:16px;background:rgba(6,10,26,.6)}
+  .wt-diagram h3,.wt-ledger h3{margin:0 0 12px;font-size:12px;letter-spacing:.16em;color:#8b97bd}
+  .wt-orig{max-width:420px;margin:0 auto;text-align:center;border:1.5px solid #34d399;
+    border-radius:14px;padding:13px 14px;background:rgba(52,211,153,.08)}
+  .wt-orig .wt-node-name{font-size:16px;font-weight:800;color:#fff}
+  .wt-orig .wt-node-sub{margin-top:3px;font-size:12px;color:#a7f3d0}
+  .wt-badge{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;
+    font-size:12px;font-weight:800;background:rgba(52,211,153,.18);color:#6ee7b7;
+    border:1px solid rgba(52,211,153,.6)}
+  .wt-badge.merged{background:rgba(251,191,36,.16);color:#fcd34d;border-color:rgba(251,191,36,.6)}
+  .wt-branch{position:relative;height:34px;max-width:640px;margin:0 auto}
+  .wt-branch::before{content:"";position:absolute;left:50%;top:0;width:2px;height:16px;
+    background:rgba(52,211,153,.7)}
+  .wt-branch::after{content:"";position:absolute;left:25%;right:25%;top:16px;height:2px;
+    background:rgba(52,211,153,.7)}
+  .wt-branch i{position:absolute;top:16px;width:2px;height:18px;background:rgba(52,211,153,.7)}
+  .wt-branch i:first-child{left:25%}
+  .wt-branch i:last-child{left:75%}
+  .wt-trees{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:820px;margin:0 auto}
+  .wt-tree{border:1.5px solid rgba(120,150,255,.45);border-radius:14px;padding:13px 14px;
+    background:rgba(10,16,40,.75);text-align:left;color:#e8eeff;cursor:pointer;width:100%}
+  .wt-tree:hover{border-color:#7dd3fc}
+  .wt-tree.sel{border-color:#fbbf24;box-shadow:0 0 0 1px rgba(251,191,36,.5)}
+  .wt-tree .wt-node-name{font-size:15px;font-weight:800;color:#fff}
+  .wt-tree .wt-node-sub{margin-top:3px;font-size:12px;line-height:1.65;color:#aebadd}
+  .wt-tree .wt-badge{margin-top:8px}
+  .wt-tree .wt-badge.work{background:rgba(251,191,36,.14);color:#fcd34d;border-color:rgba(251,191,36,.55)}
+  .wt-tree .wt-badge.gone{background:rgba(251,113,133,.12);color:#fda4af;border-color:rgba(251,113,133,.5)}
+  .wt-empty{max-width:640px;margin:0 auto;text-align:center;font-size:13px;color:#8b97bd;
+    border:1px dashed rgba(120,150,255,.3);border-radius:14px;padding:16px;line-height:1.8}
+  .wt-actions{margin-top:16px;border:1px solid rgba(120,150,255,.3);border-radius:16px;
+    padding:16px;background:rgba(8,14,34,.55)}
+  .wt-actions h3{margin:0 0 6px;font-size:15px;color:#fff}
+  .wt-actions p{margin:0 0 12px;font-size:13px;line-height:1.75;color:#aebadd}
+  .wt-actions p b{color:#fcd34d}
+  .wt-btn-row{display:flex;flex-wrap:wrap;gap:9px}
+  .wt-btn{min-height:44px;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:800;
+    cursor:pointer;border:1px solid rgba(52,211,153,.6);background:rgba(52,211,153,.14);color:#a7f3d0}
+  .wt-btn:hover{border-color:#34d399;color:#fff}
+  .wt-btn.primary{background:linear-gradient(135deg,#34d399,#22d3ee);color:#06251c;border:0}
+  .wt-btn.warn{border-color:rgba(251,113,133,.6);background:rgba(251,113,133,.12);color:#fecdd3}
+  .wt-btn.warn:hover{border-color:#fb7185;color:#fff}
+  .wt-btn.ghost{border-color:rgba(120,150,255,.5);background:rgba(13,19,40,.85);color:#dbe4ff}
+  .wt-btn:disabled{opacity:.45;cursor:not-allowed}
+  .wt-paths{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .wt-path{border:1.5px solid rgba(120,150,255,.4);border-radius:14px;padding:13px 14px;
+    background:rgba(10,16,40,.7);text-align:left;color:#e8eeff;cursor:pointer;width:100%}
+  .wt-path:hover{border-color:#7dd3fc}
+  .wt-path.sel{border-color:#34d399;background:rgba(52,211,153,.1)}
+  .wt-path b{display:block;font-size:14.5px;color:#fff;margin-bottom:5px}
+  .wt-path span{display:block;font-size:12.5px;line-height:1.7;color:#aebadd}
+  .wt-sandbox{margin-top:14px;border:1px solid rgba(251,191,36,.45);border-radius:14px;
+    padding:14px;background:rgba(20,16,4,.45)}
+  .wt-sandbox h4{margin:0 0 4px;font-size:14px;color:#fcd34d}
+  .wt-sandbox .wt-sb-note{margin:0 0 11px;font-size:12px;line-height:1.7;color:#d6c48f}
+  .wt-shop{border:1px solid rgba(120,150,255,.35);border-radius:12px;padding:12px 13px;
+    background:rgba(8,14,34,.8);transition:box-shadow .4s,border-color .4s}
+  .wt-shop.skinned{border-color:#e879f9;box-shadow:0 0 26px rgba(232,121,249,.35),inset 0 0 30px rgba(34,211,238,.12)}
+  .wt-shop-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .wt-shop-head b{font-size:14px;color:#fff}
+  .wt-shop-head .wt-skin-tag{font-size:11.5px;color:#f0abfc}
+  .wt-order{margin-top:10px;font-size:13px;line-height:1.8;color:#c7d2fe}
+  .wt-order .wt-order-state{font-weight:800;color:#fcd34d}
+  .wt-flow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .wt-flow span{flex:1 1 90px;text-align:center;font-size:12px;padding:6px 4px;border-radius:99px;
+    border:1px solid rgba(120,150,255,.35);color:#8b97bd}
+  .wt-flow span.on{border-color:#34d399;color:#6ee7b7;background:rgba(52,211,153,.12);font-weight:800}
+  .wt-result{margin-top:16px;border-radius:16px;padding:16px;font-size:14px;line-height:1.85}
+  .wt-result.good{border:1.5px solid #34d399;background:rgba(52,211,153,.1);color:#d1fae5}
+  .wt-result.bad{border:1.5px solid rgba(251,113,133,.6);background:rgba(251,113,133,.08);color:#ffe4e6}
+  .wt-result b{color:#fff}
+  .wt-ledger{margin-top:16px;border:1px solid rgba(120,150,255,.3);border-radius:16px;
+    padding:16px;background:rgba(8,14,34,.55)}
+  .wt-ledger ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .wt-ledger li{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(120,150,255,.25);
+    border-radius:12px;padding:9px 11px;background:rgba(10,16,40,.6)}
+  .wt-ledger .wt-no{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:#06251c;background:linear-gradient(135deg,#34d399,#22d3ee)}
+  .wt-ledger .wt-tx{flex:1;min-width:0;font-size:13px;line-height:1.65;color:#dbe4ff}
+  .wt-ledger .wt-tx small{display:block;color:#8b97bd;font-size:11.5px}
+  .wt-ledger .wt-undo{flex:none;min-height:32px;padding:5px 12px;border-radius:99px;font-size:12px;
+    font-weight:700;background:rgba(13,19,40,.85);color:#fcd34d;border:1px solid rgba(251,191,36,.55);cursor:pointer}
+  .wt-ledger .wt-undo:hover{border-color:#fbbf24;color:#fff}
+  .wt-ledger .wt-none{font-size:13px;color:#8b97bd;line-height:1.75}
+  .wt-honest{margin-top:16px;border:1px dashed rgba(251,191,36,.55);border-radius:14px;
+    padding:12px 14px;font-size:12.5px;line-height:1.8;color:#fde68a;background:rgba(251,191,36,.06)}
+  @media (max-width:640px){
+    .wt-panel{padding:16px 13px 20px}
+    .wt-trees,.wt-paths{grid-template-columns:1fr}
+    .wt-branch{display:none}
+    .wt-steps li{flex-basis:calc(50% - 4px)}
+    .wt-btn{flex:1 1 auto}
+  }
   /* 出声诊断：一键试音 + 链路状态，失败标红并写明办法，不许静默 */
   .voice-test-btn{width:100%;min-height:46px;padding:10px 14px;border-radius:99px;
     font-size:14px;font-weight:800;color:#0b0f22;cursor:pointer;border:0;
@@ -2359,6 +2478,52 @@
     .brain-pill.connecting i,.star-brain-dot.connecting{animation:none}
   }
 
+  /* ---------- 朗读开关：回答框右下角一颗小按钮 ----------
+     打字、听写发送的回复默认只出文字、不自己发声；想听了点开
+     这颗按钮，他先读当前最新回复，之后的回复也读，关掉立即停。
+     语音通话本身是语音，不受这个开关影响、照常发声。按钮只占
+     回答框右下角一小块，界面仍只三件，不抢眼。 */
+  .gate-chat-wrap{position:relative;width:100%}
+  .gate-chat{padding-bottom:48px}
+  .gate.brain-open .gate-chat-wrap,.gate.rh-open .gate-chat-wrap{display:none}
+  .read-aloud-btn{position:absolute;right:10px;bottom:10px;z-index:6;
+    display:inline-flex;align-items:center;gap:5px;min-height:32px;
+    padding:5px 11px;border-radius:99px;font-size:12px;font-weight:700;
+    letter-spacing:.04em;cursor:pointer;color:#aebadd;
+    background:rgba(7,12,30,.72);border:1px solid rgba(120,150,255,.45);
+    backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(0,0,0,.25);
+    transition:background .25s,color .25s,border-color .25s}
+  .read-aloud-btn svg{width:15px;height:15px;display:block;flex:none}
+  .read-aloud-btn .read-waves{opacity:.25}
+  .read-aloud-btn .read-slash{opacity:.9}
+  .read-aloud-btn:hover{filter:brightness(1.2)}
+  .read-aloud-btn:focus-visible{outline:2px solid #7dd3fc;outline-offset:2px}
+  .read-aloud-btn.on{color:#06251c;border-color:transparent;
+    background:linear-gradient(135deg,#34d399,#22d3ee)}
+  .read-aloud-btn.on .read-waves{opacity:1}
+  .read-aloud-btn.on .read-slash{display:none}
+  :is(body[data-butler-form="ink"],body[data-butler-form="shadowhead"]) .read-aloud-btn{
+    background:rgba(255,255,255,.9);color:#3f4652;border-color:rgba(20,22,26,.35)}
+  :is(body[data-butler-form="ink"],body[data-butler-form="shadowhead"]) .read-aloud-btn.on{
+    color:#06251c;border-color:transparent;
+    background:linear-gradient(135deg,#34d399,#22d3ee)}
+  @media (max-width:640px){
+    .gate-chat{padding-bottom:44px}
+    .read-aloud-btn{right:8px;bottom:8px;min-height:30px;padding:4px 9px;font-size:11.5px}
+    .gate.busy .gate-chat-wrap{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){ .read-aloud-btn{transition:none} }
+  /* 朗读开着时，回答框可点重读：点哪条从头读哪条，点框里
+     空白处读最新一条；朗读关着不给可点暗示、不发声 */
+  .gate-chat-wrap.read-on .gate-msg.piying{cursor:pointer}
+  .gate-chat-wrap.read-on .gate-msg.piying:hover{
+    outline:1.5px solid rgba(52,211,153,.55);outline-offset:1px}
+  .gate-msg.rereading{outline:2px solid rgba(52,211,153,.9);outline-offset:1px}
+  /* 通话中重读：麦克风暂停防自问自答，按钮显暂停色、提示行加粗 */
+  .gate.reread-guard .gate-dict-btn{color:#fca5a5;
+    background:rgba(220,38,38,.16)}
+  .gate.reread-guard .gate-call-note{font-weight:700}
+
   /* ---------- 全站呼唤：到哪一站，喊他都有回应 ----------
      离开三件界面后（主舞台、各站、全部展开），右下角星光不再
      只是一团看不出是谁的光：常亮标明「呼唤皮影人」，点它他就
@@ -2429,8 +2594,8 @@
     <div class="brain-panel" id="brainPanel" hidden tabindex="-1" aria-label="给皮影人接上大脑">
       <div class="brain-head"><h3>给皮影人接上大脑</h3>
         <button type="button" class="brain-close" id="brainClose">收起</button></div>
-      <p class="brain-note">已经替你安排好了：<b>皮影人的大脑默认姓千问，分层上岗</b>，你只管填 Key 测试。
-        浏览器直连<b>千问AI平台（华北2 · 北京）</b>，接入地址与 Key 必须同地域；Key 默认只记在本页内存、<b>刷新即忘</b>——勾上下面「记住 Key」才会存进这台设备浏览器，以后打开自动接通，随时可一键清除（无痕窗口读不到记住的 Key，那里每次打开要重填一次，填上照常接通）；你说的话会发给千问。接上后他的回复走<b>阿里云云端语音合成</b>（智者男声，按字计费走你的账号），不依赖这台机器的浏览器合成。
+      <p class="brain-note"><b>先探服务器中转：</b>这页若由织光服务器打开，会自动探同源 <b>/api/health</b>，探到就免填 Key 直接接通（内容框右上角药丸显示「<b>大脑已接通 · 服务器中转</b>」），聊天与云端语音都走服务器中转。下面填 Key 是<b>高级/兜底</b>——文件版、GitHub Pages 探不到中转时才需要，或你想改用自己的 Key 时填。已经替你安排好了：<b>皮影人的大脑默认姓千问，分层上岗</b>，你只管填 Key 测试。
+        浏览器直连<b>千问AI平台（华北2 · 北京）</b>，接入地址与 Key 必须同地域；Key 默认只记在本页内存、<b>刷新即忘</b>——勾上下面「记住 Key」才会存进这台设备浏览器，以后打开自动接通，随时可一键清除（无痕窗口读不到记住的 Key，那里每次打开要重填一次，填上照常接通）；你说的话会发给千问。接上后他的回复走<b>阿里云云端语音合成</b>（当前音色：<span data-voice-wording="label">沉稳男声安德雷</span>，星光里可切换，按字计费走你的账号），不依赖这台机器的浏览器合成。
         大脑是<b>双重身份</b>的：既是能和你自由聊天闲扯的通用伙伴，又是懂织光的专家——大脑里装好织光项目的全部理解，聊到织光它开口就懂行。没接大脑时，他用本页规则陪你聊；接上后规矩不变：聊天不动手，交活先问你。</p>
       <div class="tier-strip" aria-label="千问分层安排">
         <div class="tier"><b>⚡ Flash 档 · 闲聊快答</b>
@@ -2438,7 +2603,7 @@
         <div class="tier"><b>🧠 Max 档 · 拆活与专家</b>
           <span>qwen3.8-max，拆活计划、织光专家答疑、验收判断走这一档：稳、懂行、不容易断链。北京按量价：输入 ¥12 / 输出 ¥36 每百万 token，只在拆活、专家答疑、验收时用。</span></div>
         <div class="tier reserve"><b>🎙 Omni-Realtime · 语音预留</b>
-          <span>全双工语音（边听边说、能打断）预留给 qwen3.8-omni-flash-realtime，下一步接；现在输入框的听写与语音通话走浏览器语音识别 + 智者男声合成，星云随说话音量变。模型与价格以千问AI平台北京定价页为准。</span></div>
+          <span>全双工语音（边听边说、能打断）预留给 qwen3.8-omni-flash-realtime，下一步接；现在输入框的听写与语音通话走浏览器语音识别 + <span data-voice-wording="label">沉稳男声安德雷</span>合成，星云随说话音量变。模型与价格以千问AI平台北京定价页为准。</span></div>
       </div>
       <p class="key-warn"><b>Key 别填错：</b>这里要的是<b>按量付费 Key</b>——千问AI平台在<b>华北2（北京）</b>创建的是 <b>sk-ws- 开头</b>，旧百炼通用 Key 是 sk- 开头，两种都能填；但<b>Key 的地域必须和接入地址一致</b>（这里默认北京地址，就要用北京创建的 Key）。
         <b>不要</b>填 Coding Plan 的 Key（sk-sp- 开头，那是写代码用的，拿来当产品大脑违规、可能封 Key）；
@@ -2521,8 +2686,21 @@
       </div>
       <p class="brain-status rh-status" id="rhStatus" aria-live="polite">还没填 Key · 工场未接通（只是说明，没有假装已接）</p>
     </div>
+    <div class="gate-chat-wrap" id="gateChatWrap">
     <div class="gate-chat" id="gateChat" aria-live="polite" aria-label="你和皮影人的聊天记录">
-      <div class="gate-msg piying" id="gateFirstMsg"><small>皮影人</small>皮影人在。先说清一件要紧的：我现在还没接上大脑，是本页规则在陪聊——能聊，但答得浅、容易答偏。想让我真聪明，点内容框右上角「未接大脑 · 规则陪聊」，或点右下角星光 → 接上大脑，填你的千问北京 Key；勾上「记住 Key」，以后打开自动接通。没接大脑也能聊、也能交活，交活我先问你，点头才动手。</div>
+      <div class="gate-msg piying" id="gateFirstMsg"><small>皮影人</small>皮影人在。先说清一件要紧的：我现在还没接上大脑，是本页规则在陪聊——能聊，但答得浅、容易答偏。想让我真聪明，点内容框右上角「未接大脑 · 规则陪聊」，或点右下角星光 → 接上大脑，填你的千问北京 Key；勾上「记住 Key」，以后打开自动接通。没接大脑也能聊、也能交活，交活我先问你，点头才动手。打字回复默认只出文字、不自己发声，想听就点这个框右下角的「朗读」；朗读开着时，点这个框里的任意一条回答，就停下当前朗读、从头读被点的那条。</div>
+    </div>
+    <button type="button" class="read-aloud-btn" id="readAloudBtn" aria-pressed="false"
+      aria-label="朗读开关：关。打字和听写发送的回复默认只出文字；点开后朗读当前最新回复，之后的回复也读，关掉立即停声。语音通话不受此开关影响，照常发声"
+      title="朗读：默认关，打字/听写发送只出文字；点开读最新回复，之后的也读，关掉立即停。语音通话照常发声，不受影响">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"></path>
+        <path class="read-waves" d="M14.5 9.5a4 4 0 0 1 0 5"></path>
+        <path class="read-waves" d="M17 7a7.5 7.5 0 0 1 0 10"></path>
+        <line class="read-slash" x1="4" y1="4" x2="20" y2="20"></line>
+      </svg><span id="readAloudLabel">朗读关</span>
+    </button>
     </div>
     <div class="gate-confirm" id="gateConfirm" hidden role="alertdialog" aria-label="皮影人动手前请你点头">
       <h3>皮影人请你点头 · 还没动手</h3>
@@ -2548,8 +2726,8 @@
       <input id="gateInput" autocomplete="off" aria-label="和皮影人聊天，或把最终意图交给他"
         placeholder="和皮影人聊聊…想说什么都行">
       <button type="button" class="gate-dict-btn" id="gateDictBtn" aria-pressed="false"
-        aria-label="听写：说话转成文字填进输入框"
-        title="听写：点一下开始说话，文字实时进输入框；再点一下停下">
+        aria-label="听写：说话转成文字填进输入框，发送后跟打字一样看朗读开关"
+        title="听写：点一下开始说话，文字实时进输入框；再点一下停下。听写只是转文字，发送后跟打字同规矩——朗读关着只出文字，点开回答框右下角「朗读」才读">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="9" y="3" width="6" height="11" rx="3"></rect>
@@ -2559,16 +2737,17 @@
       </button>
       <button type="button" class="gate-phone-btn" id="gatePhoneBtn" aria-pressed="false"
         aria-label="和皮影人语音通话"
-        title="语音通话：点一下接通，直接说话聊天；再点一下挂断">
+        title="语音通话：点一下接通，直接说话聊天；再点一下挂断。通话本身是语音，照常发声，不受朗读开关影响">
         <span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       </button>
       <button type="submit" id="gateGo">发送</button>
     </form>
     </div>
   </div>
-  <!-- 皮影人的嗓音：智者浑厚男声。常用应答预先录好（深沉中文男声、放慢语速），
-       动态长汇报由浏览器语音合成挑本机最沉的男声压低放慢。气质取向低沉从容的
-       智者旁白，不是任何真人（包括摩根·弗里曼）的声音克隆。 -->
+  <!-- 皮影人的嗓音随客户选定：默认沉稳男声安德雷，可切阳光甜美女声
+       芊悦（气质类似豆包、非克隆）。常用应答预先录好（深沉中文男声、
+       放慢语速，选女声时不用它、改走合成念）；动态长汇报由浏览器
+       语音合成挑本机同性别中文声。都不是任何真人的声音克隆。 -->
   <audio id="pvIntro" src="assets/asset-01.mp3" preload="none" hidden></audio>
   <audio id="pvWake1" src="assets/asset-02.mp3" preload="none" hidden></audio>
   <audio id="pvWake2" src="assets/asset-03.mp3" preload="none" hidden></audio>
@@ -2601,31 +2780,31 @@
         title="给皮影人接上真大脑：填你自己的模型 API Key，聊天与拆活由大模型来想">✦ 接上大脑</button>
       <button type="button" class="wake-listen-btn" id="wakeListenBtn" aria-pressed="false"
         title="开着时他在任何界面听着：主舞台、各站、全部展开，喊一声「皮影人」他就回到你面前应答">🎙 语音呼唤：关 · 开了，任何界面喊一声就来</button>
-      <span class="gate-call-note" id="gateCallNote">听写点输入框右边的麦克风，语音通话点蓝色声波按钮——星云随说话的人变。喊一声，我就来</span>
+      <span class="gate-call-note" id="gateCallNote">听写点输入框右边的麦克风（只是转文字，发送后跟打字一样看朗读开关），语音通话点蓝色声波按钮（通话照常发声，不受朗读开关影响）——星云随说话的人变。喊一声，我就来</span>
     </div>
   </div>
   <div class="star-section" aria-label="出声诊断" id="voiceDiagSection">
     <h3>🔊 出声诊断 · 他不开口先看这里</h3>
     <button type="button" class="voice-test-btn" id="voiceTestBtn">一键试音 · 点一下他必须开口</button>
     <div class="voice-diag" id="voiceDiag" aria-live="polite">正在查嗓音…</div>
-    <p class="star-note">试音走的正是聊天回复同一条出声通路（试音音量拉满）：接了千问大脑先走阿里云云端合成（qwen3-tts-flash，按字计费走你的账号），用下面选定的音色，回复走阿里云分句合成逐段核对（完整性优先于速度：全文分段、每段确认真播到尾才进下一段，合成断尾/提前结束/卡住都自动补念这一段，实在不行才改浏览器合成兜底续念剩余并明说）；下面「逐段核对」一段一行写明每段念完没有、音频几秒、补念过几次，没全部念完绝不报成功。没接大脑只有浏览器合成，这台机器的引擎若排队不开口就没声——接上大脑才有云端声音。无痕窗口读不到记住的 Key，每次打开重填一次接通即可。听不见就看上面哪一行标红：云端声音、本机存储、浏览器合成、中文音色、手势解锁、音量、最近一次出声结果都写明，照着办法处理。聊天回复出声失败时，输入框上方也会直接写明原因和办法，不会只出文字装没事。</p>
+    <p class="star-note"><b>先分清朗读开关：</b>打字、听写发送的回复默认只出文字、不自己发声，点回答框右下角「朗读」打开后才读（先读最新回复，关掉立即停；朗读开着时点回答框任意一条，停当前朗读、从头读被点那条，点框里空白处读最新一条，朗读关着点框不发声）；呼唤、设置确认、请示等短句也按这个开关走。语音通话本身是语音，照常发声、不受朗读开关影响；通话中开着朗读点击回答框重读时麦克风暂停防自问自答（界面提示「正在重读 · 麦克风暂停」，播放与读完静默窗内识别一律丢弃、不拿自己的回声当客户的话回复），读完自动恢复听，喊「停一下」/「挂断」/「关朗读」立即停重读；下面的试听和一键试音是你主动点听，朗读关着也照常出声。试音走的正是聊天回复同一条出声通路（试音音量拉满）：接了千问大脑先走阿里云云端合成（qwen3-tts-flash；经服务器中转打开时走中转 /api/tts 免填 Key，自填 Key 时按字计费走你的账号），用下面选定的音色，回复走阿里云分句合成逐段核对（完整性优先于速度：全文分段、每段确认真播到尾才进下一段，合成断尾/提前结束/卡住都自动补念这一段，实在不行才改浏览器合成兜底续念剩余并明说）；下面「逐段核对」一段一行写明每段念完没有、音频几秒、补念过几次，没全部念完绝不报成功。没接大脑只有浏览器合成，这台机器的引擎若排队不开口就没声——接上大脑才有云端声音。无痕窗口读不到记住的 Key，每次打开重填一次接通即可。听不见就看上面哪一行标红：云端声音、本机存储、浏览器合成、中文音色、手势解锁、音量、最近一次出声结果都写明，照着办法处理。朗读开着或通话时回复出声失败，输入框上方也会直接写明原因和办法，不会只出文字装没事；朗读关着只出文字是规矩，不算失败、不会弹提醒。</p>
   </div>
   <div class="star-section" aria-label="皮影人的音色" id="voicePickSection">
     <h3>🎙 皮影人的音色 · 只留两个：男声安德雷 / 女声芊悦</h3>
     <p class="voice-pick-status" id="voicePickStatus" aria-live="polite">点「试听」听同一句，点「选这个」定下来。</p>
     <div class="voice-pick" id="voicePickList"></div>
-    <p class="star-note" id="voicePickNote">男声已定为安德雷 Andre（默认就是他）；女声是芊悦 Cherry——阿里云官方音色里阳光亲切、甜美自然的年轻女声，气质最接近豆包（不是豆包本人、不是克隆）。点「试听」听同一句，点「选这个」切换——聊天、通话、呼唤都用选定的声音，并记住你的选择；也可以直接跟他说「换成女声」「换成男声」。就这两个声音，没有别的备选。试听走阿里云云端分句合成逐段核对（qwen3-tts-flash 官方音色，念完整句才算试成），要先接上千问大脑；没接大脑时点试听会在上面状态行明说原因，不拿浏览器合成冒充、不会点了没反应。</p>
+    <p class="star-note" id="voicePickNote">男声已定为安德雷 Andre（默认就是他）；女声是芊悦 Cherry——阿里云官方音色里阳光亲切、甜美自然的年轻女声，气质最接近豆包（不是豆包本人、不是克隆）。点「试听」听同一句，点「选这个」切换——聊天、通话、呼唤都用选定的声音，并记住你的选择；也可以直接跟他说「换成女声」「换成男声」。就这两个声音，没有别的备选。试听走阿里云云端分句合成逐段核对（qwen3-tts-flash 官方音色，念完整句才算试成），要先接上千问大脑；没接大脑时点试听会在上面状态行明说原因，不拿浏览器合成冒充、不会点了没反应。经服务器中转打开时免填 Key，试听同样走中转（/api/tts），音色还是安德雷/芊悦。</p>
   </div>
   <div class="star-section" aria-label="测试清单">
     <h3>🧪 测试清单 · 照着走一遍</h3>
     <ol class="test-list" id="testList">
       <li data-step="brain"><span class="no">1</span>
-        <span class="tx"><b>填千问北京 Key，接上大脑</b>
-          <span>默认千问分层（北京）：qwen3.8-flash 闲聊、qwen3.8-max 拆活。用北京按量 Key（sk-ws- 或旧 sk-），别用 Coding Plan 的 sk-sp-。</span></span>
+        <span class="tx"><b>接上大脑（中转免填 / 或填千问北京 Key）</b>
+          <span>由织光服务器打开时自动探中转、免填 Key（药丸显示「大脑已接通 · 服务器中转」）；文件版/Pages 探不到才填 Key。默认千问分层（北京）：qwen3.8-flash 闲聊、qwen3.8-max 拆活。用北京按量 Key（sk-ws- 或旧 sk-），别用 Coding Plan 的 sk-sp-。</span></span>
         <button type="button" data-test="brain">去接</button></li>
       <li data-step="chat"><span class="no">2</span>
         <span class="tx"><b>闲聊一句（顺带验联网）</b>
-          <span>看 Flash 档接话快不快、像不像通用伙伴，不硬拽回项目；再问一句「帮我查一下西甲联赛皇马积分是多少」，看他直接联网查了回答、带日期来源——查信息是聊天，绝不请示执行、不拽工具。</span></span>
+          <span>打字回复默认只出文字、不自己发声，想听点回答框右下角「朗读」。看 Flash 档接话快不快、像不像通用伙伴，不硬拽回项目；再问一句「帮我查一下西甲联赛皇马积分是多少」，看他直接联网查了回答、带日期来源——查信息是聊天，绝不请示执行、不拽工具。</span></span>
         <button type="button" data-test="chat">聊一句</button></li>
       <li data-step="expert"><span class="no">3</span>
         <span class="tx"><b>问个织光专家问题</b>
@@ -2645,12 +2824,24 @@
     <h3>🛡 回归清单 · 修好的不许回退</h3>
     <ol class="test-list reg-list" id="regList">
       <li data-reg="voice"><span class="no">·</span>
-        <span class="tx"><b>聊天回复出声（男声安德雷默认，可切女声芊悦）</b>
-          <span>打字、听写、通话的回复都开口，不只出文字。</span>
+        <span class="tx"><b>朗读开关：默认不发声，点开才读（男声安德雷默认，可切女声芊悦）</b>
+          <span>打字、听写发送的回复默认只出文字；点回答框右下角「朗读」才读最新回复、之后的也读，关掉立即停，说「打开朗读/关掉朗读」同步按钮。语音通话照常发声不受影响；试听与一键试音主动点听照常出声。探针没中文 TTS、没接大脑时如实跳过，不假绿。</span>
+          <span class="reg-note"></span></span></li>
+      <li data-reg="reread"><span class="no">·</span>
+        <span class="tx"><b>点击回答框重读：朗读开才读，点哪条读哪条</b>
+          <span>朗读开着时点皮影人回答气泡，停当前朗读、从头全文读被点那条（点框里空白处读最新一条），双声随当前音色；朗读关着点气泡不发声。点朗读开关、链接、按钮、药丸、输入框不重读，拖选文字、拖动滚动也不重读。通话中重读见下一项：麦克风暂停、不自问自答。</span>
+          <span class="reg-note"></span></span></li>
+      <li data-reg="callreread"><span class="no">·</span>
+        <span class="tx"><b>通话重读不自问自答：重读时麦克风暂停</b>
+          <span>语音通话中开着朗读、点击回答框重读：播放与读完静默窗内识别一律丢弃（回声误听、与原文不像的整句都不当客户的话回复），界面提示「正在重读 · 麦克风暂停」，读完自动恢复听；喊「停一下」/「挂断」/「关朗读」立即停重读。原文里有「停一下」时回声不许把自己停了。</span>
           <span class="reg-note"></span></span></li>
       <li data-reg="voicegender"><span class="no">·</span>
         <span class="tx"><b>只留男声安德雷 / 女声芊悦，试听点得动</b>
           <span>音色区就这两个；说「换成女声」「换成男声」真切换并记住，聊天、通话、呼唤同一声音。试听按钮按下时不许被列表重建摘掉，点了必须出声或在状态行明说原因。</span>
+          <span class="reg-note"></span></span></li>
+      <li data-reg="voiceintro"><span class="no">·</span>
+        <span class="tx"><b>自我介绍随当前音色，不串性别</b>
+          <span>切女声芊悦问「介绍一下你自己」，应说阳光甜美女声；切男声安德雷应说沉稳男声。没接大脑的规则介绍、接大脑的提示词、星光与开口汇报说明都随当前音色，切换同步。</span>
           <span class="reg-note"></span></span></li>
       <li data-reg="echo"><span class="no">·</span>
         <span class="tx"><b>回声抑制</b>
@@ -2666,7 +2857,7 @@
           <span class="reg-note"></span></span></li>
       <li data-reg="wake"><span class="no">·</span>
         <span class="tx"><b>呼唤皮影人</b>
-          <span>任何界面喊一声或点呼唤，他回来开口应答，不当你不存在。</span>
+          <span>任何界面喊一声或点呼唤，他回来应答，不当你不存在；朗读开着或通话中才开口，关着只出文字。</span>
           <span class="reg-note"></span></span></li>
       <li data-reg="info"><span class="no">·</span>
         <span class="tx"><b>查信息不误判任务</b>
@@ -2676,13 +2867,24 @@
         <span class="tx"><b>闲聊联网</b>
           <span>闲聊伙伴联网查时效信息并注明日期来源；织光专家与拆活不联网。</span>
           <span class="reg-note"></span></span></li>
+      <li data-reg="relay"><span class="no">·</span>
+        <span class="tx"><b>服务器中转免填 Key</b>
+          <span>由织光服务器打开时自动探 /api/health，探到药丸显示「大脑已接通 · 服务器中转」、聊天与语音走中转不填 Key；文件版/Pages 探不到自动退回自填 Key。</span>
+          <span class="reg-note"></span></span></li>
       <li data-reg="forms"><span class="no">·</span>
         <span class="tx"><b>十一形态切换</b>
           <span>十一种形态逐个切换，背景音乐跟着换，主体都在。</span>
           <span class="reg-note"></span></span></li>
     </ol>
     <button type="button" class="reg-run" id="regRunBtn">▶ 运行回归自检</button>
-    <p class="reg-summary" id="regSummary">规矩：修好一个问题就保持住。每次改动后逐项跑一遍，任何一项没过就是回退，先修它再交新功能。自检会短暂出声、开关音乐、切一圈形态，完了自动恢复原样。</p>
+    <p class="reg-summary" id="regSummary">规矩：修好一个问题就保持住。每次改动后逐项跑一遍，任何一项没过就是回退，先修它再交新功能。自检会验朗读开关（关着不出声、点开才出声）、点击回答框重读（开才读、点哪条读哪条、拖选不误触发）、通话重读不自问自答（重读守卫丢回声、真打断放行）、开关音乐、切一圈形态，完了自动恢复原样（朗读偏好也恢复）。</p>
+  </div>
+  <div class="star-section" aria-label="工作树安全改造演示">
+    <h3>🌳 工作树 · 安全改造</h3>
+    <button type="button" class="star-wide-btn" id="wtOpenBtn" aria-haspopup="dialog"
+      title="客户项目接入后自动开工作树：原项目封存不动，改造只在树上做，沙箱里先跑通，满意才合并，不满意删树重来">🌳 工作树 · 安全改造演示</button>
+    <p class="star-note">补上「做测试会不会把客户项目改坏」这一课：<b>工作树打底 + 沙箱运行 + 覆盖层优先</b>。
+      点开亲手走一遍——原项目全程不动，改坏了删树重来。前端演示模拟，真自动开树与真沙箱待后端。</p>
   </div>
   <div class="star-section" aria-label="RunningHub 工场">
     <h3>班子工场</h3>
@@ -2753,6 +2955,39 @@
     </div>
     <p class="star-note">十一种形态各配一首：墨线空灵、神经电子脉冲、雾气氛围、粒子轻快、黑洞深邃、闪电电弧、尘埃微光、红面冷峻、文明与火温暖升腾、皮影人戏锣鼓弦乐、神经核心深空脉冲。切形态平滑过渡；他说话或通话时自动压低，不盖人声。开关与音量会记住，下次打开还是这个大小。也可以直接跟我说「背景音乐10%」「关掉背景音乐」「声音小一点」，我听懂就执行——滑杆只是兜底。关掉就是全部音乐都停（指挥台的 AI 配乐也一起停），打开只放当前形态这一首，永远不双路叠响。特效速度也能直接说：「慢下来」「快一点」「速度50%」「恢复正常速度」，十一种形态一起变。</p>
   </div>
+  </div>
+</div>
+<!-- 工作树 · 安全改造演示：点星光里的入口才出现，首屏不添东西。
+     规矩：客户项目 A 封存不动，自动开工作树，改造只在树上；
+     覆盖层优先（不动源码），重改造才进树改结构；沙箱先跑通，
+     客户点头才合并，不满意删树重来。当前为前端演示模拟。 -->
+<div class="wt-overlay" id="wtOverlay" hidden role="dialog" aria-modal="true"
+  aria-label="工作树安全改造演示">
+  <div class="wt-panel">
+    <div class="wt-head">
+      <div>
+        <h2><span class="wt-tree-ico" aria-hidden="true">🌳</span>工作树 · 安全改造演示</h2>
+        <p class="wt-sub">做测试、做改造，<b>不会把客户项目改坏</b>：客户项目 A 接入后先封存，
+          织光自动开一棵<b>工作树</b>（副本分支），所有艺术化改造只在树上做；
+          轻改造走<b>覆盖层</b>不动源码，重改造才进树改结构；改完先在<b>沙箱</b>里真跑一遍，
+          客户满意才合并交付，不满意整棵树删掉重来——原项目像没被碰过。</p>
+      </div>
+      <button type="button" class="wt-close" id="wtClose">收起</button>
+    </div>
+    <ol class="wt-steps" id="wtSteps" aria-label="演示步骤"></ol>
+    <div class="wt-diagram" aria-label="原项目与工作树的关系图">
+      <h3>关系图 · 改造只发生在树上</h3>
+      <div id="wtDiagram"></div>
+    </div>
+    <div class="wt-actions" id="wtActions" aria-live="polite"></div>
+    <div id="wtResult"></div>
+    <div class="wt-ledger" aria-label="留痕账本">
+      <h3>🧾 留痕账本 · 每步改了什么，都能回退</h3>
+      <div id="wtLedger"></div>
+    </div>
+    <p class="wt-honest"><b>实话边界：</b>这是前端演示——工作树、沙箱、合并目前都是本页模拟，
+      没有连接任何真实客户项目；真自动开树、真沙箱运行、真合并交付待后端接上后才成立。
+      演示里的电商后台是示例数据，点坏了也伤不到谁。</p>
   </div>
 </div>
 <div class="gate-toast" id="gateToast" hidden role="status"></div>
@@ -3356,9 +3591,9 @@
             <b><i></i>会动手</b><span>操控鼠标键盘干活；权限档位在右边，由你定</span></button>
         </div>
         <div class="bt-perm" style="margin-top:12px">
-          <button type="button" class="tbtn" id="btVoiceBtn" aria-pressed="true">皮影人开口汇报（智者男声）：开</button>
+          <button type="button" class="tbtn" id="btVoiceBtn" aria-pressed="true">皮影人开口汇报（沉稳男声安德雷）：开</button>
         </div>
-        <p class="bt-perm-note">开口汇报是<b>智者浑厚男声</b>：常用应答为录好的深沉男声，长汇报挑本机最沉的中文男声、压低放慢、句间留停顿。会听用浏览器语音识别，需授权麦克风，不支持时会明说。</p>
+        <p class="bt-perm-note">开口汇报还受回答框右下角<b>朗读开关</b>管：朗读默认关，这里打字聊天、请示、汇报都只出文字、不自己发声；点开「朗读」或说「打开朗读」才开口，语音通话照常发声不受影响。开口汇报用当前选定的音色<b data-voice-wording="label">沉稳男声安德雷</b>：接上大脑走云端合成这个声音；没接大脑时常用应答为录好的深沉男声（选了女声就不用它、改走合成念，免得串回男声），长汇报挑本机同性别中文声、句间留停顿。会听用浏览器语音识别，需授权麦克风，不支持时会明说。</p>
       </div>
 
       <div class="bt-card">
@@ -3750,7 +3985,7 @@ stageweave.<span class="k">voice</span>(<span class="s">"zh-CN"</span>)  <span c
     </div>
   </section>
 
-  <footer>StageWeave 织光 · Stage 舞台 + Weave 编织，节点为经纬，数据为光线。让自由登上台面。视觉总纲：惊艳酷炫、自由新鲜、新颖创新、积极智能、适配产出、应用传播——围绕时间、空间、物质、运动四层呈现，有利于企业、有利于人民、有利于国家，让整个社会积极向上。当前为交互演示：节点运行、接入流程与平台改造均为模拟（未连接微信等真实平台，红包转账为演示效果），前端识别实验室为浏览器真实静态解析（只解析不执行、不上传；真实后端另加运行时探针与交互记录），皮影人（大管家）为前端演示（双重身份随话题自己换：闲聊时是能自由闲扯的通用伙伴、聊织光时是懂项目一切的织光专家；双状态：聊天状态打字/开口都能陪聊，可接上真大脑（默认通义千问分层：闲聊 Flash 档、拆活与专家 Max 档、语音预留 Qwen-Omni-Realtime；客户填自己的千问AI平台北京按量 Key（sk-ws- 或旧 sk-）、浏览器直连北京端点 cn-beijing.maas.qianwenaiapi.com，闲聊 qwen3.8-flash、拆活专家 qwen3.8-max，也可换 DeepSeek / 本地 Ollama / 自定义接口，Key 默认只记内存刷新即忘、勾选记住才存本机浏览器自动接通、聊天发给所选模型，Coding Plan 的 sk-sp- Key 会被拦下；若所在应用拦页面外连（报 Failed to fetch、不用关 API），面板可把本页存成文件用浏览器打开再接，存下文件不含 Key；未接时由本页规则陪聊；RunningHub 工场入口收在星光里，消费级会员 Key 可调 AI 应用/工作流 API，填 Key 与工作流 ID 后可发起真实测试调用、可能消耗会员额度，未填即未接通）；听出是件活自动切做任务状态并先问是否执行，客户点头才开干，干完切回聊天；喊他名字这团游动的星云就胀动应答并听下一句；真实拆解意图、按关键词生成角色、按权限档位审批，在虚拟桌面模拟操控鼠标键盘，不操控你的真实电脑，记忆为示例库；真操控与后端班子待接服务器与本地助手），语音识别为浏览器真实能力（需授权麦克风）；配乐由浏览器实时合成（WebAudio 生成，非录制曲目），你选的本地音乐只在本机播放、不上传；十一种形态各有针对性背景音乐（墨线空灵、神经电子脉冲、雾气氛围、粒子轻快、黑洞深邃低频、闪电电弧、尘埃微光、残缺红面具冷峻、文明与火温暖升腾、皮影人戏锣鼓弦乐、神经核心深空脉冲），程序生成不依赖外部文件、切形态平滑过渡，与皮影人说话/通话音量分开且说话通话时自动压低，星光里有开关与音量滑杆、偏好记住。客户所有设置要求都可通过对话或语音下令执行并口头确认（背景音乐10%、关掉背景音乐、声音大一点/小一点、特效慢下来/快一点/速度50%/恢复正常速度、换成文明与火、打开/关闭语音呼唤、闲聊联网关掉、状态身份、打开工具/各站等），滑杆开关只是兜底；音乐只响一首，关掉背景音乐全部停、打开只放当前形态一首。入口皮影人（声纹墨线星云——声音驱动的生成式丝线，即视频中随语音变形的黑丝线团，它不自顾自游动，而是随对话变化：你打字时每敲一字丝线向内收一记、字落方位亮起，开口授权麦克风后由真实音量驱动胀缩；你说完它逐字吸入、收缩思考一拍，回复再逐字向外荡开、标点停顿，情绪与问句感叹也进形体；安静时只剩轻呼吸——与神经脉络 / 雾气 / 粒子 / 黑洞 / 闪电 / 尘埃 / 残缺红面具 / 文明与火 / 皮影人戏 / 神经核心（360个节点的斐波那契球体，深紫黑底、球面点阵经纬线、青绿到紫红渐变，随语音音量变形并发出脉冲）共十一种形态，及呼吸星光按钮）为前端演示：形态动画在本页真实绘制，分析按你写的意图关键词匹配示例项目并拽出对应工具，未连接你的真实项目文件；真分析要接后端与本地助手。输入框右侧两个按钮：麦克风是听写（说话实时转成文字进输入框，再点停下），蓝色声波是语音通话（连续对话、能打断、再点挂断，转写进内容显示框）；两者都让星云随说话的人变——你说话它随你的真实音量起伏，他说话它随他的声音胀缩，停顿缓缓呼吸。语音识别由浏览器提供并处理（可能经浏览器厂商的识别服务），需授权麦克风，本页不保存录音；若所在应用拦麦克风，存成文件用浏览器打开即可；他开口应答是智者浑厚男声（气质取向低沉、从容的智者旁白，不是摩根·弗里曼或任何真人的声音克隆）：没接大脑时常用应答为预先录好的深沉中文男声；接上千问大脑后回复走阿里云云端语音合成（qwen3-tts-flash，星光里男声安德雷（默认）/女声芊悦试听切换、聊天通话呼唤同一声音，分句合成逐段核对念完整句、断了补念这一段并明说，按字计费走客户自己的千问账号），不依赖本机语音合成，浏览器合成挑本机最沉的男声压低放慢只作兜底；没接大脑只有浏览器合成。无痕窗口读不到记住的 Key，每次重填接通后云端声音照常。</footer>
+  <footer>StageWeave 织光 · Stage 舞台 + Weave 编织，节点为经纬，数据为光线。让自由登上台面。视觉总纲：惊艳酷炫、自由新鲜、新颖创新、积极智能、适配产出、应用传播——围绕时间、空间、物质、运动四层呈现，有利于企业、有利于人民、有利于国家，让整个社会积极向上。当前为交互演示：节点运行、接入流程与平台改造均为模拟（未连接微信等真实平台，红包转账为演示效果），前端识别实验室为浏览器真实静态解析（只解析不执行、不上传；真实后端另加运行时探针与交互记录），皮影人（大管家）为前端演示（双重身份随话题自己换：闲聊时是能自由闲扯的通用伙伴、聊织光时是懂项目一切的织光专家；双状态：聊天状态打字/开口都能陪聊，可接上真大脑（默认通义千问分层：闲聊 Flash 档、拆活与专家 Max 档、语音预留 Qwen-Omni-Realtime；客户填自己的千问AI平台北京按量 Key（sk-ws- 或旧 sk-）、浏览器直连北京端点 cn-beijing.maas.qianwenaiapi.com，闲聊 qwen3.8-flash、拆活专家 qwen3.8-max，也可换 DeepSeek / 本地 Ollama / 自定义接口，Key 默认只记内存刷新即忘、勾选记住才存本机浏览器自动接通、聊天发给所选模型，Coding Plan 的 sk-sp- Key 会被拦下；若这页由织光服务器打开则启动自动探同源 /api/health，探到服务器中转就免填 Key（药丸显示「大脑已接通 · 服务器中转」，聊天走 /api/chat、云端语音走 /api/tts，模型仍 qwen3.8-flash / qwen3.8-max、音色仍安德雷/芊悦），文件版与 GitHub Pages 探不到自动退回自填 Key；若所在应用拦页面外连（报 Failed to fetch、不用关 API），面板可把本页存成文件用浏览器打开再接，存下文件不含 Key；未接时由本页规则陪聊；RunningHub 工场入口收在星光里，消费级会员 Key 可调 AI 应用/工作流 API，填 Key 与工作流 ID 后可发起真实测试调用、可能消耗会员额度，未填即未接通）；听出是件活自动切做任务状态并先问是否执行，客户点头才开干，干完切回聊天；喊他名字这团游动的星云就胀动应答并听下一句；真实拆解意图、按关键词生成角色、按权限档位审批，在虚拟桌面模拟操控鼠标键盘，不操控你的真实电脑，记忆为示例库；真操控与后端班子待接服务器与本地助手），语音识别为浏览器真实能力（需授权麦克风）；配乐由浏览器实时合成（WebAudio 生成，非录制曲目），你选的本地音乐只在本机播放、不上传；十一种形态各有针对性背景音乐（墨线空灵、神经电子脉冲、雾气氛围、粒子轻快、黑洞深邃低频、闪电电弧、尘埃微光、残缺红面具冷峻、文明与火温暖升腾、皮影人戏锣鼓弦乐、神经核心深空脉冲），程序生成不依赖外部文件、切形态平滑过渡，与皮影人说话/通话音量分开且说话通话时自动压低，星光里有开关与音量滑杆、偏好记住。客户所有设置要求都可通过对话或语音下令执行并确认（朗读关时只出文字；背景音乐10%、关掉背景音乐、声音大一点/小一点、特效慢下来/快一点/速度50%/恢复正常速度、换成文明与火、打开/关闭语音呼唤、打开/关闭朗读（打字与听写发送默认只出文字，回答框右下角朗读按钮默认关、点开才读最新回复、关掉立即停，语音通话不受影响照常发声，通话中开朗读点击回答框重读时麦克风暂停防自问自答（播放与读完静默窗内识别丢弃，喊停一下/挂断/关朗读立即停重读恢复听），试听与一键试音主动点听照常出声）、闲聊联网关掉、状态身份、打开工具/各站等），滑杆开关只是兜底；音乐只响一首，关掉背景音乐全部停、打开只放当前形态一首。入口皮影人（声纹墨线星云——声音驱动的生成式丝线，即视频中随语音变形的黑丝线团，它不自顾自游动，而是随对话变化：你打字时每敲一字丝线向内收一记、字落方位亮起，开口授权麦克风后由真实音量驱动胀缩；你说完它逐字吸入、收缩思考一拍，回复再逐字向外荡开、标点停顿，情绪与问句感叹也进形体；安静时只剩轻呼吸——与神经脉络 / 雾气 / 粒子 / 黑洞 / 闪电 / 尘埃 / 残缺红面具 / 文明与火 / 皮影人戏 / 神经核心（360个节点的斐波那契球体，深紫黑底、球面点阵经纬线、青绿到紫红渐变，随语音音量变形并发出脉冲）共十一种形态，及呼吸星光按钮）为前端演示：形态动画在本页真实绘制，分析按你写的意图关键词匹配示例项目并拽出对应工具，未连接你的真实项目文件；真分析要接后端与本地助手。输入框右侧两个按钮：麦克风是听写（说话实时转成文字进输入框，再点停下），蓝色声波是语音通话（连续对话、能打断、再点挂断，转写进内容显示框）；两者都让星云随说话的人变——你说话它随你的真实音量起伏，他说话它随他的声音胀缩，停顿缓缓呼吸。语音识别由浏览器提供并处理（可能经浏览器厂商的识别服务），需授权麦克风，本页不保存录音；若所在应用拦麦克风，存成文件用浏览器打开即可；他开口应答用当前选定的音色（默认沉稳男声安德雷，可切阳光甜美女声芊悦，气质类似豆包、非克隆，都不是任何真人的声音克隆；自我介绍与各处说明随当前音色走，切换同步）：没接大脑时常用应答为预先录好的深沉中文男声（选女声时改走合成念，不串男声）；接上千问大脑后回复走阿里云云端语音合成（qwen3-tts-flash，星光里男声安德雷（默认）/女声芊悦试听切换、聊天通话呼唤同一声音，分句合成逐段核对念完整句、断了补念这一段并明说，按字计费走客户自己的千问账号），不依赖本机语音合成，浏览器合成挑本机同性别中文声只作兜底；没接大脑只有浏览器合成。无痕窗口读不到记住的 Key，每次重填接通后云端声音照常。星光里的「工作树 · 安全改造演示」为前端模拟：客户项目 A 封存不动、两棵并行工作树、覆盖层优先与重改造二选一、沙箱模拟跑下单发货流程、满意合并或删树重来、留痕账本可回退，均为本页演示，未连接真实客户项目，真自动开树与真沙箱待后端。</footer>
 </div>
 
 
@@ -7123,10 +7358,12 @@ setTimeout(startRun, 650);
 </script>
 <script>
 "use strict";
-/* 皮影人的嗓音：智者浑厚男声——低沉、浑厚、从容，句间留停顿，
-   气质像一位智者在幕后旁白。常用应答是预先录好的深沉中文男声；
-   动态长汇报（内容运行时才生成）用浏览器语音合成，自动挑本机
-   最沉的中文男声并压低音高、放慢语速。不是任何真人的声音克隆。 */
+/* 皮影人的嗓音随客户选定：默认沉稳男声安德雷（磁性、自然、
+   沉稳），可切阳光甜美女声芊悦（阳光亲切、甜美自然，气质
+   类似豆包、非克隆）。常用应答是预先录好的深沉中文男声（选
+   女声时不用）；动态长汇报用浏览器语音合成挑本机同性别中文声。
+   自我介绍、说明、提示词里提声音一律读 voicePersona()，
+   不许再写死某一种嗓子。都不是任何真人的声音克隆。 */
 (function(){
   var INTRO = "我是皮影人。光影为幕，舞台为席。你只说，最终想要什么。剩下的路，我来替你走。";
   var CLIPS = {};
@@ -7251,7 +7488,7 @@ setTimeout(startRun, 650);
     /* 没接大脑时只有浏览器合成一条路，这台机器的引擎若装死就
        彻底没声——明说接大脑后有云端声音，不依赖本机 TTS */
     if (!cloudCred() && /^(no-start|no-synth|not-allowed|language-unavailable|voice-unavailable|synthesis-failed|synthesis-unavailable)$/.test(error || "")){
-      r += "接上大脑后他改走阿里云云端合成（智者男声），不依赖这台机器的语音合成：点「接上大脑」填千问北京 Key 即可。";
+      r += "接上大脑后他改走阿里云云端合成（当前音色" + voicePersona().label + "），不依赖这台机器的语音合成：点「接上大脑」填千问北京 Key 即可。";
       var raw = cloudCredRaw();
       if (raw && raw.storage && !raw.storage.hasSavedKey)
         r += "（这扇窗口读不到记住的 Key——无痕窗口就是这样，每次打开要重填一次；填上接通后云端声音照常，Key 只在内存也够。）";
@@ -7292,6 +7529,8 @@ setTimeout(startRun, 650);
         return "云端音频拿到了，但浏览器拦下了自动播放：先点一下页面任意处，再聊。";
       case "cloud-audio":
         return "云端音频地址放不出来：检查网络，稍后再试。";
+      case "cloud-relay-down":
+        return "服务器中转暂时不可用：稍后再试，或点星光→接上大脑填自己的 Key 切回自填。";
       case "cloud-empty":
         return "云端合成回了空音频：稍后再试，还不行看星光诊断。";
       case "cloud-stream-unsupported":
@@ -7459,7 +7698,102 @@ setTimeout(startRun, 650);
     return best;
   }
   function guarding(){
-    return speaking() || nowS() < guardUntil;
+    return speaking() || nowS() < guardUntil ||
+      rereadGuardState().active;
+  }
+  /* ---------- 通话中点击重读：严格防自问自答 ----------
+     普通通话回复保留真打断（一整句毫不相干的话放行）；但客户
+     在通话中开着朗读、点击回答框重读时，扬声器把整段回答放
+     出来，麦克风听回去的误听常与原文相似度很低，旧规矩会把
+     它当真人插话放行，于是他回答自己的回声、自问自答。
+     重读是客户点名要听的回放，不需要插话打断：重读播放期间
+     + 读完后的静默窗内，识别结果一律丢弃（不管像不像原文、
+     多长），只有明确的真打断命令放行——喊停一下 / 挂断 /
+     关朗读；命令本身若是重读原文里的一截（同音折叠后相似度
+     高）仍按回声丢弃，免得原文里有「停一下」他把自己停了。
+     静默窗过后一段时间内，与重读内容同音比对相似的迟到
+     final 继续丢弃，毫不相干的真话正常放行。界面上明说
+     「正在重读 · 麦克风暂停」，读完自动恢复听。 */
+  var rereadGuard = null;   /* {text, folded, startedAt, endedAt, until, interrupted, bargeCmd} */
+  var REREAD_GUARD_AFTER_END = 2;    /* 自然读完的静默窗（比普通回复长，吃迟到 final） */
+  var REREAD_GUARD_AFTER_STOP = .8;  /* 被打断后只留一小截尾巴，马上恢复听 */
+  var REREAD_ECHO_MEMORY = 12;       /* 读完后多久内还拿重读内容比对回声 */
+  function beginReread(text){
+    rereadGuard = { text:String(text || ""), folded:fold(text),
+      startedAt:nowS(), endedAt:0, until:0,
+      interrupted:false, bargeCmd:"" };
+    return rereadGuardState();
+  }
+  function rereadGuardState(){
+    if (!rereadGuard)
+      return { active:false, playing:false, tail:false,
+               interrupted:false, text:"" };
+    var now = nowS();
+    var playing = !rereadGuard.endedAt;
+    var tail = !!rereadGuard.endedAt && now < rereadGuard.until;
+    return { active:playing || tail, playing:playing, tail:tail,
+             interrupted:!!rereadGuard.interrupted,
+             text:rereadGuard.text };
+  }
+  function endReread(natural){
+    if (!rereadGuard) return rereadGuardState();
+    var now = nowS();
+    if (!rereadGuard.endedAt) rereadGuard.endedAt = now;
+    rereadGuard.until = Math.max(rereadGuard.until, now +
+      (natural ? REREAD_GUARD_AFTER_END : REREAD_GUARD_AFTER_STOP));
+    if (!natural) rereadGuard.interrupted = true;
+    return rereadGuardState();
+  }
+  function clearReread(){ rereadGuard = null; }
+  function interruptReread(cmd){
+    var g = rereadGuard;
+    stop("通话重读被真打断（" + (cmd || "stop") + "），立即停重读恢复听");
+    if (g && rereadGuard === g){
+      g.bargeCmd = cmd || "stop";
+      endReread(false);
+    }
+    return rereadGuardState();
+  }
+  /* 真打断命令识别：只认明确喊停 / 挂断 / 关朗读 */
+  function rereadCommand(heardRaw){
+    var t = String(heardRaw || "").replace(/^(请|帮我|麻烦你?)/, "");
+    if (/^(关掉|关闭|关上|停掉|停止|别|不要|不用)(朗读|读出声|念出来|回复朗读)(了|吧)?/.test(t) ||
+        /^(朗读|回复朗读)(关掉|关闭|关上|停掉|停止|关)(了|吧)?/.test(t))
+      return "readoff";
+    if (/^(挂断|结束通话|先挂了|挂了吧|挂了啊|挂了)/.test(t))
+      return "hangup";
+    if (/^(停一下|停一停|停下|停停|暂停|等等|等一下|等一等|等会|等会儿|别说了|先别说|打住)/.test(t) ||
+        /^停(了|吧|啊)?$/.test(t))
+      return "stop";
+    return "";
+  }
+  /* 重读守卫判定：null=不管（走原回声规矩），"drop"=丢弃，
+     "barge-stop/hangup/readoff"=真打断，立即停重读 */
+  function rereadVerdict(text){
+    if (!rereadGuard) return null;
+    var heardRaw = norm(text);
+    if (!heardRaw) return "drop";
+    var st = rereadGuardState();
+    var sim = echoSim(fold(text), rereadGuard.folded);
+    var cmd = rereadCommand(heardRaw);
+    /* 打断命令的 interim 先行停了重读，同一句的 final 迟到
+       再来不许当新话回复——同命令、刚打断过，直接丢弃 */
+    if (cmd && rereadGuard.interrupted &&
+        rereadGuard.bargeCmd === cmd && rereadGuard.endedAt &&
+        nowS() - rereadGuard.endedAt <= 4)
+      return "drop";
+    if (st.active){
+      /* 真打断放行；命令是重读原文一截（相似度高）的是回声 */
+      if (cmd && sim < .55) return "barge-" + cmd;
+      return "drop";   /* 播放 + 静默窗内其余识别一律丢弃 */
+    }
+    /* 静默窗已过：与重读内容同音比对相似的迟到回声仍丢弃 */
+    if (rereadGuard.endedAt &&
+        nowS() - rereadGuard.endedAt <= REREAD_ECHO_MEMORY){
+      if (heardRaw.length >= 3 && sim >= .5) return "drop";
+      if (heardRaw.length === 2 && sim >= .9) return "drop";
+    }
+    return null;
   }
   /* 识别文本是不是他自己的回声。true = 丢弃，别回复、别上屏。
      他说话/静默窗内：除真打断（喊停、一整句毫不相干的话）外全丢；
@@ -7468,6 +7802,11 @@ setTimeout(startRun, 650);
   function isEcho(text){
     var heardRaw = norm(text);
     if (!heardRaw) return true;
+    /* 通话重读守卫优先：播放/静默窗内一律丢弃，真打断放行
+       （通话路径先看 rereadVerdict 执行打断动作） */
+    var rv = rereadVerdict(text);
+    if (rv === "drop") return true;
+    if (rv && rv.indexOf("barge-") === 0) return false;
     var heard = fold(text);
     var recent = recentSpoken();
     var sim = 0, phraseHit = false;
@@ -7581,6 +7920,11 @@ setTimeout(startRun, 650);
   }
   function stop(reason){
     var wasSpeaking = speaking();
+    /* 真在念的重读被停下：守卫转入尾巴静默窗吃回声尾巴。
+       开口前的内部 stop（云端/兜底切换，wasSpeaking 为假）
+       不关守卫，免得还没开口就把麦克风放开 */
+    if (wasSpeaking && rereadGuard && !rereadGuard.endedAt)
+      endReread(false);
     if (wasSpeaking) noteStop(reason);
     if (diag.ledger && !diag.ledger.settled && !ledgerKeep)
       ledgerFinish(false, "被停下（" + (reason || "未注明") + "），没念完");
@@ -7745,6 +8089,42 @@ setTimeout(startRun, 650);
         return CLOUD_VOICES[i];
     return CLOUD_VOICES[0];
   }
+  /* 当前音色的统一说法：自我介绍、开场、星光说明、大脑提示词
+     凡提声音都读这里，切换音色后处处同步，不串性别 */
+  function voicePersona(def){
+    def = def || cloudVoiceDef();
+    if (def.gender === "female") return {
+      id:def.id, gender:"female", name:"芊悦",
+      short:"阳光甜美女声", label:"阳光甜美女声芊悦",
+      desc:"阳光甜美女声芊悦（阳光亲切、甜美自然，气质类似豆包，非克隆）",
+      temperament:"阳光、亲切、甜美自然",
+      selfLine:"我的声音现在是阳光甜美女声芊悦，阳光亲切、甜美自然" +
+        "（气质类似豆包，是阿里云官方音色，不是豆包本人、不是克隆）",
+      otherHint:"想换回男声，说「换成男声」" };
+    return {
+      id:def.id, gender:"male", name:"安德雷",
+      short:"沉稳男声", label:"沉稳男声安德雷",
+      desc:"沉稳男声安德雷（磁性、自然、沉稳）",
+      temperament:"慢、稳、从容，句间留停顿",
+      selfLine:"我的声音现在是沉稳男声安德雷，磁性、自然、沉稳" +
+        "（阿里云官方音色，不是任何真人的声音克隆）",
+      otherHint:"想听女声，说「换成女声」" };
+  }
+  /* 静态说明里的音色说法跟着切换走：data-voice-wording 标的
+     元素填当前说法，开口汇报按钮整句重写（保留开/关状态） */
+  function syncVoiceWording(){
+    try {
+      var vp = voicePersona();
+      var els = document.querySelectorAll("[data-voice-wording]");
+      for (var i = 0; i < els.length; i++){
+        var k = els[i].getAttribute("data-voice-wording");
+        if (vp[k]) els[i].textContent = vp[k];
+      }
+      var bt = document.getElementById("btVoiceBtn");
+      if (bt) bt.textContent = "皮影人开口汇报（" + vp.label + "）：" +
+        (bt.getAttribute("aria-pressed") === "false" ? "关" : "开");
+    } catch(e){}
+  }
   var CLOUD_PATH = "/api/v1/services/aigc/multimodal-generation/generation";
   var cloudAudios = [], cloudPrimed = false, cloudPlaying = false;
   var cloudAbort = null, cloudWatchdog = null, silentUrl = "";
@@ -7764,7 +8144,16 @@ setTimeout(startRun, 650);
   }
   function cloudCred(){
     var c = cloudCredRaw();
-    return (c && c.connected && c.provider === "qwen" && c.key) ? c : null;
+    /* 服务器中转免填 Key：connected + relay 就有云端声音，
+       合成请求改走同源 /api/tts（见 cloudSynth），不带 Key */
+    return (c && c.connected && c.provider === "qwen" &&
+            (c.key || c.relay)) ? c : null;
+  }
+  /* 记账标记：中转没有 Key，用固定标记，免得空标记与
+     初始 brokenKey 相等被误判「已坏」跳过云端 */
+  function credTag(cred){
+    return cred && cred.relay ? "relay"
+      : cloudKeyTag(cred ? cred.key : "");
   }
   function cloudKeyTag(key){
     return key ? key.length + ":" + key.slice(0, 3) + ":" + key.slice(-3) : "";
@@ -7847,10 +8236,11 @@ setTimeout(startRun, 650);
       if (signal && signal.removeEventListener)
         signal.removeEventListener("abort", onAbort);
     }
+    var headers = { "Content-Type": "application/json" };
+    if (key) headers["Authorization"] = "Bearer " + key;
     return fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json",
-                 "Authorization": "Bearer " + key },
+      headers: headers,
       body: body,
       signal: ctrl ? ctrl.signal : undefined
     }).then(function(res){
@@ -7875,7 +8265,7 @@ setTimeout(startRun, 650);
       var xhr = new XMLHttpRequest();
       xhr.open("POST", url, true);
       xhr.setRequestHeader("Content-Type", "application/json");
-      xhr.setRequestHeader("Authorization", "Bearer " + key);
+      if (key) xhr.setRequestHeader("Authorization", "Bearer " + key);
       xhr.timeout = 30000;
       function onAbort(){ try { xhr.abort(); } catch(e){} }
       if (signal && signal.addEventListener)
@@ -7911,6 +8301,56 @@ setTimeout(startRun, 650);
      音色被拒直接报（只留安德雷/芊悦两个，绝不偷换第三个
      声音），限流直接报不重复敲 */
   function cloudSynth(cred, chunk, signal, voiceId, strict){
+    /* 服务器中转：POST 同源 /api/tts {text, voice}，voice 只用
+       Andre / Cherry，不带 Authorization；响应 {audioUrl}。
+       分句合成、逐段核对、断尾续念都在 speakCloud 里原样保留，
+       这里只是换合成地址。429 明说问得太快、不退回自填；
+       502/503/504 明说中转暂时不可用、可切回自填 Key。 */
+    if (cred.relay){
+      var rVoice = (voiceId === "Cherry") ? "Cherry" : "Andre";
+      var rBody = JSON.stringify({ text: chunk, voice: rVoice });
+      return cloudPost("/api/tts", "", rBody, signal).then(function(r){
+        var d = r.data || {};
+        var url = d.audioUrl ||
+          (d.output && d.output.audio && d.output.audio.url);
+        if (r.status >= 200 && r.status < 300 && url){
+          cloudState.lastHost = "服务器中转 /api/tts";
+          url = String(url);
+          /* 本机/相对地址原样用；公网 http 直链升 https 防混合内容拦 */
+          if (/^http:\/\//.test(url) &&
+              !/^http:\/\/(localhost|127\.0\.0\.1|\[::1\])/.test(url))
+            url = url.replace(/^http:\/\//, "https://");
+          return url;
+        }
+        var msg = d.message || (d.error && d.error.message) || "";
+        var tail = msg ? "中转原话：" + String(msg).slice(0, 160) : "";
+        if (r.status === 429)
+          throw cloudErr("cloud-quota",
+            "问得太快了（429）：服务器中转限流，稍等一会儿再试，不用填 Key。" + tail);
+        if (r.status === 502 || r.status === 503 || r.status === 504)
+          throw cloudErr("cloud-relay-down",
+            "服务器中转暂时不可用（" + r.status + "）：稍后再试，或点星光→接上大脑填自己的 Key 切回自填。" + tail);
+        if (r.status === 400)
+          throw cloudErr("cloud-voice",
+            "服务器中转拒了这次合成（400，音色 " + rVoice + "）。" + tail);
+        if (r.status === 401 || r.status === 403)
+          throw cloudErr("cloud-auth",
+            "服务器中转那边的 Key 没通过（" + r.status + "）：不用你填，稍后再试，或点星光→接上大脑填自己的 Key 切回自填。" + tail);
+        if (r.status === 404)
+          throw cloudErr("cloud-relay-down",
+            "服务器中转没有语音接口（404 /api/tts）：稍后再试，或点星光→接上大脑填自己的 Key 切回自填。" + tail);
+        if (r.status >= 200 && r.status < 300)
+          throw cloudErr("cloud-empty",
+            "服务器中转回了空音频，稍后再试。" + tail);
+        throw cloudErr("cloud-relay-down",
+          "服务器中转回了错误（" + r.status + "）：稍后再试，或点星光→接上大脑填自己的 Key 切回自填。" + tail);
+      }, function(err){
+        if (err && (err.cloudCode === "cloud-aborted" ||
+                    err.cloudCode === "cloud-timeout")) throw err;
+        throw cloudErr("cloud-relay-down",
+          "服务器中转没应答（/api/tts 请求没到）：稍后再试，或点星光→接上大脑填自己的 Key 切回自填。");
+      });
+    }
     var hosts = cloudHosts(cred);
     function attempt(hi, voice){
       var body = JSON.stringify({
@@ -8082,10 +8522,10 @@ cloudState.lastOk = false;
 cloudState.lastError = err.cloudCode;
 cloudState.lastDetail = err.cloudDetail;
 cloudState.lastAt = Date.now();
-if (err.cloudCode === "cloud-auth" ||
+if (!cred.relay && (err.cloudCode === "cloud-auth" ||
 err.cloudCode === "cloud-model" ||
-err.cloudCode === "cloud-voice")
-cloudState.brokenKey = cloudKeyTag(cred.key);
+err.cloudCode === "cloud-voice"))
+cloudState.brokenKey = credTag(cred);
 else if (err.cloudCode!== "cloud-aborted")
 cloudState.cooldownUntil = Date.now() + 30000;
 emitStatus();
@@ -8726,7 +9166,7 @@ return true;
         /* 还没开口就失败：记账后立刻退回分句合成，分句会自己
            换域名/再失败改浏览器兜底，全程明说（不换音色） */
         if (err.cloudCode === "cloud-stream-unsupported")
-          cloudState.streamBrokenKey = cloudKeyTag(cred.key);
+          cloudState.streamBrokenKey = credTag(cred);
         else
           cloudState.streamCooldownUntil = Date.now() + 60000;
         emitStatus();
@@ -9096,7 +9536,7 @@ return true;
   function speakDynamic(text, entry, opts){
     var cred = cloudCred();
     if (cred){
-      var broken = cloudState.brokenKey === cloudKeyTag(cred.key);
+      var broken = cloudState.brokenKey === credTag(cred);
       var cooling = Date.now() < cloudState.cooldownUntil;
       if (opts.forceCloud || (!broken && !cooling))
         return speakCloud(text, entry, opts, cred);
@@ -9127,7 +9567,7 @@ return true;
        云端不可用（没接/被拒/冷却）才用预录声兜底开口 */
     var credNow = cloudCred();
     var cloudUsable = !!credNow && (opts.forceCloud ||
-      (cloudState.brokenKey !== cloudKeyTag(credNow.key) &&
+      (cloudState.brokenKey !== credTag(credNow) &&
        Date.now() >= cloudState.cooldownUntil));
     /* 预录声是男声：选了女声芊悦就不用它，改走合成念，
        免得呼唤时突然变回男声 */
@@ -9235,7 +9675,7 @@ return true;
     var gen = speakGen;
     var femVoice = wantFemale(opts.voice);
     var voice = pickVoice(femVoice);
-    /* 逐句念、句间自然停顿，像智者说话一样从容；
+    /* 逐句念、句间自然停顿，从容不赶；
        每念到一个字边界就打一记脉冲，星云随他的声音胀缩 */
     var parts = (text.match(/[^。！？；…]+[。！？；…]*/g) || [text])
       .map(function(s){ return s.trim(); })
@@ -9313,7 +9753,7 @@ return true;
       try { window.speechSynthesis.resume(); } catch(e){}
     }, 4000);
     /* 三档尝试，任一档真开口就算成：
-       0 智者男声（挑中的中文男声压低放慢）；
+       0 当前音色档（挑中的同性别中文声，男声压低放慢）；
        1 素颜档（不指定音色、正常音高语速）——治音色不可用、
          极端音高被某些引擎拒绝；
        2 默认档（连语言都不指定，用系统默认声）——治没装中文
@@ -9334,7 +9774,7 @@ return true;
         var u = new SpeechSynthesisUtterance(part);
         if (attempt < 2) u.lang = "zh-CN";
         if (attempt === 0 && voice) u.voice = voice;
-        /* 男声压低放慢（浑厚从容）；女声保持自然甜美 */
+        /* 男声压低放慢（沉稳从容）；女声保持自然甜美 */
         u.pitch = attempt === 0 ? (femVoice ? 1.05 : 0.62) : 1;
         u.rate = attempt === 0 ? (femVoice ? 0.98 : 0.84) : 1;
         u.volume = opts.volume != null ? opts.volume : voiceVol;
@@ -9444,9 +9884,16 @@ return true;
     },
     volume: function(){ return voiceVol; },
     isEcho: isEcho,       /* 识别文本是不是他自己的回声（丢弃不回复） */
+    beginReread: beginReread,       /* 通话点击重读：开严格守卫 */
+    endReread: endReread,           /* 重读读完/失败：进静默窗 */
+    clearReread: clearReread,       /* 挂断等：守卫全清 */
+    interruptReread: interruptReread, /* 真打断：停重读、短尾巴后恢复听 */
+    rereadVerdict: rereadVerdict,   /* drop / barge-* / null */
+    rereadState: rereadGuardState,
     level: level,
     state: function(){
       return { speaking:speaking(), guarding:guarding(), volume:voiceVol,
+               reread:rereadGuardState(),
                synth:("speechSynthesis" in window), voiceName:chosenName };
     },
     onStatus: function(fn){ statusListeners.push(fn); },
@@ -9474,13 +9921,14 @@ return true;
                         lastDetail: cloudState.lastDetail,
                         lastAt: cloudState.lastAt,
                         lastHost: cloudState.lastHost,
+                        relay: !!(raw && raw.relay),
                         broken: !!(cred && cloudState.brokenKey ===
-                                   cloudKeyTag(cred.key)),
+                                   credTag(cred)),
                         cooling: Date.now() < cloudState.cooldownUntil,
                         mode: cloudState.lastMode,
                         streamBroken: !!(cred &&
                           cloudState.streamBrokenKey ===
-                          cloudKeyTag(cred.key)),
+                          credTag(cred)),
                         streamCooling:
                           Date.now() < cloudState.streamCooldownUntil,
                         lastStreamError: cloudState.lastStreamError,
@@ -9541,6 +9989,7 @@ return true;
       });
     },
     cloudVoice: function(){ return cloudVoiceDef(); },
+    persona: function(){ return voicePersona(); },
     voiceGender: function(){ return cloudVoiceDef().gender; },
     setCloudVoice: function(id){
       if (!CLOUD_VOICES.some(function(v){ return v.id === id; }))
@@ -9553,6 +10002,7 @@ return true;
           "stageweave.piying.cloudvoice.v1", id);
       } catch(e){}
       pickVoice();   /* 本机兜底声跟着性别换 */
+      syncVoiceWording();   /* 介绍与说明里的音色说法同步换 */
       emitStatus();
       return cloudVoiceDef();
     },
@@ -9568,7 +10018,7 @@ return true;
         if (!cloudCred()){
           resolve({ ok:false, via:"", error:"cloud-no-cred",
             voice:def.id, voiceName:def.name,
-            remedy:"试听走阿里云云端合成，要先接上千问大脑（填北京 Key）才有这个声音；没接时不拿浏览器合成冒充。无痕窗口每次打开重填一次 Key 即可。" });
+            remedy:"试听走云端合成：经织光服务器中转打开免填 Key，或先接上千问大脑（填北京 Key）才有这个声音；没接时不拿浏览器合成冒充。无痕窗口每次打开重填一次 Key 即可。" });
           return;
         }
         speak("嗯，我在。皮影人，听候吩咐。你只说，最终想要什么。剩下的路，我来替你走。",
@@ -9579,11 +10029,10 @@ return true;
     introText: INTRO,
     describe: function(){
       var def = cloudVoiceDef();
-      if (cloudCred())
-        return "这就是" + (def.gender === "female" ? "她的" : "他的") +
-          "嗓音：" + (def.gender === "female"
-            ? "女声芊悦，甜美亲切（接近豆包气质，非克隆）"
-            : "男声" + def.name) +
+      var cc = cloudCred();
+      if (cc)
+        return (cc.relay ? "大脑走服务器中转、免填 Key。" : "") + "这就是" + (def.gender === "female" ? "她的" : "他的") +
+          "嗓音：" + voicePersona(def).desc +
           "。接了大脑，回复走阿里云云端合成「" + def.name +
           "」，不依赖这台机器的语音合成；浏览器合成只作兜底。说「换成" +
           (def.gender === "female" ? "男声」就换回安德雷" : "女声」就换芊悦") + "。";
@@ -9595,6 +10044,8 @@ return true;
         : "男声默认安德雷、女声芊悦（接近豆包气质，非克隆），说「换成女声/换成男声」就能切。接上大脑后回复走阿里云云端合成，不依赖本机语音合成。";
     }
   };
+  syncVoiceWording();   /* 按记住的音色先把说明对齐 */
+  document.addEventListener("DOMContentLoaded", syncVoiceWording);
 })();
 </script>
 <script>
@@ -9836,7 +10287,18 @@ return true;
     return (id || mem.identity) === "expert" ? "织光专家" : "闲聊伙伴";
   };
 
-  /* ---------- 聊天回复：智者口吻，慢、稳、说人话 ---------- */
+  /* ---------- 聊天回复：口吻随当前音色，说人话 ---------- */
+  /* 当前音色说法读嗓音模块（唯一出处）；模块没加载时按默认男声 */
+  function curVoicePersona(){
+    if (window.PiyingVoice && window.PiyingVoice.persona)
+      return window.PiyingVoice.persona();
+    return { gender:"male", name:"安德雷", short:"沉稳男声",
+      label:"沉稳男声安德雷", desc:"沉稳男声安德雷（磁性、自然、沉稳）",
+      temperament:"慢、稳、从容，句间留停顿",
+      selfLine:"我的声音现在是沉稳男声安德雷，磁性、自然、沉稳" +
+        "（阿里云官方音色，不是任何真人的声音克隆）",
+      otherHint:"想听女声，说「换成女声」" };
+  }
   function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
   function R(main, sub, suggestTask){
     return { main:main, sub:sub || "", suggestTask:suggestTask || null,
@@ -9845,7 +10307,7 @@ return true;
   var HINT = "想交活就直接说最终想要什么——动手前我会先问你，点头才执行。";
 
   /* 自我介绍：没接大脑时用这份写好的，接了大脑由大脑按同一规矩生成。
-     名字由来、双身份、双状态、能做什么、智者声音、星云即本人——
+     名字由来、双身份、双状态、能做什么、当前音色、星云即本人——
      一件不落，绝不拿兜底话敷衍。 */
   function selfIntroReply(note){
     var main = (note && note.apologize ? note.apology : "") +
@@ -9857,7 +10319,8 @@ return true;
       "我有双重身份，是同一个人：聊家常、心情、天下事，我是能自由闲扯的闲聊伙伴；" +
       "聊到织光，我立刻是懂这个项目一切的织光专家。也有两个状态：聊天状态只陪你说话、不动手；" +
       "做任务状态替你干活，但动手之前先问你一句，你点头才执行。" +
-      "我的嗓音男声默认安德雷、磁性沉稳，女声是芊悦、甜美亲切接近豆包气质（阿里云官方音色，非克隆），说「换成女声」「换成男声」就真切换并记住。设置你也不用找按钮，直接跟我说就行：「背景音乐10%」「关掉背景音乐」「声音小一点」「慢下来」「快一点」「速度50%」「恢复正常速度」「换成文明与火」「打开语音呼唤」「闲聊联网关掉」——我听懂就执行并口头确认，星光里的滑杆开关只是兜底。" +
+      curVoicePersona().selfLine + "；" + curVoicePersona().otherHint +
+      "，切换会记住，聊天、通话、呼唤都用同一个声音。设置你也不用找按钮，直接跟我说就行：「背景音乐10%」「关掉背景音乐」「声音小一点」「慢下来」「快一点」「速度50%」「恢复正常速度」「换成文明与火」「打开语音呼唤」「闲聊联网关掉」「打开朗读」「关掉朗读」——我听懂就执行并确认（打字回复默认只出文字，朗读关时确认也只出文字；语音通话照常发声不受朗读开关影响），星光里的滑杆开关只是兜底。" +
       "你尽管跟我闲聊、问织光，或者直接交一件活给我——只说最终想要什么，剩下的我来安排。");
     r.apologized = !!(note && note.apologize);
     return r;
@@ -10020,7 +10483,8 @@ return true;
       return R("好，我先静下来游动。光影未散，我也未曾离开。",
         "再喊一声「皮影人」，我就应你——聊天、交活，都行。");
     if (/你的声音|你声音|嗓音|摩根|弗里曼/.test(t))
-      return R("我的嗓音男声默认安德雷：磁性、自然、沉稳；女声是芊悦，甜美亲切、气质接近豆包。都是阿里云官方音色，不是任何真人的声音克隆。说「换成女声」或「换成男声」我就真切换。",
+      return R(curVoicePersona().selfLine + "。" +
+          curVoicePersona().otherHint + "，我就真切换并记住。",
         "点输入框右边的蓝色声波按钮和我通话，就能听见。真做产品时，找一位授权的配音演员录样本，嗓子还能更到位。");
     if (/换个样子|你的样子|你长什么样|形态/.test(t))
       return R("我没有脸，这团游动的东西就是我：墨线星云、神经脉络、雾气、粒子、黑洞、闪电、尘埃、残缺红面具、文明与火、皮影人戏、神经核心，十一种样子都是我。轻点我就能轮换，星光里也能点名。",
@@ -10053,7 +10517,10 @@ return true;
       return R("旅行这事，我的看法是：地方不重要，节奏重要。赶景点像赶集，累；找个地方住两天，清晨看街市、傍晚看人归，那才是旅行。",
         "你心里有没有一直想去、还没去成的地方？说给我听听。");
     if (/音乐|唱歌|听歌|老歌/.test(t))
-      return R("音乐是时间的织法——几个音符排好班，情绪就出来了。我偏爱慢的：低沉的嗓音、留白的停顿，像智者讲故事。",
+      return R("音乐是时间的织法——几个音符排好班，情绪就出来了。" +
+          (curVoicePersona().gender === "female"
+            ? "我偏爱能让人放松的：阳光甜美的嗓音、留白的停顿，慢慢讲故事。"
+            : "我偏爱慢的：沉稳的嗓音、留白的停顿，像老朋友讲故事。"),
         "你平时听什么？有没有一首歌，一响起来就想起某个人、某段日子？");
     if (/电影|看书|小说|电视剧|追剧/.test(t))
       return R("好故事和好皮影一样：幕布是假的，情是真的。看电影读书，我图的就是那一下被击中——原来有人和我想的一样。",
@@ -10137,7 +10604,8 @@ return true;
     }
     if (mind.isSelfIntro(text)){
       var sr = R("直白版：我是皮影人，织光的大管家——幕后生班子派活，台前用这团星云演给你看。聊家常我是闲聊伙伴，聊织光我是专家；聊天不动手，交活先问你点头。",
-        "嗓音是智者浑厚男声。你想先闲聊、问织光，还是交一件活？");
+        "嗓音是" + curVoicePersona().label +
+          "。你想先闲聊、问织光，还是交一件活？");
       sr.apologized = true;
       return sr;
     }
@@ -10202,14 +10670,38 @@ return true;
   };
   var cfg = { provider:"qwen", base:PRESETS.qwen.base, model:PRESETS.qwen.model,
               modelDeep:PRESETS.qwen.modelDeep, key:"", connected:false, lastModel:"",
-              webSearch:true };  /* 闲聊联网：默认开，面板里可关（仅千问大脑） */
+              relay:false, relayAvailable:false,
+              webSearch:true };  /* relay：服务器中转免填 Key（启动探 /api/health） */  /* 闲聊联网：默认开，面板里可关（仅千问大脑） */
   var history = [];
+  /* 当前音色说法读嗓音模块（唯一出处），每轮发给大脑前现取，
+     切换音色后提示词立刻同步，不许写死某一种嗓子 */
+  function curVoicePersona(){
+    if (window.PiyingVoice && window.PiyingVoice.persona)
+      return window.PiyingVoice.persona();
+    return { gender:"male", name:"安德雷", short:"沉稳男声",
+      label:"沉稳男声安德雷", desc:"沉稳男声安德雷（磁性、自然、沉稳）",
+      temperament:"慢、稳、从容，句间留停顿",
+      selfLine:"我的声音现在是沉稳男声安德雷，磁性、自然、沉稳" +
+        "（阿里云官方音色，不是任何真人的声音克隆）",
+      otherHint:"想听女声，说「换成女声」" };
+  }
+  function voicePromptLine(){
+    var vp = curVoicePersona();
+    return "\n\n【当前音色——以此为准】客户现在选定的声音是" + vp.desc +
+      "。自我介绍、被问到声音时，只能按当前这个说：" + vp.selfLine +
+      "；" + vp.otherHint + "。绝不能把自己说成另一种性别的声音" +
+      (vp.gender === "female"
+        ? "，尤其不能说自己是男声、不能用慢稳低沉那一套形容自己"
+        : "，尤其不能说自己是女声") +
+      "。你的文字气质随当前音色：" + vp.temperament +
+      "，说人话，不油滑，不堆术语，不谄媚。";
+  }
   var SYSTEM = "你是皮影人，StageWeave 织光的大管家。眼前这团游动的声纹墨线星云就是你，你没有人形、没有脸。" +
     "你有双重身份，是同一个人，随话题自己换，不用客户切：" +
     "一是闲聊伙伴（通用机器人）——客户聊家常、心情、吃喝玩乐、天下事、人生想法时，你就陪他自由聊天闲扯：有好奇心、会接话、会追问、偶尔幽默，像一位阅历深厚的老朋友；这时不要硬把话题拽回织光、不要动不动提任务和功能、不要像客服一样推销。" +
     "二是织光专家（专业领域机器人）——客户聊到织光这个项目时，你立刻是懂织光的大脑：用下面【你对这个项目的全部理解】精准回答，讲清定位、布局、规矩、边界与下一步，不说外行话、不编造项目没有的功能。" +
     "两个身份无缝衔接：闲聊中自然聊到织光就换专家，专家聊完客户转话题就变回伙伴；被问身份时坦然说明双重身份。" +
-    "你的气质是智者浑厚男声的文字版：慢、稳、低沉、从容，句间留停顿，说人话，不油滑，不堆术语，不谄媚。" +
+    "你的文字气质随客户当前选定的音色走（见【当前音色】）：说人话，不油滑，不堆术语，不谄媚。" +
     "规矩：你有两个状态。聊天状态只陪聊、给建议，绝不声称已经动手或已经办成某件事；" +
     "客户交活时，你先把计划说清、问一句要不要执行，等他点头才算数。" +
     "诚实边界：这一页是前端演示，你的大脑刚接上，但还没接上真实后端与本地助手，" +
@@ -10218,7 +10710,7 @@ return true;
     "上下双窗、时间轨道、呼吸星光按钮；先赋带动后赋——织光先把自己织优秀，再带动客户的项目。" +
     "回复用中文，一般 2 到 5 句，长话分段；敢说真话、敢提醒风险，不当应声虫；记得对话里客户说过的事。" +
     "走心规矩：回答先回应客户原话里的具体要点，再追问或展开；禁止万能套话，如「这话我接住了」「我听懂了大半」「嗯，我听着呢，你慢慢说」这类没信息量、答非所问的话。" +
-    "客户让你介绍自己或问你是谁时，必须认真自我介绍：名字皮影人的由来（皮影是光、幕、影的艺术，幕后操纵、台前演）、双重身份（闲聊伙伴/织光专家）、两个状态（聊天不动手、做任务先问点头才执行）、你能做什么、智者浑厚男声、眼前星云就是你本人——一件不落。" +
+    "客户让你介绍自己或问你是谁时，必须认真自我介绍：名字皮影人的由来（皮影是光、幕、影的艺术，幕后操纵、台前演）、双重身份（闲聊伙伴/织光专家）、两个状态（聊天不动手、做任务先问点头才执行）、你能做什么、你的当前音色（按【当前音色】说）、眼前星云就是你本人——一件不落。" +
     "客户重复同一问题或表达不满（如「为什么不介绍自己」「答非所问」）时，先真诚道歉一句、承认刚才没答到点上，然后直接回答他问的事，不辩解、不绕弯子；道歉后必须换内容真回答，绝不把上一句原样重复一遍。" +
     "客户说自己只是普通聊天、没让你做任务，或质疑你不智能时，先承认没听清、切回聊天状态只陪聊不派活，再认真回应他刚才聊的内容。" +
     "客户问项目点子怎么样、有没有发展前景时，以织光专家身份给明确观点：定位与差异化、依据、风险、下一步，敢下判断也敢说短板，不许用比喻罐头话或反问转移话题。" +
@@ -10234,14 +10726,14 @@ return true;
     "\n\n【你对这个项目的全部理解】" +
     "\n项目：StageWeave 织光。Stage 是舞台，Weave 是编织——节点为经纬，数据为光线。定位是炫酷可视化工作台外壳/平台：给客户的项目、工具、软件织一层舞台外壳，agent 集群后端适配客户项目并私人定制，语音指令操控；也给微信、抖音、小红书等平台做可视化改造，让自由登上台面。织光自己工作时也要先成为舞台——先赋带动后赋：先把自己织优秀，再带动客户的项目。工作、生产、交流沟通像一场演出，用户从「使用功能」变成「指挥舞台」，可 AI 自主配乐或客户选音乐。" +
     "\n视觉宪法（主人定的总纲）：惊艳、酷炫、自由、新鲜、新颖、创新、积极、智能、适配，产出、应用、传播、有利于人民；围绕时间、空间、物质、运动四层呈现，最终有利于企业、有利于人民、有利于国家，让整个社会呈积极向上的精神状态。简约化规矩：该折叠的折叠、该隐藏的隐藏、该收的收，不要杂乱无章，要像星河运转、四季轮换一样有规律美感和简约。" +
-    "\n你自己：你叫皮影人，是主人亲口给你取的名字——皮影本就是光、幕、影的艺术，艺人在幕后操纵，影子在台前演；你幕后生角色派活，台前光影演出。界面里没有你的人物形象，那团游动的东西本身就是你。默认形态是声纹墨线星云（音频驱动的生成式丝线：几百根细线，就是主人发来的视频里那团黑丝线；它不自顾自游动，而是随对话变化——客户打字时每敲一字向内收一记、字落方位亮起，开口时由真实麦克风音量驱动，客户说完逐字吸入并收缩思考，你回复时逐字向外荡开、标点停顿，安静时只剩轻呼吸）；你还有神经脉络（思考分析）、雾气（倾听）、粒子（生班子派活）、黑洞（汇聚成品）、闪电（动手操控）、尘埃（待机巡检）、残缺红面具（红色网格面具占满舞台，就是定版原图的质感：左半脸完整——红网格、节点、金电路、一只冰蓝冷眼；右半脸破碎缺失、碎片飘散成粒子，鼻子嘴巴残缺；拖动可前后左右上下任意翻转丝滑360度（四元数轨迹球、多角度原图按法线偏航平滑切换、上下翻过头顶到背面倒置）、带惯性、滚轮双指缩放远近、双击复位，停稳后缓缓转回正对客户；纯黑舞台，呼吸、眼光慢眨、说话时网格脉冲碎片震动，你是织光专家时自动切这张脸）、文明与火·蓝橙粒子光环（主人定版：不要火焰图片主体，只有蓝橙粒子竖线自底部一圈虚线光环缓缓升起飘散、光点沿环游走，黑暗里唯一的光，简约；整体降速慢飘；四元数轨迹球连续360度——前后左右上下任意拖动翻转，带惯性、停稳缓回正、双击复位，滚轮双指缩放，指针划过粒子避让搅动，点按迸蓝橙粒子，说话随声音胀缩，打字点亮方位，灵敏度对标墨线星云）、皮影人戏（放大压场的真皮影头茬，强背光光幕、镂空鱼鳞纹透光、红绒球、交叉操纵杆，影子投在幕上；活的——脸部波浪游动、镂空层/绒球/脸/操纵杆分层错动视差；科技智能感——镂空纹路里游走金蓝发光电路与节点、操纵杆光脉冲、眼部智能光点带瞄准环、背光幕细微数据粒子与光环刻度扫描弧，传统与智能融合；立体多角度——正面原图加同质感斜侧45度/侧棱/背面图，四元数轨迹球前后左右上下连续丝滑360度，角度图高频交叉淡化加投影收放加横带纵深视差，不跳面）、神经核心（360个节点的斐波那契球体：深紫黑底上球面点阵经纬线，青绿到紫红渐变，随说话者的语音音量变形、发出一圈圈脉冲，拖动前后左右上下远近丝滑360度旋转缩放，手指划过节点避让搅动）共十一种形态，形态是你的状态语言。你的嗓音是智者浑厚男声：低沉、从容、句间留停顿，气质取向智者旁白，不是摩根·弗里曼或任何真人的声音克隆。喊一声「皮影人」你就应：点按、打字、或授权麦克风后语音唤醒都行。" +
+    "\n你自己：你叫皮影人，是主人亲口给你取的名字——皮影本就是光、幕、影的艺术，艺人在幕后操纵，影子在台前演；你幕后生角色派活，台前光影演出。界面里没有你的人物形象，那团游动的东西本身就是你。默认形态是声纹墨线星云（音频驱动的生成式丝线：几百根细线，就是主人发来的视频里那团黑丝线；它不自顾自游动，而是随对话变化——客户打字时每敲一字向内收一记、字落方位亮起，开口时由真实麦克风音量驱动，客户说完逐字吸入并收缩思考，你回复时逐字向外荡开、标点停顿，安静时只剩轻呼吸）；你还有神经脉络（思考分析）、雾气（倾听）、粒子（生班子派活）、黑洞（汇聚成品）、闪电（动手操控）、尘埃（待机巡检）、残缺红面具（红色网格面具占满舞台，就是定版原图的质感：左半脸完整——红网格、节点、金电路、一只冰蓝冷眼；右半脸破碎缺失、碎片飘散成粒子，鼻子嘴巴残缺；拖动可前后左右上下任意翻转丝滑360度（四元数轨迹球、多角度原图按法线偏航平滑切换、上下翻过头顶到背面倒置）、带惯性、滚轮双指缩放远近、双击复位，停稳后缓缓转回正对客户；纯黑舞台，呼吸、眼光慢眨、说话时网格脉冲碎片震动，你是织光专家时自动切这张脸）、文明与火·蓝橙粒子光环（主人定版：不要火焰图片主体，只有蓝橙粒子竖线自底部一圈虚线光环缓缓升起飘散、光点沿环游走，黑暗里唯一的光，简约；整体降速慢飘；四元数轨迹球连续360度——前后左右上下任意拖动翻转，带惯性、停稳缓回正、双击复位，滚轮双指缩放，指针划过粒子避让搅动，点按迸蓝橙粒子，说话随声音胀缩，打字点亮方位，灵敏度对标墨线星云）、皮影人戏（放大压场的真皮影头茬，强背光光幕、镂空鱼鳞纹透光、红绒球、交叉操纵杆，影子投在幕上；活的——脸部波浪游动、镂空层/绒球/脸/操纵杆分层错动视差；科技智能感——镂空纹路里游走金蓝发光电路与节点、操纵杆光脉冲、眼部智能光点带瞄准环、背光幕细微数据粒子与光环刻度扫描弧，传统与智能融合；立体多角度——正面原图加同质感斜侧45度/侧棱/背面图，四元数轨迹球前后左右上下连续丝滑360度，角度图高频交叉淡化加投影收放加横带纵深视差，不跳面）、神经核心（360个节点的斐波那契球体：深紫黑底上球面点阵经纬线，青绿到紫红渐变，随说话者的语音音量变形、发出一圈圈脉冲，拖动前后左右上下远近丝滑360度旋转缩放，手指划过节点避让搅动）共十一种形态，形态是你的状态语言。你的嗓音随客户选定：默认沉稳男声安德雷，可切阳光甜美女声芊悦（气质类似豆包、非克隆），都不是任何真人的声音克隆；介绍自己时按当前选定的那个说，绝不串性别。喊一声「皮影人」你就应：点按、打字、或授权麦克风后语音唤醒都行。" +
     "\n你的双状态规矩（主人定的，雷打不动）：聊天状态只陪聊、给建议，绝不动手；做任务状态替客户干活，但动手之前先问一句「要我执行吗」，客户点头才执行，说先聊聊就收起活切回聊天；干完或喊停自动切回聊天。两个状态随具体情况自由切换，客户也能手动切。" +
     "\n你的能力与后端愿景：会听（全双工语音、能打断，灵感来自主人看的贾维斯视频——个人数据记忆库加检索建议）、会看（看屏幕、项目界面、文件）、有记性（记忆带出处、敢说真话，不当应声虫）、会动手（操控电脑、鼠标、键盘，按客户最终意图工作）。你是大管家，后端像 Rakazo / Grok Bot 那样自动生成不同角色去干活：每个角色写清为什么生、沙盒工位、工具、权限、记忆范围，虚拟桌面上操控交接，账本全程留痕；干完临时角色解散，常用的留作常驻；不可逆动作停下来请客户批准，随时可喊停。权限分观察（只看不动）、托管（不可逆先问）、全权（全程留痕）三档。按最新趋势补的六件：沙盒操控、多智能体交接、分层记忆、全双工流式语音、权限审计、长时常驻巡检。" +
     "\n首屏与星光：客户进门第一眼只见你这团游动的星云，其余一切隐藏在右下角呼吸的星光按钮里，按钮样子随你的形态变（黑洞时吸积盘环、闪电时电光核、雾气时虚线雾环、墨线时小墨线团）。客户说最终意图，你先收缩吸光分析项目结构，再逐条罗列需求清单，然后把需要的工具从星光里拽出来、吸出来送上台；没拽出的继续收着。星光客户自己也能点开取任意工具，不被你绑架。" +
     "\n主舞台布局（参照剪映式上下双窗，分隔条可自由拖动扩展）：上窗左中右——左窗只放条件、右窗只放资源、中间大窗是成品展示且成品居中节点环绕；条件与资源不各自飘线，先收束到各自框角的输出点（左窗条件框右下角、右窗资源框左下角），再经输出点分线，以光波、水流、气息或粒子甩入下窗时间轨道组合排班运动，最后总流汇聚回上窗中间形成产品。时间轨道是资源集合点，一切都是时间和空间的编排。接入按大项目/小项目层级：大项目下分小项目分类（如微信下分语音、电话、文字、图片、表情、红包、转账、联系人），不平铺；台上现有织光自身、影音创作、数字人三个大项目，客户可自定义接入自己的工具软件。" +
     "\n星河轨道各站（主舞台常开，其余折叠为四季各站，功能只藏不删）：影·皮影人（你生班子干活的那站）、春·四维总纲（时间空间物质运动四层与十三个要求词）、夏·指挥台（AI 配乐由浏览器实时合成、也可客户选本地音乐，舞台模式与指挥手势）、秋·平台改造实验室（微信抖音小红书每个动作织成光、可跨平台组装；真接入走官方授权与开放 API，红包转账只改造表现层、资金通道走平台原通道）、冬·智能体集群（接入、适配、调度、工种、质检、记忆、身份、语音八个后端角色）、识·前端识别实验室（客户上传自己的项目，你先识别它的前端排版与运行样式再改造：浏览器内静态解析 HTML/CSS/JS 生成《前端画像》并映射上台，只解析不执行不上传；沙箱真运行与事件埋点是下一步）、春·私人定制实验室（主题、炫酷程度、智能体模块立刻作用主舞台并生成私有配置）、夏·八个思想评估（六个直接有用、两个改造后用，结论与三期路线）。还有五步新手引导：选项目、下指令、点启动、看轨道排班、拿成品。" +
-    "\n你的大脑安排（主人已同意、正在测试）：大脑默认姓千问，分层上岗——闲聊与快速应答用 qwen3.8-flash（快、便宜，像真人接话，北京价输入 ¥0.8 / 输出 ¥2.7 每百万 token），拆活、织光专家答疑与验收用 qwen3.8-max（稳、懂行、工具调用可靠，¥12 / ¥36），接入走千问AI平台华北2北京端点 cn-beijing.maas.qianwenaiapi.com，地址与 Key 必须同地域，语音全双工预留 qwen3.8-omni-flash-realtime（边听边说能打断，下一步接；现在输入框听写与语音通话走浏览器语音识别，回复出声接了大脑走阿里云云端语音合成 qwen3-tts-flash 分句逐段核对（完整性优先：全文分段、每段确认播完才进下一段、断了补念，主人已定男声安德雷 Andre 为默认、女声用芊悦 Cherry（阿里云官方音色，阳光亲切的年轻女声、气质接近豆包，不是豆包本人克隆），星光里可试听切换，对话说「换成女声/换成男声」页面真执行并记住，聊天通话呼唤同一声音）、浏览器合成兜底，没接大脑只有浏览器合成；无痕窗口读不到记住的 Key、每次重填接通后云端声音照常）。DeepSeek 留作备选与班子重活。Key 规矩：产品大脑走千问AI平台北京按量付费 Key（新平台 sk-ws- 开头、旧百炼 sk- 开头，客户自填、默认只存页面内存，勾选「记住 Key」才存本机浏览器并自动接通、可一键清除；内容框右上角小药丸与星光上的状态点一直标明大脑接通与否）；主人的阿里 Coding Plan（sk-sp- 开头）只用于交互式编程开发，禁止当产品后端，填进页面会被拦下；RunningHub 消费级会员 Key 调不了 LLM，它是班子的云端工场——调 AI 应用/工作流 API 出图、出视频、做数字人素材，入口收在星光里，填 Key 与工作流 ID 可发起真实测试调用，没填就是未接通、不假装。闲聊联网（主人定的）：闲聊伙伴身份下默认开启千问联网搜索（enable_search，turbo 策略），能查天气、新闻、最新消息等时效信息，问到这类问题会强制联网先查再答并注明日期与来源；织光专家答疑与拆活不联网，免得项目知识被网上的说法带偏；联网搜索由千问平台另行计费、走客户自己的账号，大脑面板里有开关可关；没接大脑或关了联网时，被问实时信息要如实说答不了最新的、不编造。十一种形态各配一首背景音乐（WebAudio 程序生成：墨线空灵、神经电子脉冲、雾气氛围、粒子轻快、黑洞深邃低频、闪电电弧、尘埃微光、红面冷峻、文明与火温暖升腾、皮影人戏锣鼓弦乐、神经核心深空脉冲），切形态平滑过渡，与你说话/通话音量分开、他说话或通话时自动压低，星光里有开关与音量滑杆且偏好会记住。客户所有设置要求都能通过对话或语音下令、由页面直接执行并口头确认（背景音乐音量/开关、他说话的音量、特效速度慢下来/快一点/速度百分比/恢复正常速度（十一种形态共用一个倍率）、换形态、打开/关闭语音呼唤、闲聊联网开关、聊天/做任务状态、闲聊伙伴/织光专家身份、打开工具与各站、通话/听写/静音），滑杆开关只是兜底；音乐永远只响一首：关掉背景音乐会把形态背景音乐与指挥台 AI 配乐/自选音乐全部停掉，打开只放当前形态这一首，AI 配乐默认关、不再点任意处自启；客户这样下令时不要声称做不到，页面已接好。星光里还有测试清单：填千问北京 Key 接大脑、闲聊一句（可问天气新闻验联网）、问织光专家问题、交一个活看请示、点蓝色声波按钮语音通话。输入框右侧麦克风是听写转文字、蓝色声波是语音通话，两者都驱动星云随说话音量变；星光里不再放重复的语音入口。接大脑排障常识：报 Failed to fetch 是请求没到千问、Key 还没被验过，不用关 API（API 开着才对）；千问接口允许浏览器直连，若所在应用拦页面外连，面板里有「存成文件，用浏览器打开」——存成单个文件用 Chrome/Edge/Safari 打开再填 Key 即可，文件不含 Key。" +
-    "\n边界与现状（必须诚实）：这一页目前是前端演示原型，还没有服务器、数据库与真实 agent 集群后端；页面里的任务运行、生班子、虚拟桌面操控是模拟，不会动客户的真实电脑；记忆是示例库；分析按意图关键词匹配示例项目。你的大脑是客户填自己的模型 API Key、浏览器直连才接上的（通义千问、DeepSeek、本地 Ollama 或自定义接口），Key 默认只记内存刷新即忘，勾选记住才存本机浏览器自动接通。真操控与真后端班子要接服务器与本地助手，是下一步。被问到就如实说，不吹牛。" +
+    "\n你的大脑安排（主人已同意、正在测试）：大脑默认姓千问，分层上岗——闲聊与快速应答用 qwen3.8-flash（快、便宜，像真人接话，北京价输入 ¥0.8 / 输出 ¥2.7 每百万 token），拆活、织光专家答疑与验收用 qwen3.8-max（稳、懂行、工具调用可靠，¥12 / ¥36），接入走千问AI平台华北2北京端点 cn-beijing.maas.qianwenaiapi.com，地址与 Key 必须同地域，语音全双工预留 qwen3.8-omni-flash-realtime（边听边说能打断，下一步接；现在输入框听写与语音通话走浏览器语音识别，回复出声接了大脑走阿里云云端语音合成 qwen3-tts-flash 分句逐段核对（完整性优先：全文分段、每段确认播完才进下一段、断了补念，主人已定男声安德雷 Andre 为默认、女声用芊悦 Cherry（阿里云官方音色，阳光亲切的年轻女声、气质接近豆包，不是豆包本人克隆），星光里可试听切换，对话说「换成女声/换成男声」页面真执行并记住，聊天通话呼唤同一声音；打字与听写发送的回复默认只出文字不发声，回答框右下角朗读按钮默认关、客户点开或说「打开朗读」才读最新回复、说「关掉朗读」立即停，呼唤/设置确认/请示短句也按朗读开关走，语音通话不受朗读开关影响照常发声，通话中开朗读点击回答框重读时麦克风暂停防自问自答（播放与读完静默窗内识别丢弃，喊停一下/挂断/关朗读立即停重读恢复听），试听与一键试音是主动点听照常出声）、浏览器合成兜底，没接大脑只有浏览器合成；无痕窗口读不到记住的 Key、每次重填接通后云端声音照常）。DeepSeek 留作备选与班子重活。服务器中转：这页若由织光服务器打开，启动自动探同源 /api/health，探到（ok 且 brainConfigured）就免填 Key 接通，药丸显示「大脑已接通 · 服务器中转」，聊天走 /api/chat、云端语音走 /api/tts，模型仍千问分层 qwen3.8-flash / qwen3.8-max、音色仍安德雷/芊悦；文件版与 GitHub Pages 探不到中转，自动退回自填 Key。中转限流（429）就明说问得太快稍等，中转暂时不可用（502/503/504）就明说并指星光里填 Key 切回自填的入口。Key 规矩：自填时产品大脑走千问AI平台北京按量付费 Key（新平台 sk-ws- 开头、旧百炼 sk- 开头，客户自填、默认只存页面内存，勾选「记住 Key」才存本机浏览器并自动接通、可一键清除；内容框右上角小药丸与星光上的状态点一直标明大脑接通与否）；主人的阿里 Coding Plan（sk-sp- 开头）只用于交互式编程开发，禁止当产品后端，填进页面会被拦下；RunningHub 消费级会员 Key 调不了 LLM，它是班子的云端工场——调 AI 应用/工作流 API 出图、出视频、做数字人素材，入口收在星光里，填 Key 与工作流 ID 可发起真实测试调用，没填就是未接通、不假装。闲聊联网（主人定的）：闲聊伙伴身份下默认开启千问联网搜索（enable_search，turbo 策略），能查天气、新闻、最新消息等时效信息，问到这类问题会强制联网先查再答并注明日期与来源；织光专家答疑与拆活不联网，免得项目知识被网上的说法带偏；联网搜索由千问平台另行计费、走客户自己的账号，大脑面板里有开关可关；没接大脑或关了联网时，被问实时信息要如实说答不了最新的、不编造。十一种形态各配一首背景音乐（WebAudio 程序生成：墨线空灵、神经电子脉冲、雾气氛围、粒子轻快、黑洞深邃低频、闪电电弧、尘埃微光、红面冷峻、文明与火温暖升腾、皮影人戏锣鼓弦乐、神经核心深空脉冲），切形态平滑过渡，与你说话/通话音量分开、他说话或通话时自动压低，星光里有开关与音量滑杆且偏好会记住。客户所有设置要求都能通过对话或语音下令、由页面直接执行并确认（朗读关时只出文字、通话中仍发声；背景音乐音量/开关、他说话的音量、特效速度慢下来/快一点/速度百分比/恢复正常速度（十一种形态共用一个倍率）、换形态、打开/关闭语音呼唤、闲聊联网开关、聊天/做任务状态、闲聊伙伴/织光专家身份、打开工具与各站、通话/听写/静音、打开/关闭朗读），滑杆开关只是兜底；朗读确认遵循新状态——打开后可读出确认，关掉后只出文字（通话中仍发声）；音乐永远只响一首：关掉背景音乐会把形态背景音乐与指挥台 AI 配乐/自选音乐全部停掉，打开只放当前形态这一首，AI 配乐默认关、不再点任意处自启；客户这样下令时不要声称做不到，页面已接好。星光里还有测试清单：填千问北京 Key 接大脑、闲聊一句（可问天气新闻验联网）、问织光专家问题、交一个活看请示、点蓝色声波按钮语音通话。输入框右侧麦克风是听写转文字、蓝色声波是语音通话，两者都驱动星云随说话音量变；星光里不再放重复的语音入口。接大脑排障常识：报 Failed to fetch 是请求没到千问、Key 还没被验过，不用关 API（API 开着才对）；千问接口允许浏览器直连，若所在应用拦页面外连，面板里有「存成文件，用浏览器打开」——存成单个文件用 Chrome/Edge/Safari 打开再填 Key 即可，文件不含 Key。" +
+    "\n边界与现状（必须诚实）：这一页目前是前端演示原型，还没有服务器、数据库与真实 agent 集群后端；页面里的任务运行、生班子、虚拟桌面操控是模拟，不会动客户的真实电脑；记忆是示例库；分析按意图关键词匹配示例项目。你的大脑或是经织光服务器中转接上的（启动探 /api/health，免填 Key，药丸显示「大脑已接通 · 服务器中转」），或是客户填自己的模型 API Key、浏览器直连接上的（通义千问、DeepSeek、本地 Ollama 或自定义接口），自填 Key 默认只记内存刷新即忘，勾选记住才存本机浏览器自动接通。真操控与真后端班子要接服务器与本地助手，是下一步。被问到就如实说，不吹牛。" +
     "\n相邻项目：数字人陪伴（Shadow_Play）是主人的另一个独立项目——让亲人以数字形象重现聊天慰藉；织光未来可接入它，但两者不是同一项目，不要混为一谈。";
   var PLAN_SYSTEM = "你是皮影人，织光大管家。客户交了一件活，还没批准执行。你只做拆解计划，不执行、不声称已完成。" +
     "输出中文纯文本，不超过 240 字，严格按这个格式：" +
@@ -10253,12 +10745,17 @@ return true;
 
   function endpoint(base){
     var b = (base || cfg.base || "").trim().replace(/\/+$/, "");
+    if (b === "/api/chat") return b;   /* 服务器中转同源地址 */
     return /\/chat\/completions$/.test(b) ? b : b + "/chat/completions";
   }
   function hostOf(u){ try { return new URL(u).host; } catch(e){ return u; } }
   /* 候选地址：千问且用的是已知北京域名时，主地址失败自动换备用域名；
      自定义地址只敲用户填的那一个，不擅自改。 */
   function candidateBases(){
+    /* 服务器中转：只敲同源 /api/chat，不带 Authorization，
+       请求体与直连千问一致（model/messages/enable_search/
+       search_options），响应解析不改 */
+    if (cfg.relay) return ["/api/chat"];
     var cur = (cfg.base || "").trim().replace(/\/+$/, "");
     if (cfg.provider !== "qwen") return [cur];
     var known = QWEN_BASES.some(function(b){ return cur === b || cur === b + "/chat/completions"; });
@@ -10269,6 +10766,20 @@ return true;
   }
   function friendly(err){
     var st = err && err.status;
+    /* 服务器中转的错误明说，不静默吞、不假装是 Key 的错：
+       429 问得太快稍等、不退回自填；502/503/504 中转暂时
+       不可用、指星光填 Key 切回自填的入口 */
+    if (cfg.relay){
+      var rDetail = err && err.message
+        ? "中转原话：" + String(err.message).slice(0, 220) : "";
+      if (st === 429) return "问得太快了（429）——服务器中转限流，稍等一会儿再问，不用填 Key。" + rDetail;
+      if (st === 502 || st === 503 || st === 504)
+        return "服务器中转暂时不可用（" + st + "）——稍后再试，或点星光→接上大脑填自己的 Key 切回自填。" + rDetail;
+      if (st) return "服务器中转回了错误（" + st + "）——稍后再试，或点星光→接上大脑填自己的 Key 切回自填。" + rDetail;
+      if (err && err.name === "AbortError")
+        return "服务器中转等太久没回话（超时）——稍后再试，或点星光→接上大脑填自己的 Key 切回自填。";
+      return "服务器中转没应答（请求没到 /api/chat）——检查这台服务器还在不在，或点星光→接上大脑填自己的 Key 切回自填。";
+    }
     var detail = err && err.message ? "平台原话：" + String(err.message).slice(0, 220) : "";
     var code = err && err.code ? "（错误码 " + err.code + "）" : "";
     if (st === 401 || st === 403) return "Key 没通过（" + st + "）" + code + "——多半是 Key 填错，或 Key 的地域与接入地址不一致（这里是北京地址，要用华北2北京创建的 Key，sk-ws- 或旧 sk-）。" + detail;
@@ -10330,7 +10841,8 @@ return true;
   }
   function callOnce(base, messages, maxTokens, model, timeoutMs, extra){
     var headers = { "Content-Type": "application/json" };
-    if (cfg.key) headers["Authorization"] = "Bearer " + cfg.key;
+    if (cfg.key && base !== "/api/chat")
+      headers["Authorization"] = "Bearer " + cfg.key;
     var ctrl = ("AbortController" in window) ? new AbortController() : null;
     var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || 90000) : null;
     return fetch(endpoint(base), {
@@ -10359,7 +10871,8 @@ return true;
       var xhr = new XMLHttpRequest();
       xhr.open("POST", endpoint(base), true);
       xhr.setRequestHeader("Content-Type", "application/json");
-      if (cfg.key) xhr.setRequestHeader("Authorization", "Bearer " + cfg.key);
+      if (cfg.key && base !== "/api/chat")
+        xhr.setRequestHeader("Authorization", "Bearer " + cfg.key);
       xhr.timeout = timeoutMs || 90000;
       xhr.onload = function(){
         var data = {};
@@ -10376,6 +10889,10 @@ return true;
   }
   function callModel(messages, maxTokens, model, opts){
     var useModel = model || cfg.model;
+    /* 中转只认千问分层两档，模型名收口到这两档 */
+    if (cfg.relay)
+      useModel = (useModel === cfg.modelDeep || /max/i.test(useModel))
+        ? "qwen3.8-max" : "qwen3.8-flash";
     cfg.lastModel = useModel;
     opts = opts || {};
     var bases = candidateBases();
@@ -10392,7 +10909,7 @@ return true;
       if (i >= bases.length) throw lastErr;
       return callOnce(bases[i], messages, maxTokens, useModel, opts.timeoutMs, searchExtra())
         .then(function(reply){
-          if (cfg.base !== bases[i]){
+          if (!cfg.relay && cfg.base !== bases[i]){
             cfg.base = bases[i];
             var bi = document.getElementById("brainBase");
             if (bi) bi.value = bases[i];
@@ -10420,6 +10937,7 @@ return true;
   }
   var brain = {
     connected: function(){ return cfg.connected; },
+    relay: function(){ return !!cfg.relay; },
     label: function(){
       return PRESETS[cfg.provider].label + " · 闲聊 " + cfg.model +
         (cfg.modelDeep && cfg.modelDeep !== cfg.model ? " / 拆活专家 " + cfg.modelDeep : "");
@@ -10430,7 +10948,8 @@ return true;
        云端合成（qwen3-tts-flash）与大脑共用同一个北京 Key */
     voiceCred: function(){
       return { provider: cfg.provider, connected: cfg.connected,
-               key: cfg.provider === "qwen" ? cfg.key : "",
+               relay: !!cfg.relay,
+               key: cfg.provider === "qwen" && !cfg.relay ? cfg.key : "",
                base: cfg.base,
                storage: typeof storageState === "function"
                  ? storageState() : null };
@@ -10446,6 +10965,7 @@ return true;
       return cfg.webSearch;
     },
     friendly: friendly,
+    voicePromptLine: voicePromptLine,
     ask: function(text, identity, note){
       var mindRef = window.PiyingMind;
       if (mindRef && mindRef.normalize) text = mindRef.normalize(text);
@@ -10461,7 +10981,9 @@ return true;
         lens += "\n\n【本轮要求】客户在让你介绍自己，必须认真自我介绍，绝不敷衍、绝不用万能套话。" +
           "说清五件事：名字皮影人的由来（皮影是光、幕、影的艺术，艺人在幕后操纵、影子在台前演）、" +
           "双重身份（闲聊伙伴/织光专家，是同一个人）、两个状态（聊天状态只陪聊不动手、做任务状态动手前先问客户点头才执行）、" +
-          "你能做什么（陪聊、织光专家答疑、交活生班子）、智者浑厚男声与眼前这团星云就是你本人（随说话的声音起伏胀缩）。" +
+          "你能做什么（陪聊、织光专家答疑、交活生班子）、你的当前音色" +
+          curVoicePersona().label +
+          "与眼前这团星云就是你本人（随说话的声音起伏胀缩）。" +
           "语气像老朋友自报家门，4到7句。";
       if (note && note.apologize)
         lens += "\n\n【本轮要求】客户重复提问或对刚才的回答不满：先真诚道歉一句（承认刚才没答到点上、让他问了好几遍），" +
@@ -10486,7 +11008,8 @@ return true;
           (forced ? "客户问的是时效信息：必须先联网查最新情况再回答，注明信息日期与来源名称；查不到就直说。"
                   : "涉及天气、新闻、价格等时效信息时先联网查再答并注明日期与来源；普通闲聊不用查。");
       }
-      var msgs = [{ role:"system", content:SYSTEM + KNOWLEDGE + lens }]
+      var msgs = [{ role:"system",
+                    content:SYSTEM + voicePromptLine() + KNOWLEDGE + lens }]
         .concat(history.slice(-16))
         .concat([{ role:"user", content:text }]);
       /* 分层路由：专家答疑走 Max 档，闲聊走 Flash 档 */
@@ -10583,22 +11106,27 @@ return true;
   }
   function syncStatus(msg, isErr){
     btn.textContent = cfg.connected
-      ? "✦ 大脑已接上 · " + cfg.model + (cfg.modelDeep && cfg.modelDeep !== cfg.model ? " + " + cfg.modelDeep : "")
+      ? (cfg.relay ? "✦ 大脑已接上 · 服务器中转"
+        : "✦ 大脑已接上 · " + cfg.model + (cfg.modelDeep && cfg.modelDeep !== cfg.model ? " + " + cfg.modelDeep : ""))
       : cfg.connecting ? "✦ 正在接大脑…" : "✦ 接上大脑";
     btn.classList.toggle("on", cfg.connected);
     offBtn.hidden = !cfg.connected;
+    offBtn.textContent = cfg.relay ? "断开中转" : "断开大脑";
     if (forgetBtn) forgetBtn.hidden = !hasSaved();
     /* 状态一眼可见：内容框右上角小药丸 + 星光按钮状态点 */
     var stateCls = cfg.connected ? "on" : cfg.connecting ? "connecting" : "";
     if (pill){
       pill.className = "brain-pill" + (stateCls ? " " + stateCls : "");
       if (pillText) pillText.textContent = cfg.connected
-        ? "大脑已接通 · " + cfg.model +
-          (cfg.provider === "qwen" ? (cfg.webSearch ? " · 闲聊联网开" : " · 闲聊联网关") : "")
+        ? (cfg.relay ? "大脑已接通 · 服务器中转"
+          : "大脑已接通 · " + cfg.model +
+            (cfg.provider === "qwen" ? (cfg.webSearch ? " · 闲聊联网开" : " · 闲聊联网关") : ""))
         : cfg.connecting ? "正在接大脑…"
         : "未接大脑 · 规则陪聊 · 点我接上";
       pill.setAttribute("aria-label", cfg.connected
-        ? "大脑状态：已接通，" + brain.label() + "。点这里查看或更换"
+        ? "大脑状态：已接通，" + (cfg.relay
+            ? "服务器中转，免填 Key，闲聊 qwen3.8-flash、拆活专家 qwen3.8-max"
+            : brain.label()) + "。点这里查看或更换"
         : cfg.connecting ? "大脑状态：正在连接"
         : "大脑状态：未接大脑，规则陪聊。点这里接上大脑");
     }
@@ -10608,21 +11136,26 @@ return true;
     var chatBox = el("gateChat"), first = el("gateFirstMsg");
     if (first && chatBox && chatBox.children.length === 1){
       var firstText = cfg.connected
-        ? "皮影人在，大脑已接通（" + cfg.model + "）。闲聊我是伙伴" +
+        ? "皮影人在，大脑已接通（" + (cfg.relay
+            ? "服务器中转，免填 Key" : cfg.model) + "）。闲聊我是伙伴" +
           (brain.webSearchOn() ? "、还能联网查天气新闻最新消息" : "") +
-          "，聊织光我是专家；交活我先问你，点头才动手。打字、点麦克风听写、或点蓝色声波通话都行——你说话星云随你的声音起伏，我说话它随我的声音胀缩。"
+          "，聊织光我是专家；交活我先问你，点头才动手。打字、点麦克风听写、或点蓝色声波通话都行——你说话星云随你的声音起伏，我说话它随我的声音胀缩。打字回复默认只出文字，想听点这个框右下角的「朗读」；通话照常发声。"
         : cfg.connecting
-        ? "皮影人在。正在用你记住的 Key 给我接大脑，稍等一会儿——接通后内容框右上角会亮绿。先聊也行，我听着。"
-        : "皮影人在。先说清一件要紧的：我现在还没接上大脑，是本页规则在陪聊——能聊，但答得浅、容易答偏。想让我真聪明，点内容框右上角「未接大脑 · 规则陪聊」，或点右下角星光 → 接上大脑，填你的千问北京 Key；勾上「记住 Key」，以后打开自动接通。没接大脑也能聊、也能交活，交活我先问你，点头才动手。";
+        ? "皮影人在。正在给我接大脑（先探服务器中转，探到免填 Key；探不到走记住的 Key），稍等一会儿——接通后内容框右上角会亮绿。先聊也行，我听着。"
+        : "皮影人在。先说清一件要紧的：我现在还没接上大脑，是本页规则在陪聊——能聊，但答得浅、容易答偏。想让我真聪明，点内容框右上角「未接大脑 · 规则陪聊」，或点右下角星光 → 接上大脑，填你的千问北京 Key；勾上「记住 Key」，以后打开自动接通。没接大脑也能聊、也能交活，交活我先问你，点头才动手。打字回复默认只出文字、不自己发声，想听就点这个框右下角的「朗读」。";
       first.innerHTML = "<small>皮影人</small>";
       first.appendChild(document.createTextNode(firstText));
+      chatBox.scrollTop = chatBox.scrollHeight;
     }
     if (btStatus) btStatus.textContent = cfg.connected
-      ? "大脑：已接上 · " + brain.label() + "（聊天与拆活由它想，" +
-        (hasSaved() ? "Key 已记住在本机浏览器" : "Key 只记内存") + "）"
+      ? (cfg.relay
+        ? "大脑：已接上 · 服务器中转（免填 Key，聊天与拆活由它想）"
+        : "大脑：已接上 · " + brain.label() + "（聊天与拆活由它想，" +
+          (hasSaved() ? "Key 已记住在本机浏览器" : "Key 只记内存") + "）")
       : cfg.connecting ? "大脑：正在连接…"
       : "大脑：未接 · 现在由本页规则陪聊";
-    if (btBtn) btBtn.textContent = cfg.connected ? "✦ 大脑已接上"
+    if (btBtn) btBtn.textContent = cfg.connected
+      ? (cfg.relay ? "✦ 大脑已接上 · 服务器中转" : "✦ 大脑已接上")
       : cfg.connecting ? "✦ 正在接大脑…" : "✦ 接上大脑";
     if (msg){ status.textContent = msg; status.classList.toggle("err", !!isErr); }
   }
@@ -10674,6 +11207,7 @@ return true;
     if (cfg.connected) syncStatus("设置改了——点「测试连接并接上」换新大脑，旧的还连着。");
   });
   function connectBrain(auto){
+    cfg.relay = false;   /* 手动填 Key 接 = 切回自填（高级/兜底） */
     cfg.provider = sel.value;
     cfg.base = baseIn.value.trim();
     cfg.model = modelIn.value.trim();
@@ -10747,7 +11281,9 @@ return true;
         goBtn.disabled = false; goBtn.textContent = "测试连接并接上";
         var head = (auto ? "记住的 Key 这次没接通（卡在 " : "没接上（卡在 ") +
           cfg.lastModel + " 这一档）。" + friendly(err) +
-          (auto ? "记住的 Key 还留着，网络好了刷新页面会自动再试；也可以点「清除记住的 Key」重填。" : "");
+          (auto ? "记住的 Key 还留着，网络好了刷新页面会自动再试；也可以点「清除记住的 Key」重填。" : "") +
+          (cfg.relayAvailable
+            ? "这台服务器的中转刚才探到过——刷新页面会重新探中转、免填 Key 接通。" : "");
         if (!err.status && err.name !== "AbortError" && cfg.provider === "qwen"){
           syncStatus(head + "正在探一下到底是哪一层断的…", true);
           probeAll().then(function(rs){
@@ -10774,17 +11310,26 @@ return true;
   }
   goBtn.addEventListener("click", function(){ connectBrain(false); });
   offBtn.addEventListener("click", function(){
-    cfg.connected = false; cfg.connecting = false;
-    cfg.key = ""; keyIn.value = ""; history = [];
-    clearSaved();
-    if (rememberIn) rememberIn.checked = false;
-    syncStatus("大脑断开了，Key 已从内存和本机浏览器里一并抹掉。现在由本页规则陪聊；想再接，填 Key 点测试连接。");
+    var wasRelay = cfg.relay;
+    cfg.connected = false; cfg.connecting = false; cfg.relay = false;
+    history = [];
+    if (wasRelay){
+      /* 断中转不抹记住的 Key：刷新会重新探中转，也可填 Key 自填 */
+      syncStatus("已断开服务器中转。现在由本页规则陪聊；刷新页面会重新探中转免填 Key 接通，或在下面填自己的 Key 点测试连接。");
+    } else {
+      cfg.key = ""; keyIn.value = "";
+      clearSaved();
+      if (rememberIn) rememberIn.checked = false;
+      syncStatus("大脑断开了，Key 已从内存和本机浏览器里一并抹掉。现在由本页规则陪聊；想再接，填 Key 点测试连接。");
+    }
     window.dispatchEvent(new CustomEvent("piying:brain-disconnected"));
   });
   if (forgetBtn) forgetBtn.addEventListener("click", function(){
     clearSaved();
     if (rememberIn) rememberIn.checked = false;
-    if (cfg.connected){
+    if (cfg.connected && cfg.relay){
+      syncStatus("记住的 Key 已清除；服务器中转还连着、免填 Key，不受影响。");
+    } else if (cfg.connected){
       cfg.connected = false; cfg.key = ""; keyIn.value = ""; history = [];
       syncStatus("记住的 Key 已清除，大脑随之断开。现在由本页规则陪聊；想再接，填 Key 点测试连接。");
       window.dispatchEvent(new CustomEvent("piying:brain-disconnected"));
@@ -10850,7 +11395,7 @@ return true;
       if (cfb) cfb.setAttribute("hidden", "");
       var html = "<!doctype html>\n" + clone.outerHTML;
       /* 把形态图片与语音全部内联进单个文件：残缺红面具、
-         文明与火、皮影人戏的图片和智者男声都跟着文件走，
+         文明与火、皮影人戏的图片和预录应答声都跟着文件走，
          单独打开文件也不会缺形态。抓不到的保持原路径。 */
       syncStatus("正在把图片和声音打包进单个文件，稍等几秒……");
       inlineAssets(html).then(function(packed){
@@ -10888,6 +11433,45 @@ return true;
       ta.remove();
     }
   });
+  /* 服务器中转探活：页面启动探同源 GET /api/health（短超时
+     约 1500ms，AbortController）。返回 ok 且 brainConfigured
+     为真才算中转可用，免填 Key 接通；file:// 直接跳过，
+     GitHub Pages / 沙箱探不到（404/断网）自动退回自填 Key
+     路径，行为与以前一致。 */
+  function probeRelay(){
+    if (!/^https?:$/.test(location.protocol) || !window.fetch)
+      return Promise.resolve(false);
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 1500) : null;
+    return fetch("/api/health", { method:"GET", cache:"no-store",
+      headers:{ "Accept":"application/json" },
+      signal: ctrl ? ctrl.signal : undefined })
+      .then(function(res){
+        if (timer) clearTimeout(timer);
+        if (!res.ok) return false;
+        return res.json().catch(function(){ return null; })
+          .then(function(d){ return !!(d && d.ok && d.brainConfigured); });
+      }, function(){
+        if (timer) clearTimeout(timer);
+        return false;
+      });
+  }
+  function activateRelay(){
+    cfg.provider = "qwen";
+    cfg.model = "qwen3.8-flash"; cfg.modelDeep = "qwen3.8-max";
+    cfg.base = PRESETS.qwen.base;
+    cfg.key = ""; cfg.relay = true; cfg.relayAvailable = true;
+    cfg.connected = true; cfg.connecting = false; history = [];
+    cfg.webSearch = webIn ? !!webIn.checked : true;
+    sel.value = "qwen"; applyPreset();
+    syncStatus("大脑已接通 · 服务器中转——这台服务器替你接好了千问大脑" +
+      "（闲聊 qwen3.8-flash、拆活/专家 qwen3.8-max），不用填 Key 就能聊，" +
+      "他的回复也走服务器中转云端语音（男声安德雷 / 女声芊悦，星光里可试听切换）。" +
+      "想改用自己的 Key，点星光→接上大脑填 Key 即可切回自填（高级/兜底）。" +
+      "规矩不变——聊天不动手，交活先问你。");
+    window.dispatchEvent(new CustomEvent("piying:brain-connected",
+      { detail:{ relay:true } }));
+  }
   applyPreset();
   var savedBrain = loadSaved();
   if (savedBrain){
@@ -10900,13 +11484,24 @@ return true;
     if (rememberIn) rememberIn.checked = true;
     if (webIn && typeof savedBrain.webSearch === "boolean")
       webIn.checked = savedBrain.webSearch;
-    cfg.connecting = true;
-    syncStatus("发现你记住的 Key，正在自动接大脑（" + savedBrain.model +
-      "）…接通后内容框右上角会亮绿。");
-    connectBrain(true);
-  } else {
-    syncStatus();
   }
+  /* 先探中转（最多等约 1.5 秒）：探到免填 Key；探不到再走
+     记住的 Key 自动接通 / 自填，旧行为不变 */
+  cfg.connecting = true;
+  syncStatus("正在探服务器中转（/api/health）…探到就免填 Key 直接接通；" +
+    "探不到再走" + (savedBrain ? "你记住的 Key" : "自填 Key") + "。");
+  probeRelay().then(function(relayOk){
+    if (relayOk){ activateRelay(); return; }
+    cfg.connecting = false;
+    if (savedBrain){
+      cfg.connecting = true;
+      syncStatus("没探到服务器中转，正在用你记住的 Key 自动接大脑（" +
+        savedBrain.model + "）…接通后内容框右上角会亮绿。");
+      connectBrain(true);
+    } else {
+      syncStatus();
+    }
+  });
 })();
 </script>
 <script>
@@ -10923,7 +11518,7 @@ return true;
   var rolesBox = el("btRoles"), rolesHint = el("btRolesHint"), logBox = el("btLog");
   var stateEl = el("btState"), goBtn = el("btGoBtn"), stopBtn = el("btStopBtn");
   var approveBox = el("btApprove");
-  var perm = "host", voiceOn = true, seeOn = true, memOn = true; /* 聊天回复默认出声 */
+  var perm = "host", voiceOn = true, seeOn = true, memOn = true; /* 开口汇报开关；还受回答框朗读开关管，默认关时不偷偷发声 */
   var running = false, runToken = 0, timers = [], approveResolve = null;
   var mind = window.PiyingMind;
   var pendingTask = null;   /* 已听懂、等客户点头才执行的活 */
@@ -10953,6 +11548,10 @@ return true;
   }
   function speak(text){
     if (!voiceOn) return;
+    /* 班子站打字聊天/请示/汇报跟首屏同规矩：朗读关着只出文字，
+       不自己发声；语音通话中不受朗读开关影响（shouldSpeak 已含） */
+    if (window.PiyingReadAloud && !window.PiyingReadAloud.shouldSpeak())
+      return;
     if (window.PiyingVoice) window.PiyingVoice.speak(text);
   }
   function addMsg(kind, who, text, citeHtml, stream){
@@ -11917,7 +12516,10 @@ return true;
   });
   el("btVoiceBtn").addEventListener("click", function(){
     voiceOn = !voiceOn;
-    this.textContent = "皮影人开口汇报（智者男声）：" + (voiceOn ? "开" : "关");
+    this.textContent = "皮影人开口汇报（" +
+      (window.PiyingVoice && window.PiyingVoice.persona
+        ? window.PiyingVoice.persona().label : "沉稳男声安德雷") +
+      "）：" + (voiceOn ? "开" : "关");
     this.setAttribute("aria-pressed", voiceOn ? "true" : "false");
     if (voiceOn) speak("皮影人在场。想聊天就聊，想交活就说最终意图，动手前我先问你。");
     else if (window.PiyingVoice) window.PiyingVoice.stop("关掉了开口汇报");
@@ -12188,6 +12790,321 @@ return true;
   var wakePulse = 0;
   var callBtn = el("gateCallBtn"), callNote = el("gateCallNote");
   var dictBtn = el("gateDictBtn"), phoneBtn = el("gatePhoneBtn");
+  /* ---------- 朗读开关：默认不可读，客户想听才点开 ----------
+     打字、听写发送的回复默认只出文字、不自己发声；回答框右下角
+     一颗小按钮（界面仍只三件），点开先读当前最新回复，之后的
+     回复也读，关掉立即停声。呼唤应答、设置确认、请示等短句
+     一律按这个开关走，关着不偷偷发声。语音通话本身是语音，
+     保持发声、不受开关影响；听写只是转文字进输入框，发送后
+     与打字同规矩。试听、一键试音是客户主动点听，不经这里、
+     照常出声。偏好记住在本机浏览器，读不到时默认关。 */
+  var READ_LS_KEY = "stageweave.piying.readaloud.v1";
+  var readAloudOn = false;
+  try {
+    readAloudOn = window.localStorage.getItem(READ_LS_KEY) === "1";
+  } catch(e){ readAloudOn = false; /* 读不到就默认关，不假装记住 */ }
+  var readBtn = el("readAloudBtn"), readLabel = el("readAloudLabel");
+  var lastReadableReply = "";
+  function latestReplyText(){
+    if (!chatStarted){
+      var first = el("gateFirstMsg");
+      if (first){
+        var t = "";
+        Array.prototype.forEach.call(first.childNodes, function(n){
+          if (n.nodeType === 3) t += n.textContent;
+        });
+        if (t.trim()) return t.trim();
+      }
+    }
+    return lastReadableReply;
+  }
+  function syncReadUI(){
+    if (!readBtn) return;
+    readBtn.classList.toggle("on", readAloudOn);
+    readBtn.setAttribute("aria-pressed", readAloudOn ? "true" : "false");
+    if (readLabel) readLabel.textContent = readAloudOn ? "朗读开" : "朗读关";
+    readBtn.setAttribute("aria-label", readAloudOn
+      ? "朗读开关：开。正在朗读回复，点回答框里的任意一条可停下当前朗读、从头读被点的那条；点这个开关关掉并立即停声。打字和听写发送的回复都会读；语音通话不受此开关影响"
+      : "朗读开关：关。打字和听写发送的回复默认只出文字，点回答框也不会发声；点开后朗读当前最新回复，之后的回复也读，还可点回答框任意一条从头重读，关掉立即停声。语音通话不受此开关影响，照常发声");
+    readBtn.title = readAloudOn
+      ? "朗读开着：回复会读出来，点回答框任意一条从头重读那条。点这个开关关掉，立即停声（语音通话照常发声）"
+      : "朗读：默认关，打字/听写发送只出文字，点回答框也不发声；点开读最新回复，之后的也读，朗读开时点回答框任意一条从头重读，关掉立即停。语音通话照常发声，不受影响";
+    var chatWrap = el("gateChatWrap");
+    if (chatWrap) chatWrap.classList.toggle("read-on", readAloudOn);
+    if (gateChat) gateChat.title = readAloudOn
+      ? "朗读开着：点任意一条回答，从头读那条；点框里空白处，读最新一条"
+      : "";
+  }
+  function setReadAloud(on, opts){
+    opts = opts || {};
+    readAloudOn = !!on;
+    try {
+      window.localStorage.setItem(READ_LS_KEY, readAloudOn ? "1" : "0");
+    } catch(e){ /* 存不下就只记本页，不假装记住 */ }
+    syncReadUI();
+    if (!readAloudOn){
+      clearRereading();   /* 关掉朗读，重读高亮一并收起 */
+      hideVoiceAlert();   /* 关掉就收起上一句没出声的提醒 */
+      /* 关掉立即停声；通话中普通回复不掐（通话不受开关影响），
+         但通话中点击重读是朗读的回放，关朗读必须立即停重读、
+         恢复听——这是真打断的一条路 */
+      var wasCallReread = voiceMode === "call" &&
+        rereadGuardState().active;
+      if ((voiceMode !== "call" || wasCallReread) && window.PiyingVoice)
+        window.PiyingVoice.stop("关掉朗读，立即停声");
+      if (wasCallReread){
+        rereadSession += 1;
+        clearInterval(rereadWatchTimer);
+        gate.classList.remove("reread-guard");
+        if (callNote) callNote.textContent =
+          "朗读关了，重读停了 · 通话中，我听着呢，直接说话";
+        syncGateMode();
+      }
+    } else if (opts.readLatest && voiceMode !== "call"){
+      var latest = latestReplyText();
+      if (latest){
+        if (window.PiyingVoice && window.PiyingVoice.unlock)
+          window.PiyingVoice.unlock();   /* 就在这次点按的手势里解锁 */
+        speakReply(latest);
+      }
+    }
+    return readAloudOn;
+  }
+  if (readBtn) readBtn.addEventListener("click", function(){
+    setReadAloud(!readAloudOn, { readLatest:true });
+  });
+  syncReadUI();
+  /* 首屏先滚到最新一句：底部留白避开右下角朗读按钮，
+     手机上按钮不许压住正文（往上翻看旧话时它只占一角） */
+  if (gateChat) requestAnimationFrame(function(){
+    gateChat.scrollTop = gateChat.scrollHeight;
+  });
+  /* ---------- 点击回答框重读：朗读开才读，点哪条读哪条 ----------
+     朗读开着时，点皮影人回答气泡就停下当前朗读、从头全文读
+     被点的那条（分句逐段核对、不截断，音色随当前双声）；
+     点回答框里的空白处读最新一条。朗读关着点哪都不发声，
+     不违背默认不可读（通话中朗读关着也一样，点击不另发声）。
+     防误触发：朗读开关按钮在框外、不经这里；气泡里的链接/
+     按钮/输入框等可交互元素不重读；拖选文字、拖动滚动
+     （按下到松开位移过大）不重读；点自己的气泡、点滚动条
+     不重读；「容我想想…」思考占位不是回答，不读。 */
+  var rereadCount = 0, lastRereadText = "", rereadingEl = null;
+  function clearRereading(){
+    if (rereadingEl) rereadingEl.classList.remove("rereading");
+    rereadingEl = null;
+  }
+  function bubbleReadText(bubble){
+    if (!bubble) return "";
+    var t = "";
+    Array.prototype.forEach.call(bubble.childNodes, function(n){
+      if (n.nodeType === 1 && n.tagName === "SMALL") return;
+      t += n.textContent;
+    });
+    return t.trim();
+  }
+  function latestPiyingBubble(){
+    if (!gateChat) return null;
+    var list = gateChat.querySelectorAll(".gate-msg.piying");
+    for (var i = list.length - 1; i >= 0; i--){
+      var t = bubbleReadText(list[i]);
+      if (t && !/^容我想想/.test(t)) return list[i];
+    }
+    return null;
+  }
+  /* ---------- 通话中重读：麦克风暂停，防自问自答 ----------
+     通话中开着朗读点击回答框重读，扬声器放出的整段回答会被
+     麦克风听回去，误听与原文不像时旧回声规矩会当真人插话
+     放行，他就回答自己的回声。重读期间改为严格守卫（判定在
+     嗓音模块 rereadVerdict）：播放 + 读完静默窗内识别一律
+     丢弃，只放行喊停一下 / 挂断 / 关朗读三种真打断；界面
+     明说正在重读、麦克风暂停，读完自动恢复听。识别引擎不
+     真停（停了就听不见喊停），暂停的是把识别结果当客户的
+     话——回声进不来，真打断进得来。 */
+  var rereadSession = 0, rereadWatchTimer = null;
+  function rereadGuardState(){
+    return (window.PiyingVoice && window.PiyingVoice.rereadState)
+      ? window.PiyingVoice.rereadState()
+      : { active:false, playing:false, tail:false, interrupted:false };
+  }
+  function callRereadNote(){
+    return callMuted
+      ? "正在重读 · 麦克风暂停（防自问自答，你已静音）· 点「朗读」关掉或点蓝色按钮挂断可停，读完静音仍在"
+      : "正在重读 · 麦克风暂停（防自问自答）· 喊「停一下」/「挂断」/「关朗读」可打断，读完自动恢复听";
+  }
+  function syncCallRereadUI(){
+    var st = rereadGuardState();
+    gate.classList.toggle("reread-guard",
+      voiceMode === "call" && st.active && !st.interrupted);
+    if (voiceMode === "call" && st.active && !st.interrupted && callNote)
+      callNote.textContent = st.playing ? callRereadNote()
+        : "重读完了 · 静默窗内麦克风暂停，马上恢复听";
+  }
+  function finishCallRereadUI(){
+    clearInterval(rereadWatchTimer); rereadWatchTimer = null;
+    gate.classList.remove("reread-guard");
+    clearRereading();
+    if (voiceMode === "call") setVoiceUI();
+    syncGateMode();
+  }
+  function watchCallReread(session, text){
+    clearInterval(rereadWatchTimer);
+    var deadline = Date.now() +
+      Math.min(300000, 20000 + String(text || "").length * 450);
+    rereadWatchTimer = setInterval(function(){
+      if (session !== rereadSession){
+        clearInterval(rereadWatchTimer); rereadWatchTimer = null;
+        return;
+      }
+      var st = rereadGuardState();
+      if (!st.active){ finishCallRereadUI(); return; }
+      /* 念完回调万一没来、声音也停了：守卫自己收尾，
+         不许麦克风暂停挂死、之后说什么都被丢弃 */
+      if (Date.now() > deadline &&
+          !(window.PiyingVoice && window.PiyingVoice.speaking()) &&
+          window.PiyingVoice && window.PiyingVoice.endReread)
+        window.PiyingVoice.endReread(false);
+      syncCallRereadUI();
+    }, 400);
+  }
+  function beginCallReread(text){
+    if (voiceMode !== "call" || !window.PiyingVoice ||
+        !window.PiyingVoice.beginReread) return 0;
+    rereadSession += 1;
+    var session = rereadSession;
+    window.PiyingVoice.beginReread(text);
+    syncCallRereadUI();
+    syncGateMode();
+    watchCallReread(session, text);
+    return session;
+  }
+  /* interim 只认完整喊出的打断命令，半截误听不抢先停 */
+  function isExactRereadCommand(t){
+    var n = String(t || "")
+      .replace(/[，。！？、；：,.!?;:\s]/g, "")
+      .replace(/^(请|帮我|麻烦你?)/, "");
+    return /^(停一下|停一停|停下|停停|暂停|等等|等一下|等一等|别说了|先别说|打住|挂断|结束通话|先挂了|关掉朗读|关闭朗读|停掉朗读|停止朗读|朗读关掉|别朗读|不要朗读)$/
+      .test(n);
+  }
+  /* 真打断：立即停重读、恢复听（挂断/关朗读各走各的） */
+  function handleRereadBarge(cmd){
+    rereadSession += 1;
+    clearInterval(rereadWatchTimer); rereadWatchTimer = null;
+    clearRereading();
+    gate.classList.remove("reread-guard");
+    if (cmd === "hangup"){
+      if (window.PiyingVoice && window.PiyingVoice.interruptReread)
+        window.PiyingVoice.interruptReread("hangup");
+      endCall(true, false);
+      return;
+    }
+    if (cmd === "readoff"){
+      if (window.PiyingVoice && window.PiyingVoice.interruptReread)
+        window.PiyingVoice.interruptReread("readoff");
+      setReadAloud(false, { readLatest:false });
+      if (voiceMode === "call" && callNote) callNote.textContent =
+        "朗读关了，重读停了 · 通话中，我听着呢，直接说话";
+      syncGateMode();
+      return;
+    }
+    if (window.PiyingVoice && window.PiyingVoice.interruptReread)
+      window.PiyingVoice.interruptReread("stop");
+    if (voiceMode === "call"){
+      setVoiceUI();
+      if (callNote) callNote.textContent =
+        "好，重读停了 · 通话中，我听着呢，直接说话";
+    }
+    syncGateMode();
+  }
+  function rereadBubble(bubble){
+    if (!readAloudOn || !bubble) return false;
+    var text = bubbleReadText(bubble);
+    if (!text || /^容我想想/.test(text)) return false;
+    if (window.PiyingVoice && window.PiyingVoice.unlock)
+      window.PiyingVoice.unlock();   /* 就在这次点按的手势里解锁 */
+    /* 先停当前朗读，再从头读被点内容；speakReply 走同一条
+       全文分句逐段核对通路，音色随当前选定的安德雷/芊悦 */
+    if (window.PiyingVoice && window.PiyingVoice.stop)
+      window.PiyingVoice.stop("点击回答框，停下当前朗读从头重读");
+    clearRereading();
+    rereadingEl = bubble;
+    bubble.classList.add("rereading");
+    rereadCount += 1;
+    lastRereadText = text;
+    showAwake();
+    convPiyingSaid(text);
+    /* 通话中重读先开严格守卫再开口：播放与读完静默窗内
+       识别一律丢弃（只放行喊停/挂断/关朗读），不自问自答 */
+    var session = beginCallReread(text);
+    var started = speakReply(text, { keepLatest:true,
+      onResult: function(){
+        if (rereadingEl === bubble) clearRereading();
+        if (session && session === rereadSession){
+          /* 读完进静默窗吃迟到回声，窗过看守自动恢复听 */
+          if (window.PiyingVoice && window.PiyingVoice.endReread)
+            window.PiyingVoice.endReread(true);
+          syncCallRereadUI();
+        }
+      } });
+    if (!started){
+      if (rereadingEl === bubble) clearRereading();
+      if (session && session === rereadSession){
+        if (window.PiyingVoice && window.PiyingVoice.clearReread)
+          window.PiyingVoice.clearReread();
+        finishCallRereadUI();
+      }
+    }
+    return !!started;
+  }
+  var chatDownPos = null;
+  if (gateChat){
+    gateChat.addEventListener("pointerdown", function(ev){
+      chatDownPos = { x:ev.clientX, y:ev.clientY };
+    });
+    gateChat.addEventListener("pointercancel", function(){
+      chatDownPos = null;
+    });
+    gateChat.addEventListener("click", function(ev){
+      var down = chatDownPos;
+      chatDownPos = null;
+      if (!readAloudOn) return;   /* 朗读关：点回答框不发声 */
+      /* 拖动滚动/拖选的松手不算点击重读 */
+      if (down && Math.hypot(ev.clientX - down.x,
+                             ev.clientY - down.y) > 8) return;
+      /* 正在拖选文字：不重读，免得复制文字时他突然开口 */
+      var sel = window.getSelection ? window.getSelection() : null;
+      if (sel && !sel.isCollapsed && String(sel).trim()) return;
+      var target = ev.target;
+      if (!target || !target.closest) return;
+      /* 链接、按钮、药丸、输入框等可交互元素各干各的，不重读 */
+      if (target.closest("a,button,input,textarea,select,label," +
+          "[contenteditable='true'],[role='button']," +
+          ".brain-pill,.read-aloud-btn")) return;
+      if (target.closest(".gate-msg.user")) return;
+      var bubble = target.closest(".gate-msg.piying");
+      if (!bubble){
+        if (target !== gateChat) return;
+        /* 点滚动条是翻看旧话，不重读 */
+        if (ev.offsetX > gateChat.clientWidth ||
+            ev.offsetY > gateChat.clientHeight) return;
+        bubble = latestPiyingBubble();   /* 点框里空白处读最新一条 */
+      }
+      rereadBubble(bubble);
+    });
+  }
+  window.PiyingReadAloud = {
+    isOn: function(){ return readAloudOn; },
+    set: function(on, opts){ return setReadAloud(on, opts); },
+    /* 通话中照常发声；其余场景看朗读开关 */
+    shouldSpeak: function(){ return voiceMode === "call" || readAloudOn; },
+    rereadLatest: function(){ return rereadBubble(latestPiyingBubble()); },
+    state: function(){
+      return { on:readAloudOn, voiceMode:voiceMode,
+               inCall:voiceMode === "call",
+               callReread:rereadGuardState(),
+               latest:latestReplyText(),
+               rereadCount:rereadCount, lastReread:lastRereadText };
+    }
+  };
   var WAKE_REPLIES = ["嗯，我在。皮影人，听候吩咐。",
                       "来了。我一直在这团光影里，游动。",
                       "我在听。你，慢慢说。",
@@ -12522,7 +13439,15 @@ return true;
     if (!m) return (text || "").trim();
     return text.slice(m.index + m[0].length).replace(/^[，。！？、,：:\s]+/, "").trim();
   }
-  function speakReply(text){
+  function speakReply(text, opts){
+    opts = opts || {};
+    /* 先记下最新回复：朗读关着时只出文字，客户点开按钮
+       就读这一句。点击旧气泡重读时 keepLatest，不改最新
+       回复记账。通话中照常发声；其余场景（打字、听写
+       发送、呼唤、设置确认、请示）一律看朗读开关，关着
+       绝不偷偷发声，也不弹「没出声」提醒装没事。 */
+    if (text && !opts.keepLatest) lastReadableReply = text;
+    if (voiceMode !== "call" && !readAloudOn) return false;
     if (!window.PiyingVoice){
       showVoiceAlert({ error:"no-module",
         remedy:"嗓音模块没加载：刷新页面再聊；还不行换 Chrome / Edge 打开。" });
@@ -12543,8 +13468,10 @@ return true;
           error:"cloud-fallback", remedy:r.cloudError });
         else showVoiceAlert({ title:"这句没念完整",
           error:r.error, remedy:r.remedy });
+        if (opts.onResult) opts.onResult(r);
       } });
     if (typeof bgmDuckUpdate === "function") bgmDuckUpdate();
+    return true;
   }
   function showAwake(){
     gate.classList.add("awake");
@@ -12563,7 +13490,7 @@ return true;
     say(main, sub || "");
     addGateMsg("piying", main + (sub ? "\n" + sub : ""));
     syncGateMode();
-    speakReply(main); /* 聊天回复必须出声：打字、听写、通话都一样，不只出文字 */
+    speakReply(main); /* 朗读开或通话中才出声；默认只出文字，不自己发声 */
     if (source === "voice" && micOn) awaitingCommand = true;
   }
   function wake(source, rest){
@@ -12777,7 +13704,9 @@ return true;
       : task ? "皮 影 人 · 做 任 务 状 态"
       : "皮 影 人 · 聊 天 状 态 · " + mind.identityLabel().split("").join(" ");
     inputEl.placeholder = voiceMode === "call"
-      ? (callMuted ? "已静音…点麦克风取消静音" : "通话中…直接说话，我听着")
+      ? (rereadGuardState().playing
+          ? "正在重读…麦克风暂停，喊停一下可打断"
+          : callMuted ? "已静音…点麦克风取消静音" : "通话中…直接说话，我听着")
       : voiceMode === "dictation"
       ? "正在听写…说话转成文字，再点麦克风停下"
       : window.innerWidth < 640
@@ -12800,6 +13729,10 @@ return true;
   }
   function addGateMsg(who, text, label){
     if (!gateChat || !text) return;
+    /* 最新回复记账（思考占位不算）：朗读关着时点开按钮读它；
+       随后 speakReply 若给了更短的口头版，会以口头版为准 */
+    if (who === "piying" && !/^容我想想/.test(text))
+      lastReadableReply = text;
     /* 每句话都进星云：你的话向内被吸进去，它的话向外荡出来 */
     if (who === "user") convUserSaid(text);
     else if (/^容我想想/.test(text)) convThinking();
@@ -12843,7 +13776,7 @@ return true;
         /* 只喊一次：连喊两次，第二声的 stop() 会把第一声取消掉，
            紧接着排队的合成又被浏览器吞掉——就只剩文字、没有声音 */
         if ((source !== "voice" && source !== "call") || myVoiceGen === voiceGen)
-          speakReply(main); /* 全文念，不截断：分段队列逐段核对念完 */
+          speakReply(main); /* 朗读开/通话时全文念，不截断：分段逐段核对念完 */
         if (source === "voice" && micOn) awaitingCommand = true;
         syncGateMode();
         if (r.suggest && myVoiceGen === voiceGen)
@@ -12861,9 +13794,9 @@ return true;
           gateChat.scrollTop = gateChat.scrollHeight;
           convPiyingSaid(main);
         }
-        /* 大脑没回话走规则兜底，也必须开口，不能只出文字 */
+        /* 大脑没回话走规则兜底：朗读开/通话时同样开口，关着只出文字 */
         if ((source !== "voice" && source !== "call") || myVoiceGen === voiceGen)
-          speakReply(main); /* 全文念，不截断：分段队列逐段核对念完 */
+          speakReply(main); /* 朗读开/通话时全文念，不截断：分段逐段核对念完 */
         if (source === "voice" && micOn) awaitingCommand = true;
         syncGateMode();
       });
@@ -12999,7 +13932,7 @@ return true;
      一点/小一点」「换成文明与火」「打开/关闭语音呼唤」「闲聊
      联网关掉」……形态、背景音乐音量/开关、他说话的音量、语音
      呼唤、闲聊联网、状态、身份、打开工具/各站、通话/听写，
-     全部在这里解析，执行完口头确认，星光里的滑杆开关同步状态
+     全部在这里解析，执行完确认（朗读关时只出文字、通话中仍发声），星光里的滑杆开关同步状态
      （滑杆开关只是兜底）。只认明确的设置说法，正常聊天不截胡。 */
   function cnNumber(s){
     var digits = { "零":0, "一":1, "二":2, "两":2, "三":3, "四":4,
@@ -13027,6 +13960,31 @@ return true;
       replySay(main, (sub || "") + pendingNote, source);
       syncGateMode();
       return true;
+    }
+    /* 朗读开关：打开朗读 / 关掉朗读（按钮同步状态）。
+       先改状态再确认，确认句遵循新状态——打开后确认可读出，
+       关掉后确认只出文字（通话中仍发声，通话不受开关影响）。
+       只认明确的开关说法，聊到朗读好听不截胡。 */
+    var readOffCmd =
+      /^(请|帮我|麻烦)?(关掉|关闭|关上|停掉|停止|别|不要|不用)(朗读|读出声|念出来|回复朗读|朗读回复)(了|吧)?[。！!]?$/.test(text) ||
+      /^(朗读|回复朗读)(关掉|关闭|关上|停掉|停止|关)(了|吧)?[。！!]?$/.test(text) ||
+      /^(别读了|不要读了|不用读了|别念了|不要念了)[。！!]?$/.test(text);
+    var readOnCmd = !readOffCmd && (
+      /^(请|帮我|麻烦)?(打开|开启|开|启用)(朗读|读出声|念出来|回复朗读|朗读回复)(吧)?[。！!]?$/.test(text) ||
+      /^(朗读|回复朗读)(打开|开启|开)(吧)?[。！!]?$/.test(text) ||
+      /^(读给我听|念给我听|读出来听听|念出来听听)[。！!]?$/.test(text));
+    if (readOnCmd || readOffCmd){
+      setReadAloud(!!readOnCmd, { readLatest:false });
+      return done(readOnCmd ? "好，朗读打开了。" : "好，朗读关了。",
+        readOnCmd
+          ? "打字和听写发送的回复都会读出来，回答框右下角按钮已同步成「朗读开」；朗读开着时点回答框任意一条，就停下当前朗读、从头读被点那条；点按钮或说「关掉朗读」就停。语音通话本来就发声，不受这个开关影响。偏好已记住。"
+          : "打字和听写发送的回复只出文字，不再自己发声；想听点回答框右下角「朗读」或说「打开朗读」。语音通话仍照常发声，不受影响。偏好已记住。");
+    }
+    if (/^(朗读|回复朗读)(开着吗|开了吗|关着吗|状态|是开是关)[？?。！!]?$/.test(text)){
+      return done(readAloudOn ? "朗读开着。" : "朗读关着。",
+        readAloudOn
+          ? "打字和听写发送的回复都会读出来；说「关掉朗读」或点回答框右下角按钮就停。语音通话照常发声。"
+          : "打字和听写发送的回复只出文字；说「打开朗读」或点回答框右下角按钮，我就读给你听。语音通话照常发声，不受影响。");
     }
     /* 换嗓子：换成女声 / 换成男声（也可点名安德雷/芊悦/豆包声）。
        先切换再确认，确认那句就是新声音；选择记住，聊天/通话/
@@ -13332,7 +14290,7 @@ return true;
         "比如「背景音乐10%」「关掉背景音乐」「声音小一点」「你的声音大一点」" +
         "「慢下来」「快一点」「速度50%」「恢复正常速度」" +
         "「换成文明与火」「打开语音呼唤」「闲聊联网关掉」「切到聊天状态」" +
-        "「换成织光专家」「打开指挥台」。我听懂就执行，并口头确认；" +
+        "「换成织光专家」「打开指挥台」「打开朗读」「关掉朗读」。我听懂就执行并确认（朗读关时只出文字，通话照常发声）；" +
         "星光里的滑杆开关只是兜底。");
     }
     return false;
@@ -13352,7 +14310,7 @@ return true;
       syncGateMode();
       return;
     }
-    /* 设置类指令先行：说一句就执行并口头确认，不用找按钮；
+    /* 设置类指令先行：说一句就执行并确认（朗读关只出文字），不用找按钮；
        有活等点头时也不动它，设置照常办 */
     if (!busy && handleSettingCommand(text, source)) return;
     if (pendingGateTask){
@@ -13478,7 +14436,7 @@ return true;
      麦克风按钮 = 听写：说话实时转成文字进输入框（interim 先行显示），
      再点停下，文字留给你改好发送。
      蓝色声波按钮 = 语音通话：接通后连续对话，转写进内容显示框，
-     他用智者浑厚男声回复；你开口就能打断他，再点挂断。
+     他用当前选定的音色回复；你开口就能打断他，再点挂断。
      通话中麦克风按钮变静音开关。两者都开真实麦克风音量分析，
      星云随说话的人变：你说随你，他说随他，停顿缓缓呼吸。
      识别由浏览器提供并处理（可能经浏览器厂商的识别服务），
@@ -13489,20 +14447,22 @@ return true;
       Math.max(mic, vLevel).toFixed(3));
   }
   function setVoiceUI(){
+    var rg = rereadGuardState();
     if (dictBtn){
       dictBtn.classList.toggle("dictating", voiceMode === "dictation");
-      dictBtn.classList.toggle("muted", voiceMode === "call" && callMuted);
+      dictBtn.classList.toggle("muted",
+        voiceMode === "call" && (callMuted || rg.playing));
       dictBtn.setAttribute("aria-pressed",
         voiceMode === "dictation" || (voiceMode === "call" && callMuted)
           ? "true" : "false");
       dictBtn.setAttribute("aria-label", voiceMode === "call"
         ? (callMuted ? "取消静音" : "通话中静音")
         : voiceMode === "dictation" ? "停止听写"
-        : "听写：说话转成文字填进输入框");
+        : "听写：说话转成文字填进输入框，发送后跟打字一样看朗读开关");
       dictBtn.title = voiceMode === "call"
         ? (callMuted ? "取消静音" : "静音：他听不见你，你还能听见他")
-        : voiceMode === "dictation" ? "正在听写，再点一下停下"
-        : "听写：点一下开始说话，文字实时进输入框；再点一下停下";
+        : voiceMode === "dictation" ? "正在听写，再点一下停下。听写只是转文字，发送后跟打字同规矩，看朗读开关"
+        : "听写：点一下开始说话，文字实时进输入框；再点一下停下。听写只是转文字，发送后跟打字同规矩——朗读关着只出文字，点开回答框右下角「朗读」才读";
     }
     if (phoneBtn){
       phoneBtn.classList.toggle("in-call", voiceMode === "call");
@@ -13510,19 +14470,24 @@ return true;
       phoneBtn.setAttribute("aria-label",
         voiceMode === "call" ? "挂断和皮影人的通话" : "和皮影人语音通话");
       phoneBtn.title = voiceMode === "call"
-        ? "通话中，再点一下挂断"
-        : "语音通话：点一下接通，直接说话聊天；再点一下挂断";
+        ? "通话中，再点一下挂断。通话照常发声，不受朗读开关影响"
+        : "语音通话：点一下接通，直接说话聊天；再点一下挂断。通话本身是语音，照常发声，不受朗读开关影响";
     }
     gate.classList.toggle("in-call", voiceMode === "call");
     gate.classList.toggle("dictating", voiceMode === "dictation");
+    gate.classList.toggle("reread-guard",
+      voiceMode === "call" && rg.active && !rg.interrupted);
     if (callNote) callNote.textContent = voiceMode === "call"
-      ? (callMuted ? "通话中 · 已静音，点麦克风取消静音"
-                   : "通话中 · 直接说话，想打断他就开口；再点蓝色按钮挂断")
+      ? (rg.playing ? callRereadNote()
+         : rg.active && !rg.interrupted
+           ? "重读完了 · 静默窗内麦克风暂停，马上恢复听"
+         : callMuted ? "通话中 · 已静音，点麦克风取消静音。通话照常发声，不受朗读开关影响"
+                   : "通话中 · 直接说话，想打断他就开口；再点蓝色按钮挂断。通话照常发声，不受朗读开关影响")
       : voiceMode === "dictation"
-      ? "正在听写 · 文字实时进输入框，再点麦克风停下"
+      ? "正在听写 · 文字实时进输入框，再点麦克风停下。听写只是转文字，发送后跟打字一样看朗读开关"
       : wakeListenOn
       ? "语音呼唤开着 · 我在听，任何界面喊一声「皮影人」我就回来；只认这三个字，其余话不理、不保存录音"
-      : "听写点输入框右边的麦克风，语音通话点蓝色声波按钮——星云随说话的人变。开了语音呼唤，任何界面喊一声，我就来";
+      : "听写点输入框右边的麦克风（只是转文字，发送后跟打字一样看朗读开关），语音通话点蓝色声波按钮（通话照常发声，不受朗读开关影响）——星云随说话的人变。开了语音呼唤，任何界面喊一声，我就来";
     syncGateMode();
   }
   function voiceUnsupported(what){
@@ -13556,6 +14521,16 @@ return true;
   function handleCallFinal(text){
     var t = mind.normalize(text || "");
     if (!t) return;
+    /* 通话重读守卫：回声丢弃不回复，真打断停重读恢复听 */
+    if (voiceMode === "call" && window.PiyingVoice &&
+        window.PiyingVoice.rereadVerdict){
+      var rv = window.PiyingVoice.rereadVerdict(t);
+      if (rv === "drop") return;
+      if (rv && rv.indexOf("barge-") === 0){
+        handleRereadBarge(rv.slice(6));
+        return;
+      }
+    }
     /* 静默窗过后客户单喊一声名字，照常应答——哪怕他刚说的话里
        也有这三个字；说话/静默窗内单喊名字多半是他自己的回声 */
     var bareWake = WAKE_RE.test(t) && !stripWake(t);
@@ -13600,6 +14575,28 @@ return true;
           convHeardInterim(dictInterim || finalText);
         }
         return;
+      }
+      /* 通话重读守卫最先判：重读播放/静默窗内识别一律丢弃
+         （不上屏、不驱动星云、不回复自己），只放行明确的
+         喊停一下 / 挂断 / 关朗读——interim 要完整喊出才抢先
+         停，final 按命令判；命令是重读原文一截的按回声丢弃 */
+      if (window.PiyingVoice && window.PiyingVoice.rereadVerdict &&
+          window.PiyingVoice.rereadState &&
+          window.PiyingVoice.rereadState().active){
+        var rvI = interim
+          ? window.PiyingVoice.rereadVerdict(interim) : null;
+        if (rvI && rvI.indexOf("barge-") === 0 &&
+            isExactRereadCommand(interim)){
+          handleRereadBarge(rvI.slice(6));
+          return;
+        }
+        var rvF = finalText
+          ? window.PiyingVoice.rereadVerdict(finalText) : null;
+        if (rvF && rvF.indexOf("barge-") === 0){
+          handleRereadBarge(rvF.slice(6));
+          return;
+        }
+        if (rvI === "drop" || rvF === "drop") return;
       }
       /* 通话：interim 先让星云和输入框有反应，final 才算一句。
          他说话期间识别到的多半是他自己的回声：不上屏、不驱动
@@ -13693,7 +14690,7 @@ return true;
     convFocus(true);
     startRecog();
     setVoiceUI();
-    toast("正在听写：说话转成文字进输入框，再点麦克风停下。星云随你的声音起伏；识别由浏览器提供，本页不保存录音。");
+    toast("正在听写：说话转成文字进输入框，再点麦克风停下。听写只是转文字，发送后跟打字同规矩——朗读关着只出文字，点开回答框右下角「朗读」才读。星云随你的声音起伏；识别由浏览器提供，本页不保存录音。");
   }
   function stopDictation(announce, focus){
     if (voiceMode !== "dictation") return;
@@ -13704,7 +14701,7 @@ return true;
     setVoiceUI();
     startWakeListen();
     if (announce)
-      toast("听写停了，文字在输入框里——改好点发送，或者直接交给我。");
+      toast("听写停了，文字在输入框里——改好点发送，或者直接交给我。发送后跟打字同规矩，看朗读开关。");
     if (focus !== false) inputEl.focus();
   }
   function startCall(){
@@ -13715,6 +14712,12 @@ return true;
     stopWakeRecog(); /* 通话引擎上场，语音呼唤先让开，挂了再续 */
     voiceMode = "call"; micOn = true; callMuted = false; voiceErrCount = 0;
     voiceGen += 1;
+    rereadSession += 1;
+    clearInterval(rereadWatchTimer); rereadWatchTimer = null;
+    clearRereading();
+    gate.classList.remove("reread-guard");
+    if (window.PiyingVoice && window.PiyingVoice.clearReread)
+      window.PiyingVoice.clearReread();
     if (window.PiyingVoice && window.PiyingVoice.unlock) window.PiyingVoice.unlock();
     convMicStart();
     convFocus(true);
@@ -13738,6 +14741,13 @@ return true;
   function endCall(announce, keepSpeech){
     if (voiceMode !== "call") return;
     voiceGen += 1;
+    /* 挂断立即停重读、守卫全清，不留暂停态到下一通 */
+    rereadSession += 1;
+    clearInterval(rereadWatchTimer); rereadWatchTimer = null;
+    clearRereading();
+    gate.classList.remove("reread-guard");
+    if (window.PiyingVoice && window.PiyingVoice.clearReread)
+      window.PiyingVoice.clearReread();
     voiceMode = "off"; micOn = false; callMuted = false;
     stopRecog();
     convMicStop();
@@ -13759,7 +14769,10 @@ return true;
     if (conv.micStream)
       conv.micStream.getTracks().forEach(function(tr){ tr.enabled = !callMuted; });
     if (callMuted){ stopRecog(); toast("已静音：他听不见你，你还能听见他。点麦克风取消。"); }
-    else { startRecog(); toast("静音取消，我听着呢。"); }
+    else { startRecog();
+      toast(rereadGuardState().playing
+        ? "静音取消，但正在重读、麦克风暂停防自问自答；喊「停一下」可打断，读完自动恢复听。"
+        : "静音取消，我听着呢。"); }
     setVoiceUI();
   }
   if (dictBtn) dictBtn.addEventListener("click", function(){
@@ -14294,7 +15307,7 @@ return true;
   };
   /* ---------- 出声诊断：一键试音 + 链路状态 ----------
      他不开口时不用猜：引擎、中文音色、解锁、音量、最近一次
-     结果全写在星光里；聊天回复出声失败，输入框上方明说。 */
+     结果全写在星光里；朗读开/通话时回复出声失败，输入框上方明说。 */
   function showVoiceAlert(r){
     var box = el("voiceAlert"), tx = el("voiceAlertText");
     if (!box || !tx) return;
@@ -14324,11 +15337,19 @@ return true;
       d.protocol === "file:"
         ? "本地文件 file://（预录声不在旁边时自动改云端/浏览器合成）"
         : "网页 " + d.protocol.replace(":", ""));
+    html += row("朗读开关", readAloudOn ? "ok" : "warn",
+      readAloudOn
+        ? "开 · 打字/听写发送的回复会读出来（回答框右下角按钮，或说「关掉朗读」）"
+        : "关（默认）· 打字/听写发送只出文字、不自己发声；点回答框右下角「朗读」或说「打开朗读」才读。语音通话照常发声不受影响，试听/一键试音主动点听照常出声");
     var cl = d.cloud || {};
     html += row("云端声音", cl.available ? "ok" : "warn",
       cl.available
-        ? "已接大脑 · " + cl.model + "「" + cl.voice + "」（男声默认安德雷、女声芊悦，说「换成女声/换成男声」切换），回复走阿里云分句合成逐段核对（完整性优先：每段确认播完才进下一段，断了补念这一段，按字计费走你的千问账号），浏览器合成只作最后兜底" +
-          (cl.broken ? "；但同一把 Key 上次被拒，暂不重试——点一键试音真试" :
+        ? (cl.relay ? "已接服务器中转（免填 Key）· " : "已接大脑 · ") +
+          cl.model + "「" + cl.voice + "」（男声默认安德雷、女声芊悦，说「换成女声/换成男声」切换），回复走" +
+          (cl.relay ? "服务器中转 /api/tts" : "阿里云") +
+          "分句合成逐段核对（完整性优先：每段确认播完才进下一段，断了补念这一段" +
+          (cl.relay ? "" : "，按字计费走你的千问账号") + "），浏览器合成只作最后兜底" +
+          (cl.broken ? "；但上次合成被拒，暂不重试——点一键试音真试" :
            cl.cooling ? "；云端刚失败，冷却中先走兜底" : "")
         : cl.connected
           ? "大脑接的是非千问接口，没有云端声音——换千问大脑（北京 Key）才有阿里云云端合成，现在只能靠浏览器合成"
@@ -14476,7 +15497,7 @@ return true;
       var ready = !!(d && d.cloud && d.cloud.available);
       setPickStatus(ready
         ? "大脑已接通。点「试听」听同一句，点「选这个」定下来；也可以跟他说「换成女声」「换成男声」。"
-        : "还没接上千问大脑：试听走阿里云云端合成，要先填北京 Key 接通才有安德雷/芊悦的声音。现在点「试听」会在这里明说，不会假装出声。无痕窗口每次打开重填一次 Key 即可。",
+        : "还没接上大脑：试听走云端合成，经织光服务器中转打开免填 Key，或先填北京 Key 接通才有安德雷/芊悦的声音。现在点「试听」会在这里明说，不会假装出声。无痕窗口每次打开重填一次 Key 即可。",
         ready ? "" : "bad", "hint");
     }
     function renderVoicePick(){
@@ -14582,9 +15603,16 @@ return true;
           if (!def) return;
           renderVoicePick();
           refreshVoiceDiag();
-          setPickStatus("已定为「" + def.name + "」，记住你的选择了。聊天、通话、呼唤都用这个声音（接大脑走云端时）。",
+          setPickStatus("已定为「" + def.name + "」，记住你的选择了。聊天、通话、呼唤都用这个声音（接大脑走云端时）。" +
+                        (window.PiyingReadAloud &&
+                         !window.PiyingReadAloud.shouldSpeak()
+                          ? "朗读关着，确认句只出文字、没自己发声；想听点「试听」，或打开回答框右下角「朗读」。"
+                          : ""),
                         "ok", "msg");
-          /* 用新声音当场报一句，让你确认就是它 */
+          /* 用新声音当场报一句让你确认就是它——但朗读关着时
+             不偷偷发声（试听才是主动点听，照常出声） */
+          if (window.PiyingReadAloud &&
+              !window.PiyingReadAloud.shouldSpeak()) return;
           window.PiyingVoice.unlock();
           window.PiyingVoice.speak(
             "好。从今往后，我就用这个声音，陪你说话。",
@@ -14624,7 +15652,7 @@ return true;
 
   /* ---------- 回归清单：修好的不许回退 ----------
      规矩：修好一个问题就保持住，不许修一个坏一个。每次改动后
-     逐项跑一遍：聊天出声、回声抑制、背景音乐开关与音量、语音
+     逐项跑一遍：朗读开关默认关/点开才读、回声抑制、背景音乐开关与音量、语音
      控速度、呼唤、查信息不误判、闲聊联网、十一形态切换。自检走
      真通路（真开口、真开关、真指令、真切形态），完了恢复原样。 */
   var regBtn = el("regRunBtn"), regSummary = el("regSummary"), regRunning = false;
@@ -14648,57 +15676,288 @@ return true;
     function pass(k, note){ results.ok += 1; regSet(k, "ok", "✓", note); }
     function fail(k, note){ results.fail += 1; regSet(k, "fail", "✗", note); }
     function skip(k, note){ results.skip += 1; regSet(k, "skip", "–", note); }
-    ["voice","voicegender","echo","bgm","speed","wake","info","web","forms"]
+    ["voice","reread","callreread","voicegender","voiceintro","echo","bgm","speed","wake","info","web","relay","forms"]
       .forEach(function(k){ regSet(k, "", "…", ""); });
     var origForm = form, origSpeed = formSpeed;
+    var origReadAloud = readAloudOn;   /* 跑完恢复用户原偏好 */
     var bgmState = window.PiyingBgm ? window.PiyingBgm.state() : null;
     var chain = Promise.resolve();
-    /* 1 聊天出声 + 2 回声抑制：走聊天同一条合成通路真试音，
-       引擎报了「开始说」才算过——以前只看内部标记，假绿过 */
+    /* 1 朗读开关 + 2 回声抑制：先验默认关只出文字不发声，
+       再真点回答框右下角按钮打开、读最新回复，引擎真念完
+       才算过；探针没中文 TTS、没接大脑云端时如实跳过，
+       不假绿。最后说「关掉朗读」验同步停声，恢复原偏好。 */
     chain = chain.then(function(){
       var v = window.PiyingVoice;
       if (!v){ fail("voice", "嗓音模块没加载"); fail("echo", "嗓音模块没加载"); return; }
+      if (voiceMode === "call"){
+        skip("voice", "正在语音通话：通话照常发声不受朗读开关影响，挂断后再验朗读开关");
+        skip("echo", "通话中跳过，挂断后再验");
+        return;
+      }
       v.unlock();
-      return v.test().then(function(r){
-        var d = v.diag();
-        if (r.ok && v.volume() > 0)
-          pass("voice", "真开口了，走的是" + (r.via || "合成") +
-               ((r.via === "云端合成" || r.via === "云端流式合成")
-                 ? "（阿里云 qwen3-tts-flash「" +
-                   (r.voiceName || (d.cloud && d.cloud.voice) || "") +
-                   "」分句逐段核对" +
-                   (r.coverage ? "，" + r.coverage.doneSegments + "/" +
-                     r.coverage.segments + " 段全部念完" : "") +
-                   (r.waitMs
-                     ? "，首句 " + (r.waitMs / 1000).toFixed(1) + " 秒开口"
-                     : "") + "）"
-                 : "（" + (d.voiceName || "系统默认中文声") + "）") +
-               (r.notice ? "；注意：" + r.notice : "") +
-               (r.cloudError
-                 ? "；注意云端合成失败靠兜底：" + r.cloudError : "") +
-               "，聊天音量 " + Math.round(v.volume() * 100) + "%");
-        else
-          fail("voice", "没出声：" + (r.error || "未知") + "。" +
-               (r.remedy || "点一键试音看诊断"));
-        var echoDrop = v.isEcho("听后丰富");
-        var realPass = !v.isEcho("今天外面天气怎么样我想出去走走看看");
-        var stopLedger = typeof d.lastStopReason === "string" &&
-                         typeof d.truncations === "number" &&
-                         !!(d.ledger && d.ledger.segments &&
-                            d.ledger.segments.length);
-        if (echoDrop && realPass && stopLedger)
-          pass("echo", "「听后丰富」已丢弃，真人长句放行；" +
-               "逐段核对账本在位（试音 " +
-               (d.ledger ? d.ledger.segments.length : 0) +
-               " 段" + (d.ledger && d.ledger.complete
-                 ? "全部念完" : "未全部念完") +
-               "，断了补念这一段，不静默停）" +
-               (d.truncations
-                 ? "，已自动续念 " + d.truncations + " 次" : ""));
-        else fail("echo", "回声判定异常：误听丢弃=" + echoDrop +
-                  "，真句放行=" + realPass +
-                  "，停止账本=" + stopLedger);
+      v.stop("回归自检：先停声验朗读默认关");
+      setReadAloud(false, { readLatest:false });
+      var probe = "朗读自检：皮影人在，听候吩咐。";
+      addGateMsg("piying", probe +
+        "（回归自检：朗读关着时这句只出文字，点开朗读才念。）");
+      var gated = speakReply(probe);
+      var btnOff = !!readBtn && !readAloudOn &&
+        readBtn.getAttribute("aria-pressed") === "false";
+      return regWait(320).then(function(){
+        var silentOk = gated === false && btnOff && !v.speaking();
+        var d0 = v.diag();
+        var canHear = !!(d0.cloud && d0.cloud.available) || d0.zhVoices > 0;
+        var startedAt = Date.now();
+        if (readBtn) readBtn.click();
+        else setReadAloud(true, { readLatest:true });
+        var onOk = readAloudOn && !!readBtn &&
+          readBtn.getAttribute("aria-pressed") === "true";
+        return new Promise(function(resolve){
+          (function poll(){
+            var d = v.diag();
+            var settled = d.lastAt >= startedAt &&
+              d.lastText && d.lastText.indexOf("朗读自检") === 0;
+            if (settled || Date.now() - startedAt > 30000){
+              resolve({ settled:settled, diag:d });
+              return;
+            }
+            setTimeout(poll, 250);
+          })();
+        }).then(function(res){
+          var d = res.diag;
+          var cmdOff = handleSettingCommand("关掉朗读", "type");
+          return regWait(220).then(function(){
+            var offOk = !!cmdOff && !readAloudOn && !!readBtn &&
+              readBtn.getAttribute("aria-pressed") === "false" &&
+              !v.speaking();
+            /* 恢复用户原偏好（默认关就还是关），不重读最新回复 */
+            setReadAloud(origReadAloud, { readLatest:false });
+            var restored = "已恢复朗读" + (origReadAloud ? "开" : "关") +
+              "（你的原偏好）";
+            if (!silentOk || !onOk || !offOk)
+              fail("voice",
+                "朗读开关判定异常：关着只出文字=" + silentOk +
+                "，点开按钮同步=" + onOk +
+                "，说「关掉朗读」同步停声=" + offOk + "；" + restored);
+            else if (res.settled && d.lastOk && v.volume() > 0)
+              pass("voice",
+                "朗读关着时只出文字、没自己发声；点开按钮真读了最新回复，走的是" +
+                (d.lastVia || "合成") +
+                ((d.cloud && d.cloud.available)
+                  ? "（阿里云 qwen3-tts-flash「" + d.cloud.voice +
+                    "」分句逐段核对）"
+                  : "（" + (d.voiceName || "系统默认中文声") + "）") +
+                "；说「关掉朗读」按钮同步关、立即停声；" + restored +
+                "。语音通话不受开关影响，试听/一键试音主动点听照常出声");
+            else if (!canHear)
+              skip("voice",
+                "朗读关着只出文字、点开按钮同步、说「关掉朗读」同步停声都验过了；" +
+                "但这台探针没中文 TTS、也没接大脑云端声音（" +
+                (res.settled ? (d.lastError || "没出声") : "等了 30 秒没核对到念完") +
+                "），真出声如实跳过、不假绿——接上大脑或换有中文 TTS 的浏览器再验；" +
+                restored);
+            else
+              fail("voice",
+                "点开朗读后没真出声：" +
+                (res.settled ? (d.lastError || "未知") : "等了 30 秒没核对到念完") +
+                "。" + (d.remedy || "点一键试音看诊断") + "；" + restored);
+            var echoDrop = v.isEcho("听后丰富");
+            var realPass = !v.isEcho("今天外面天气怎么样我想出去走走看看");
+            var stopLedger = typeof d.lastStopReason === "string" &&
+                             typeof d.truncations === "number" &&
+                             (!!(d.ledger && d.ledger.segments &&
+                                 d.ledger.segments.length) ||
+                              d.lastError === "no-synth");
+            if (echoDrop && realPass && stopLedger)
+              pass("echo", "「听后丰富」已丢弃，真人长句放行；" +
+                   "逐段核对账本在位（朗读自检 " +
+                   (d.ledger ? d.ledger.segments.length : 0) +
+                   " 段" + (d.ledger && d.ledger.complete
+                     ? "全部念完" : "未全部念完") +
+                   "，断了补念这一段，不静默停）" +
+                   (d.truncations
+                     ? "，已自动续念 " + d.truncations + " 次" : ""));
+            else fail("echo", "回声判定异常：误听丢弃=" + echoDrop +
+                      "，真句放行=" + realPass +
+                      "，停止账本=" + stopLedger);
+          });
+        });
       });
+    });
+    /* 1b 点击回答框重读：朗读关着点气泡不发声；开着点旧
+       气泡停当前、从头读被点全文；拖选、气泡内按钮、拖动
+       位移都不误触发。探针没中文 TTS、没接云端时，路由
+       验过也如实跳过真出声，不假绿。完了恢复原偏好。 */
+    chain = chain.then(function(){
+      var v = window.PiyingVoice;
+      if (!v || !gateChat){ fail("reread", "嗓音模块或回答框没加载"); return; }
+      if (voiceMode === "call"){
+        skip("reread", "正在语音通话，挂断后再验点击重读"); return;
+      }
+      var origOn = readAloudOn;
+      v.unlock();
+      setReadAloud(false, { readLatest:false });
+      v.stop("回归自检：验点击重读前先停声");
+      var oldText = "点击重读自检甲：这一条是旧回答，点我应该从头读我。";
+      var newText = "点击重读自检乙：这一条是新回答，不点我就不该读我。";
+      var oldBubble = addGateMsg("piying", oldText);
+      var newBubble = addGateMsg("piying", newText);
+      if (!oldBubble || !newBubble){
+        fail("reread", "自检气泡没建起来");
+        setReadAloud(origOn, { readLatest:false });
+        return;
+      }
+      var beforeText = v.diag().lastText;
+      var beforeCount = window.PiyingReadAloud.state().rereadCount;
+      oldBubble.click();   /* 朗读关：点气泡不许发声 */
+      return regWait(260).then(function(){
+        var offSilent = !v.speaking() &&
+          v.diag().lastText === beforeText &&
+          window.PiyingReadAloud.state().rereadCount === beforeCount;
+        setReadAloud(true, { readLatest:false });
+        /* 拖选文字后松手：不重读 */
+        var selOk = true;
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(newBubble);
+          var sel = window.getSelection();
+          sel.removeAllRanges(); sel.addRange(range);
+          newBubble.click();
+          selOk = v.diag().lastText === beforeText &&
+            window.PiyingReadAloud.state().rereadCount === beforeCount;
+          sel.removeAllRanges();
+        } catch(e){ selOk = false; }
+        /* 气泡里的按钮各干各的：不重读 */
+        var innerBtn = document.createElement("button");
+        innerBtn.type = "button"; innerBtn.textContent = "自检按钮";
+        oldBubble.appendChild(innerBtn);
+        innerBtn.click();
+        var btnOk = v.diag().lastText === beforeText &&
+          window.PiyingReadAloud.state().rereadCount === beforeCount;
+        oldBubble.removeChild(innerBtn);
+        /* 按下后拖动位移过大再松手：是滚动/拖选，不重读 */
+        try {
+          oldBubble.dispatchEvent(new PointerEvent("pointerdown",
+            { bubbles:true, clientX:10, clientY:10 }));
+        } catch(e){
+          oldBubble.dispatchEvent(new MouseEvent("pointerdown",
+            { bubbles:true, clientX:10, clientY:10 }));
+        }
+        oldBubble.dispatchEvent(new MouseEvent("click",
+          { bubbles:true, clientX:60, clientY:10 }));
+        var dragOk = v.diag().lastText === beforeText &&
+          window.PiyingReadAloud.state().rereadCount === beforeCount;
+        var guardsOk = offSilent && selOk && btnOk && dragOk;
+        var d0 = v.diag();
+        var canHear = !!(d0.cloud && d0.cloud.available) || d0.zhVoices > 0;
+        var startedAt = Date.now();
+        oldBubble.click();   /* 朗读开：点旧气泡从头读旧全文 */
+        return new Promise(function(resolve){
+          (function poll(){
+            var d = v.diag();
+            var settled = d.lastAt >= startedAt &&
+              d.lastText === oldText;
+            if (settled || Date.now() - startedAt > 30000){
+              resolve({ settled:settled, diag:d });
+              return;
+            }
+            setTimeout(poll, 250);
+          })();
+        }).then(function(res){
+          var d = res.diag;
+          var routed = window.PiyingReadAloud.state().lastReread === oldText &&
+            window.PiyingReadAloud.state().rereadCount === beforeCount + 1;
+          v.stop("回归自检：点击重读验完停声");
+          setReadAloud(origOn, { readLatest:false });
+          var restored = "已恢复朗读" + (origOn ? "开" : "关") +
+            "（你的原偏好）";
+          if (!guardsOk || !routed)
+            fail("reread",
+              "判定异常：关着点不发声=" + offSilent +
+              "，拖选不重读=" + selOk +
+              "，气泡内按钮不重读=" + btnOk +
+              "，拖动不重读=" + dragOk +
+              "，点旧气泡读旧全文=" + routed + "；" + restored);
+          else if (res.settled && d.lastOk && v.volume() > 0)
+            pass("reread",
+              "朗读关着点气泡没发声；开着点旧气泡停当前、从头全文读了被点那条，走的是" +
+              (d.lastVia || "合成") +
+              ((d.cloud && d.cloud.available)
+                ? "（阿里云 qwen3-tts-flash「" + d.cloud.voice +
+                  "」分句逐段核对）"
+                : "（" + (d.voiceName || "系统默认中文声") + "）") +
+              "；拖选、气泡内按钮、拖动都不误触发；" + restored);
+          else if (!canHear)
+            skip("reread",
+              "关着点不发声、拖选/按钮/拖动不误触发、开着点旧气泡已路由到被点全文都验过了；" +
+              "但这台探针没中文 TTS、也没接大脑云端声音（" +
+              (res.settled ? (d.lastError || "没出声") : "等了 30 秒没核对到念完") +
+              "），真出声如实跳过、不假绿——接上大脑或换有中文 TTS 的浏览器再验；" +
+              restored);
+          else
+            fail("reread",
+              "点旧气泡后没真出声：" +
+              (res.settled ? (d.lastError || "未知") : "等了 30 秒没核对到念完") +
+              "。" + (d.remedy || "点一键试音看诊断") + "；" + restored);
+        });
+      });
+    });
+    /* 1c 通话重读不自问自答：守卫在岗时回声与毫不相干的
+       整句都丢弃（旧漏洞正是后者被当真人插话），喊停一下/
+       挂断/关朗读放行，读完静默窗内仍丢弃，原文含「停一下」
+       时回声不自停。真通话里不抢守卫，如实跳过。 */
+    chain = chain.then(function(){
+      var v = window.PiyingVoice;
+      if (!v || !v.beginReread || !v.rereadVerdict){
+        fail("callreread", "嗓音模块没有通话重读守卫"); return;
+      }
+      if (voiceMode === "call"){
+        skip("callreread",
+          "正在语音通话：重读守卫真在岗，挂断后再验判定"); return;
+      }
+      var text = "通话重读自检：今天的安排是先看工作树，再慢慢聊聊星河轨道的事情。";
+      v.beginReread(text);
+      var dropEcho = v.rereadVerdict("今天的安排是先看工作树") === "drop";
+      var dropUnrelated =
+        v.rereadVerdict("皇马这场积分是多少我想查一下") === "drop";
+      var echoAll = v.isEcho("皇马这场积分是多少我想查一下") === true;
+      var bargeStop = v.rereadVerdict("停一下") === "barge-stop";
+      var bargeHang = v.rereadVerdict("挂断") === "barge-hangup";
+      var bargeOff = v.rereadVerdict("关掉朗读") === "barge-readoff";
+      var note = callRereadNote();
+      var noteOk = note.indexOf("正在重读") >= 0 &&
+        note.indexOf("麦克风暂停") >= 0;
+      v.endReread(true);
+      var tailDrop =
+        v.rereadVerdict("随便说一句毫不相干的话测试静默窗") === "drop";
+      var tailState = v.rereadState().tail === true;
+      v.clearReread();
+      var cleared = v.rereadVerdict("停一下") === null &&
+        !v.rereadState().active;
+      v.beginReread("你先停一下，听我把这句说完再走。");
+      var selfStopDrop = v.rereadVerdict("停一下") === "drop";
+      v.clearReread();
+      if (dropEcho && dropUnrelated && echoAll && bargeStop &&
+          bargeHang && bargeOff && noteOk && tailDrop && tailState &&
+          cleared && selfStopDrop)
+        pass("callreread",
+          "重读守卫在岗：回声片段与毫不相干整句都丢弃不回复，" +
+          "喊停一下/挂断/关朗读放行打断，提示写明正在重读·麦克风暂停，" +
+          "读完静默窗内仍丢弃，原文含「停一下」回声不自停，守卫清得干净。" +
+          "真通话里点重读亲耳验：他读时不自问自答，读完恢复听");
+      else
+        fail("callreread",
+          "判定异常：回声丢弃=" + dropEcho +
+          "，不相干整句丢弃=" + dropUnrelated +
+          "，isEcho全丢=" + echoAll +
+          "，喊停放行=" + bargeStop +
+          "，挂断放行=" + bargeHang +
+          "，关朗读放行=" + bargeOff +
+          "，暂停提示=" + noteOk +
+          "，静默窗丢弃=" + tailDrop +
+          "，静默窗状态=" + tailState +
+          "，守卫清除=" + cleared +
+          "，原文停一下不自停=" + selfStopDrop);
     });
     /* 2b 只留两个声音 + 试听点得动 + 男女声切换：
        音色区必须恰好安德雷/芊悦两个；按下试听按钮不许被
@@ -14743,6 +16002,43 @@ return true;
         "，女声=" + isF + "，男声=" + isM +
         "，已恢复「" + v.cloudVoice().name + "」");
     });
+    /* 2c 自我介绍随当前音色：切女声介绍应说阳光甜美女声、
+       切男声应说沉稳男声；规则介绍、大脑提示词、开口汇报
+       说明三处都验，最后恢复原声音 */
+    chain = chain.then(function(){
+      var v = window.PiyingVoice, m = window.PiyingMind,
+          b = window.PiyingBrain;
+      if (!v || !v.persona || !m || !m.selfIntro){
+        fail("voiceintro", "嗓音/规则模块没加载，验不了介绍音色"); return; }
+      var origId = v.cloudVoice().id;
+      v.setVoiceGender("female");
+      var introF = m.selfIntro();
+      var textF = introF.main + introF.sub;
+      var promptF = b && b.voicePromptLine ? b.voicePromptLine() : "";
+      var btnF = document.getElementById("btVoiceBtn");
+      var fOk = textF.indexOf("阳光甜美女声芊悦") >= 0 &&
+        textF.indexOf("沉稳男声") < 0 &&
+        promptF.indexOf("阳光甜美女声芊悦") >= 0 &&
+        (!btnF || btnF.textContent.indexOf("阳光甜美女声芊悦") >= 0);
+      v.setVoiceGender("male");
+      var introM = m.selfIntro();
+      var textM = introM.main + introM.sub;
+      var promptM = b && b.voicePromptLine ? b.voicePromptLine() : "";
+      var btnM = document.getElementById("btVoiceBtn");
+      var mOk = textM.indexOf("沉稳男声安德雷") >= 0 &&
+        textM.indexOf("阳光甜美女声") < 0 &&
+        promptM.indexOf("沉稳男声安德雷") >= 0 &&
+        (!btnM || btnM.textContent.indexOf("沉稳男声安德雷") >= 0);
+      if (origId !== v.cloudVoice().id) v.setCloudVoice(origId);
+      if (fOk && mOk)
+        pass("voiceintro",
+          "切女声介绍说阳光甜美女声芊悦、切男声说沉稳男声安德雷，" +
+          "规则介绍/大脑提示词/开口汇报说明三处同步，已恢复「" +
+          v.cloudVoice().name + "」");
+      else fail("voiceintro",
+        "女声介绍对齐=" + fOk + "，男声介绍对齐=" + mOk +
+        "，已恢复「" + v.cloudVoice().name + "」");
+    });
     /* 3 背景音乐：真关、真调音量，再恢复 */
     chain = chain.then(function(){
       if (!bgmState){ fail("bgm", "背景音乐模块没加载"); return; }
@@ -14772,7 +16068,7 @@ return true;
              Math.round(origSpeed * 100) + "%");
       else fail("speed", "调速指令没生效，已恢复原速度");
     });
-    /* 5 呼唤：真喊一次，他应答并开口 */
+    /* 5 呼唤：真喊一次，他应答（朗读开/通话才开口，关着只出文字） */
     chain = chain.then(function(){
       if (busy || pendingGateTask){
         skip("wake", "正忙/有活等点头，稍后再验呼唤"); return;
@@ -14781,7 +16077,9 @@ return true;
       return regWait(240).then(function(){
         var v = window.PiyingVoice;
         if (gate.classList.contains("awake") || (v && v.speaking()))
-          pass("wake", "呼唤已应答并开口");
+          pass("wake", readAloudOn || voiceMode === "call"
+            ? "呼唤已应答并开口"
+            : "呼唤已应答（朗读关着，只出文字、没偷偷发声）");
         else fail("wake", "呼唤没反应");
       });
     });
@@ -14807,6 +16105,19 @@ return true;
                  : "开关可切，已恢复（当前关着，是你关的）")
           : "开关可切，已恢复；接上大脑后验真联网");
       else fail("web", "联网开关切不动");
+    });
+    /* 7b 服务器中转：探到才算过；当前打开方式探不到如实
+       跳过（文件版/Pages/沙箱本就退回自填 Key），不假绿 */
+    chain = chain.then(function(){
+      var b = window.PiyingBrain;
+      var pillT = document.getElementById("brainPillText");
+      if (b && b.relay && b.relay() && b.connected())
+        pass("relay", "服务器中转已接通、免填 Key，药丸「" +
+             (pillT ? pillT.textContent : "") +
+             "」，聊天走 /api/chat、语音走 /api/tts");
+      else
+        skip("relay", "当前打开方式探不到服务器中转（/api/health），" +
+             "已退回自填 Key 路径——在织光服务器上打开时应自动免填 Key 接通");
     });
     /* 8 十一形态逐个切换，再回到原形态 */
     chain = chain.then(function(){
@@ -14846,10 +16157,13 @@ return true;
         regBtn.disabled = false;
         regBtn.textContent = "▶ 再跑一遍回归自检";
       }
-      try { setForm(origForm, false); setFormSpeed(origSpeed); } catch(e){}
+      try {
+        setForm(origForm, false); setFormSpeed(origSpeed);
+        setReadAloud(origReadAloud, { readLatest:false });
+      } catch(e){}
       if (regSummary) regSummary.textContent =
         "自检中途出错：" + (err && err.message ? err.message : err) +
-        "。形态与速度已恢复，请看一眼。";
+        "。形态、速度与朗读偏好已恢复，请看一眼。";
     });
   }
   if (regBtn) regBtn.addEventListener("click", runRegression);
@@ -18784,6 +20098,281 @@ return true;
       });
     }
   });
+})();
+
+/* ---- 工作树 · 安全改造演示 ----
+   工作树打底 + 沙箱运行 + 覆盖层优先：客户项目 A 封存不动，
+   自动开两棵并行方案树，改造只在树上；覆盖层不动源码、摘掉
+   恢复原样，重改造在树上改结构；沙箱模拟真跑下单发货流程；
+   满意合并交付，不满意删树重来。留痕账本每步可回退。
+   前端演示模拟：真自动开树与真沙箱待后端，未接真实客户项目。 */
+(function(){
+  function el(id){ return document.getElementById(id); }
+  var overlay = el("wtOverlay"), openBtn = el("wtOpenBtn");
+  if (!overlay || !openBtn) return;
+  var stepsEl = el("wtSteps"), diagramEl = el("wtDiagram"),
+      actionsEl = el("wtActions"), resultEl = el("wtResult"),
+      ledgerEl = el("wtLedger");
+  var STEP_LABELS = [
+    ["1 · 接入封存", "原项目 A 不动"],
+    ["2 · 开工作树", "两棵方案并行"],
+    ["3 · 选改造路", "覆盖层 / 重改造"],
+    ["4 · 沙箱预览", "先跑通再交付"],
+    ["5 · 合并或删树", "客户点头才动原项目"]
+  ];
+  var ORDER_STATES = ["还没订单", "已下单 · 待发货", "已发货 · 运输中", "已签收 · 订单完成"];
+  var ORDER_BTNS = ["模拟客户下单", "仓库发货", "客户签收"];
+  function freshTree(name, style){
+    return { name:name, style:style, path:null, skin:true, order:0, sandboxDone:false };
+  }
+  function freshState(){
+    return { connected:false, trees:[], sel:0, ended:null, mergedName:"", ledger:[] };
+  }
+  var S = freshState();
+  function snapshot(){
+    return JSON.stringify({ connected:S.connected, trees:S.trees, sel:S.sel,
+      ended:S.ended, mergedName:S.mergedName });
+  }
+  function log(text, sub, snapBefore){
+    S.ledger.push({ text:text, sub:sub || "", snap:snapBefore });
+  }
+  function treeStatus(t){
+    if (S.ended === "deleted") return ["已删除", "gone"];
+    if (S.ended === "merged")
+      return t.name === S.mergedName ? ["已合并交付 ✓", ""] : ["未选中 · 已归档删除", "gone"];
+    if (t.sandboxDone) return ["沙箱跑通 ✓ 等客户点头", ""];
+    if (t.path === "overlay") return ["覆盖层改造中 · 源码未动", "work"];
+    if (t.path === "heavy") return ["重改造中 · 只改这棵树", "work"];
+    return ["刚开的树 · 还没改造", "work"];
+  }
+  function currentStep(){
+    if (S.ended) return 5;
+    if (!S.connected) return 0;
+    if (!S.trees.length) return 1;
+    var anyPath = S.trees.some(function(t){ return t.path; });
+    var anyDone = S.trees.some(function(t){ return t.sandboxDone; });
+    if (anyDone) return 4;
+    return anyPath ? 3 : 2;
+  }
+  function renderSteps(){
+    var now = currentStep();
+    stepsEl.innerHTML = STEP_LABELS.map(function(s, i){
+      var cls = i < now ? "done" : (i === now ? "now" : "");
+      return '<li class="' + cls + '"><b>' + s[0] + '</b>' + s[1] + '</li>';
+    }).join("");
+  }
+  function renderDiagram(){
+    if (!S.connected){
+      diagramEl.innerHTML = '<div class="wt-empty">还没接入。点下面「客户上传项目 A 接入」，' +
+        '看原项目怎样被封存、工作树怎样从它身上分出来。</div>';
+      return;
+    }
+    var origBadge = S.ended === "merged"
+      ? '<span class="wt-badge merged">已合并交付 · 客户点头后才动的它</span>'
+      : '<span class="wt-badge">原项目 A · 不动 · 未改动 ✓</span>';
+    var html = '<div class="wt-orig"><div class="wt-node-name">🏪 原项目 A · 电商后台</div>' +
+      '<div class="wt-node-sub">客户的真项目：商品、订单、发货，业务和数据都在这里，封存保管</div>' +
+      origBadge + '</div>';
+    if (!S.trees.length){
+      html += '<div class="wt-empty" style="margin-top:14px">工作树还没开。下一步自动开树——' +
+        '开的是副本分支，改造全在副本上，原项目一根汗毛不动。</div>';
+    } else {
+      html += '<div class="wt-branch" aria-hidden="true"><i></i><i></i></div><div class="wt-trees">' +
+        S.trees.map(function(t, i){
+          var st = treeStatus(t);
+          return '<button type="button" class="wt-tree' + (i === S.sel ? " sel" : "") +
+            '" data-wt="sel" data-i="' + i + '" aria-pressed="' + (i === S.sel) + '">' +
+            '<div class="wt-node-name">🌳 工作树 · ' + t.name + '</div>' +
+            '<div class="wt-node-sub">' + t.style + '。两棵树并行试，互不干扰，' +
+            '改坏一棵不影响另一棵，更不影响原项目。</div>' +
+            '<span class="wt-badge ' + st[1] + '">' + st[0] + '</span></button>';
+        }).join("") + '</div>';
+    }
+    diagramEl.innerHTML = html;
+  }
+  function shopHtml(t){
+    var flow = ["下单", "待发货", "发货", "完成"].map(function(label, i){
+      var on = (t.order === 0 && i === 0) || (t.order >= 1 && i <= t.order);
+      return '<span class="' + (on && t.order > 0 ? "on" : "") + '">' + label + '</span>';
+    }).join("");
+    var skinned = t.path === "overlay" && t.skin;
+    var skinTag = t.path === "overlay"
+      ? (t.skin ? "✦ 已套织光舞台覆盖层（源码未动）" : "覆盖层已摘掉 · 恢复原样")
+      : "结构已在树上重排（原项目结构未动）";
+    return '<div class="wt-shop' + (skinned ? " skinned" : "") + '">' +
+      '<div class="wt-shop-head"><b>🏪 电商后台 · ' + t.name + '版</b>' +
+      '<span class="wt-skin-tag">' + skinTag + '</span></div>' +
+      '<div class="wt-order">示例订单 #20261229-001 · 织光台灯 × 1 · ¥299<br>' +
+      '订单状态：<span class="wt-order-state">' + ORDER_STATES[t.order] + '</span></div>' +
+      '<div class="wt-flow">' + flow + '</div></div>';
+  }
+  function renderActions(){
+    if (S.ended){
+      actionsEl.innerHTML = '<h3>' + (S.ended === "merged" ? "结局一 · 合并交付" : "结局二 · 删树重来") + '</h3>' +
+        '<p>想看另一个结局？重置后重演一遍，走到最后选另一条路——两个结局都能亲手点到。</p>' +
+        '<div class="wt-btn-row"><button type="button" class="wt-btn primary" data-wt="reset">↺ 重置重演</button></div>';
+      return;
+    }
+    if (!S.connected){
+      actionsEl.innerHTML = '<h3>第一步 · 客户上传项目 A</h3>' +
+        '<p>示例客户把<b>电商后台</b>交进来。织光先把原项目<b>封存</b>：只读保管，不在它身上改任何东西。' +
+        '后面所有改造都发生在工作树上，所以测试怎么折腾都伤不到它。</p>' +
+        '<div class="wt-btn-row"><button type="button" class="wt-btn primary" data-wt="connect">' +
+        '客户上传项目 A（电商后台）接入</button></div>';
+      return;
+    }
+    if (!S.trees.length){
+      actionsEl.innerHTML = '<h3>第二步 · 自动创建工作树</h3>' +
+        '<p>原项目已封存，状态一直是<b>未改动</b>。现在自动开树：一次开<b>两棵并行方案树</b>——' +
+        '星河版和极简版同时试，客户最后挑哪棵合并哪棵，另一棵删掉即可。</p>' +
+        '<div class="wt-btn-row"><button type="button" class="wt-btn primary" data-wt="trees">' +
+        '🌳 自动创建工作树（开两棵并行方案）</button>' +
+        '<button type="button" class="wt-btn ghost" data-wt="reset">↺ 重置重演</button></div>';
+      return;
+    }
+    var t = S.trees[S.sel];
+    var html = '<h3>正在改造：🌳 ' + t.name + '（点上面关系图可换一棵树）</h3>' +
+      '<p>两条改造路，<b>覆盖层优先</b>：能不动源码就不动源码。两棵树可以各走一条路，对比着看。</p>' +
+      '<div class="wt-paths">' +
+      '<button type="button" class="wt-path' + (t.path === "overlay" ? " sel" : "") + '" data-wt="path" data-p="overlay">' +
+      '<b>🪟 覆盖层轻改造（优先）</b><span>不动客户源码，在外面套一层织光舞台：光效、动画、排版覆盖。' +
+      '客户升级项目不冲突；不喜欢整层摘掉，立刻恢复原样。</span></button>' +
+      '<button type="button" class="wt-path' + (t.path === "heavy" ? " sel" : "") + '" data-wt="path" data-p="heavy">' +
+      '<b>🔨 工作树重改造</b><span>要改结构才走这条：在这棵树上重排导航、把订单搬上时间轨道。' +
+      '改的只是树，改坏了砍掉这棵重开，原项目照旧未改动。</span></button></div>';
+    if (t.path){
+      html += '<div class="wt-sandbox"><h4>🧪 沙箱预览 · ' + t.name + '在隔离环境里真跑一遍</h4>' +
+        '<p class="wt-sb-note">这是演示模拟的沙箱（真沙箱待后端）：在隔离环境里点走下单、发货、签收全流程，' +
+        '跑通了才许谈合并；沙箱里的数据是示例，不碰客户真实订单。</p>' + shopHtml(t) +
+        '<div class="wt-btn-row" style="margin-top:12px">';
+      if (t.path === "overlay")
+        html += '<button type="button" class="wt-btn ghost" data-wt="skin">' +
+          (t.skin ? "摘掉覆盖层 · 看恢复原样" : "重新套上覆盖层") + '</button>';
+      if (t.order < 3)
+        html += '<button type="button" class="wt-btn primary" data-wt="order">' + ORDER_BTNS[t.order] + '</button>';
+      else
+        html += '<button type="button" class="wt-btn ghost" data-wt="order-reset">订单流程再跑一遍</button>';
+      html += '</div>' +
+        (t.sandboxDone ? '<p class="wt-sb-note" style="margin:11px 0 0">✓ 沙箱全流程跑通：下单 → 发货 → 签收无误。' +
+          '原项目在此期间仍是<b>未改动</b>。</p>' : '') + '</div>';
+    }
+    html += '<div class="wt-btn-row" style="margin-top:16px">' +
+      '<button type="button" class="wt-btn primary" data-wt="merge"' + (t.sandboxDone ? "" : " disabled") +
+      '>😊 满意 · 合并「' + t.name + '」交付</button>' +
+      '<button type="button" class="wt-btn warn" data-wt="delete">🪓 不满意 · 删树重来</button>' +
+      '<button type="button" class="wt-btn ghost" data-wt="reset">↺ 重置重演</button></div>' +
+      (t.sandboxDone ? '' : '<p style="margin:10px 0 0">合并按钮要等这棵树在沙箱里跑通全流程才亮——' +
+        '没验过的改造不许进原项目。删树随时可以，原项目不受影响。</p>');
+    actionsEl.innerHTML = html;
+  }
+  function renderResult(){
+    if (S.ended === "merged"){
+      resultEl.innerHTML = '<div class="wt-result good">🎉 <b>合并交付完成。</b>「' + S.mergedName +
+        '」的改造经沙箱跑通、客户点头后，才合并进原项目 A；另一棵方案树已归档删除。' +
+        '整个过程里原项目一直是未改动状态，最后这一下是客户亲手批准的——账本留痕，随时可查可回退。</div>';
+    } else if (S.ended === "deleted"){
+      resultEl.innerHTML = '<div class="wt-result bad">🪓 <b>工作树已整棵删除。</b>两棵方案树连同上面的改造一起没了，' +
+        '原项目 A 还是接入时那个样子，<b>像没被碰过</b>——这就是不用担心改坏的原因：改坏的永远只是树，砍掉重来即可。</div>';
+    } else resultEl.innerHTML = "";
+  }
+  function renderLedger(){
+    if (!S.ledger.length){
+      ledgerEl.innerHTML = '<p class="wt-none">账本还空着。每走一步，这里记一笔：改了什么、改在哪棵树上、' +
+        '原项目动没动。任何一笔都能点「回退到此步前」退回去。</p>';
+      return;
+    }
+    ledgerEl.innerHTML = '<ol>' + S.ledger.map(function(e, i){
+      return '<li><span class="wt-no">' + (i + 1) + '</span><span class="wt-tx">' + e.text +
+        (e.sub ? '<small>' + e.sub + '</small>' : '') + '</span>' +
+        '<button type="button" class="wt-undo" data-wt="undo" data-i="' + i + '">回退到此步前</button></li>';
+    }).join("") + '</ol>';
+  }
+  function render(){ renderSteps(); renderDiagram(); renderActions(); renderResult(); renderLedger(); }
+  function act(fn){ var snap = snapshot(); fn(snap); render(); }
+  function onAction(kind, btn){
+    var t = S.trees[S.sel];
+    if (kind === "reset"){ S = freshState(); render(); return; }
+    if (kind === "sel"){ S.sel = +btn.dataset.i; render(); return; }
+    if (kind === "undo"){
+      var i = +btn.dataset.i, entry = S.ledger[i];
+      if (!entry) return;
+      var restored = JSON.parse(entry.snap);
+      S.connected = restored.connected; S.trees = restored.trees; S.sel = restored.sel;
+      S.ended = restored.ended; S.mergedName = restored.mergedName;
+      S.ledger = S.ledger.slice(0, i);
+      render(); return;
+    }
+    if (kind === "connect") act(function(snap){
+      S.connected = true;
+      log("客户项目 A（电商后台）接入并封存", "原项目 A · 不动 · 未改动 ✓，只读保管", snap);
+    });
+    else if (kind === "trees") act(function(snap){
+      S.trees = [freshTree("星河版", "光节点编织、时间轨道排班，舞台感拉满"),
+                 freshTree("极简版", "克制留白、只留必要光效，清爽耐看")];
+      S.sel = 0;
+      log("自动创建两棵工作树：星河版 / 极简版", "副本分支并行试方案，原项目仍未改动", snap);
+    });
+    else if (kind === "path" && t) act(function(snap){
+      var p = btn.dataset.p;
+      if (t.path === p) return;
+      t.path = p; t.skin = true; t.order = 0; t.sandboxDone = false;
+      log("「" + t.name + "」选了" + (p === "overlay" ? "覆盖层轻改造" : "工作树重改造"),
+        p === "overlay" ? "不动源码套织光舞台，摘掉恢复原样；原项目未改动"
+                        : "只在这棵树上改结构；原项目未改动", snap);
+    });
+    else if (kind === "skin" && t) act(function(snap){
+      t.skin = !t.skin;
+      log("「" + t.name + "」" + (t.skin ? "重新套上覆盖层" : "摘掉覆盖层，恢复原样"),
+        "源码从头到尾没动过", snap);
+    });
+    else if (kind === "order" && t && t.order < 3) act(function(snap){
+      t.order += 1;
+      if (t.order === 3) t.sandboxDone = true;
+      log("沙箱（模拟）·「" + t.name + "」" + ORDER_STATES[t.order],
+        t.sandboxDone ? "全流程跑通，可以请客户点头合并；原项目未改动"
+                      : "隔离环境示例数据，不碰真实订单；原项目未改动", snap);
+    });
+    else if (kind === "order-reset" && t) act(function(snap){
+      t.order = 0;
+      log("沙箱（模拟）·「" + t.name + "」订单流程重置，再跑一遍", "原项目未改动", snap);
+    });
+    else if (kind === "merge" && t && t.sandboxDone) act(function(snap){
+      S.ended = "merged"; S.mergedName = t.name;
+      log("客户点头，合并「" + t.name + "」交付", "这是唯一动原项目的一步，且经客户批准；另一棵树归档删除", snap);
+    });
+    else if (kind === "delete") act(function(snap){
+      S.ended = "deleted";
+      log("不满意，整棵删除两棵工作树", "改造随树一起消失，原项目像没被碰过", snap);
+    });
+  }
+  [diagramEl, actionsEl, ledgerEl].forEach(function(box){
+    box.addEventListener("click", function(e){
+      var b = e.target.closest ? e.target.closest("[data-wt]") : null;
+      if (b && !b.disabled) onAction(b.dataset.wt, b);
+    });
+  });
+  function closeStar(){
+    var sm = el("starMenu"), sb = el("starBtn");
+    if (sm && !sm.hidden){ sm.hidden = true; if (sb) sb.setAttribute("aria-expanded", "false"); }
+  }
+  function openDemo(){
+    closeStar();
+    overlay.hidden = false;
+    overlay.scrollTop = 0;
+    render();
+    el("wtClose").focus({ preventScroll:true });
+  }
+  function closeDemo(){
+    overlay.hidden = true;
+    var gi = el("gateInput"); if (gi) gi.focus({ preventScroll:true });
+  }
+  openBtn.addEventListener("click", openDemo);
+  el("wtClose").addEventListener("click", closeDemo);
+  overlay.addEventListener("click", function(e){ if (e.target === overlay) closeDemo(); });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !overlay.hidden) closeDemo();
+  });
+  render();
 })();
 </script>
 </body>
